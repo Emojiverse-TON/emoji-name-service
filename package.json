@@ -40,6 +40,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hyperboreallc/emoji-name-service.git"
-  }
+    "url": "git+https://github.com/Emojiverse-TON/emoji-name-service.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Emojiverse-TON/emoji-name-service/issues"
+  },
+  "homepage": "https://github.com/Emojiverse-TON/emoji-name-service#readme"
 }
