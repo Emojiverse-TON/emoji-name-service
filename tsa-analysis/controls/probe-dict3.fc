@@ -1,0 +1,7 @@
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+const int MID_TOTAL_NAMES    = 90259;
+() main() impure {
+    tsa_fetch_value(tsa_call_1_0(1, MID_TOTAL_NAMES), 1);
+    throw(1000);
+}

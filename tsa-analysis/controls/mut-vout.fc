@@ -1,0 +1,74 @@
+;; ============================================================================
+;; CUSTOM CHECKER B — NO NET VALUE LEAVES ON A STRANGER'S MESSAGE
+;; ============================================================================
+;; Property: a single internal message from an arbitrary, non-privileged sender
+;; must never cause the contract to emit MORE total value than that message
+;; carried in:
+;;
+;;     sum(value of all outbound messages)  <=  msg_value
+;;
+;; This is the generalisation of drain-check that this system actually needs.
+;; drain-check requires `dest == initial_sender`; every large payout here goes
+;; to an address the sender does not occupy (`auc.highBidder` and
+;; `feeDestination` from c4, `newOwner` from the body, the collection, each
+;; registered resolver), so drain-check cannot see them by construction.
+;;
+;; Legitimate exceptions, all of which are *supposed* to be unreachable from a
+;; random sender, and each of which would therefore be a genuine finding here:
+;;   - SettleAuction / CancelAuction release custodied escrow (they read the
+;;     auctions map, and are permissionless);
+;;   - WithdrawFees pays out free balance (admin-gated);
+;;   - OwnerSynced fans out to resolvers on the contract's own funds
+;;     (gated on sender == nftCollection).
+;; If this checker fires, read the fetched values: 103 (out) vs 101 (in) tells
+;; you the size of the leak and 0/1... the message pairs tell you where it went.
+;; ============================================================================
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+
+global slice initial_sender;
+global slice contract_address;
+global int initial_value;
+global int out_total;
+global int message_count;
+
+() on_internal_message_send(int balance, int msg_value, cell in_msg_full, slice msg_body, int input_id) impure method_id {
+    tsa_forbid_failures();
+
+    slice cs = in_msg_full.begin_parse();
+    cs~load_uint(4);
+    initial_sender = cs~load_msg_addr();
+    contract_address = cs~load_msg_addr();
+    initial_value = cs~load_coins();
+
+    cell c4 = tsa_get_c4(1);
+    tsa_make_address_random(initial_sender);
+    tsa_make_slice_independent_from_random_addresses(c4.begin_parse());
+    tsa_make_slice_independent_from_random_addresses(contract_address);
+
+    tsa_allow_failures();
+}
+
+() on_out_message(cell msg_full, slice msg_body, int receiver_contract_id, int sender_contract_id) impure method_id {
+    tsa_fetch_value(msg_full, message_count * 2);
+    tsa_fetch_value(msg_body, message_count * 2 + 1);
+    message_count += 1;
+    slice cs = msg_full.begin_parse();
+    cs~skip_bits(4);
+    cs~load_msg_addr();
+    cs~load_msg_addr();
+    out_total += cs~load_grams();
+}
+
+() main() impure {
+    out_total = 0;
+    message_count = 0;
+    tsa_send_internal_message(1, 0);
+
+    tsa_fetch_value(initial_value, 101);
+    tsa_fetch_value(out_total, 103);
+    tsa_fetch_value(message_count, 104);
+    tsa_fetch_value(tsa_get_balance(1), 105);
+
+    throw_if(1000, (message_count > 0) & (out_total + 1000000 > initial_value));
+}

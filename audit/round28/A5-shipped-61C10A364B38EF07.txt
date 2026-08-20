@@ -1,0 +1,24 @@
+  fee row: mainnet live (param 21/25, 2026-08-13)
+  case                                  bal    | exit action abort act# | owner moved | sender net | item after
+  --------------------------------------|-------|------------------------|-------------|------------|-----------
+  8 rec, SELF, well below floor           0.20 |    0     37   true    - |       false | 0.001401005 | 0.200000000
+  8 rec, SELF, just below floor           0.31 |    0     37   true    1 |       false | 0.001402671 | 0.310000000
+  8 rec, SELF, just above floor           0.32 |    0      0  false    - |        true | 0.041615339 | 0.330000000
+  8 rec, SELF, at ITEM_FULL_RENT          0.48 |    0      0  false    - |        true | 0.031615339 | 0.480000000
+  8 rec, SALE, well below floor           0.20 |    0      0  false    - |        true | 0.031622207 | 0.200000000
+  0 rec, SALE, below 0.05 floor           0.02 |    0     37   true    1 |       false | 0.001409538 | 0.020000000
+  0 rec, SALE, at ITEM_FULL_RENT          0.48 |    0      0  false    - |        true | 0.031622207 | 0.480000000
+  8 rec, SELF, ZERO bal, GetGems 1.0         0 |    0      0  false    - |        true | 0.381618074 | 0.330000000
+  8 rec, SALE, ZERO bal, GetGems 1.0         0 |    0      0  false    - |        true | 0.101624941 | 0.050000000
+  fee row: mainnet legacy 6x (pre-2026-04-29)
+  case                                  bal    | exit action abort act# | owner moved | sender net | item after
+  --------------------------------------|-------|------------------------|-------------|------------|-----------
+  8 rec, SELF, well below floor           0.20 |    0     37   true    - |       false | 0.008406000 | 0.200000000
+  8 rec, SELF, just below floor           0.31 |    0     37   true    1 |       false | 0.008416000 | 0.310000000
+  8 rec, SELF, just above floor           0.32 |    0      0  false    - |        true | 0.049691999 | 0.330000000
+  8 rec, SELF, at ITEM_FULL_RENT          0.48 |    0      0  false    - |        true | 0.039691999 | 0.480000000
+  8 rec, SALE, well below floor           0.20 |    0      0  false    - |        true | 0.039733200 | 0.200000000
+  0 rec, SALE, below 0.05 floor           0.02 |    0     37   true    1 |       false | 0.008457200 | 0.020000000
+  0 rec, SALE, at ITEM_FULL_RENT          0.48 |    0      0  false    - |        true | 0.039733200 | 0.480000000
+  8 rec, SELF, ZERO bal, GetGems 1.0         0 |    0      0  false    - |        true | 0.389708400 | 0.330000000
+  8 rec, SALE, ZERO bal, GetGems 1.0         0 |    0      0  false    - |        true | 0.109749601 | 0.050000000

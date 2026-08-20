@@ -1,0 +1,45 @@
+type: "DataCell"
+elements:
+- type: "bits"
+  length: 32
+  data: "00011111000001000101001101111010"
+- type: "uint"
+  value: "0"
+  length: 64
+- type: "uint"
+  value: "106625763674745349706965536113960313713570249661672779712651267295848165125829"
+  length: 256
+- type: "address"
+  rawValue: "0:20ac9313f8ec85985f9a5e1b9500bf5927a41bb90d49de76a0978a4b96e07d88"
+  length: 267
+- type: "uint"
+  value: "2147483648"
+  length: 32
+- type: "int"
+  value: "0"
+  length: 1
+- type: "uint"
+  value: "1"
+  length: 8
+- type: "uint"
+  value: "1"
+  length: 32
+- type: "int"
+  value: "0"
+  length: 1
+- type: "uint"
+  value: "1"
+  length: 1
+refs:
+- type: "DataCell"
+  elements:
+  - type: "bits"
+    length: 96
+    data: "001001010100011000110000001001010011100101000110001001010011100101000001001001010011100000110000"
+  refs: []
+- type: "DataCell"
+  elements:
+  - type: "bits"
+    length: 32
+    data: "11110000100111111001101010000000"
+  refs: []

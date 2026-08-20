@@ -1,0 +1,770 @@
+<abi>
+    <!--
+        Emoji Name Service (.emojiverse.ton, typed as .emoji or .emj)
+        — https://github.com/emojiverse/emoji-ns
+
+        Drop this file into tongo/abi/schemas/ as `emojiverse.xml`. It is a pure
+        addition: no existing interface, message, type or get-method is touched.
+
+        THE ZONE HAS THREE SPELLINGS AND ONE NAME. `.emj` and `.emoji` are
+        co-equal ALIASES of `.emojiverse.ton`: <name>.emj and <name>.emoji are
+        the same NFT, the same owner and the same records, because the
+        collection's dnsresolve consumes either zone label (`\0emoji`, 48 bits,
+        or `\0emj`, 32 bits) before the name label is read. Nothing in THIS file
+        depends on that — an ABI schema decodes message bodies and get-method
+        results, and none of them carry a suffix — but it is the first question a
+        reader of the two sibling patches asks, so it is answered here too.
+
+        WHERE THE SUFFIX *DOES* MATTER, AND WHY ONLY ONE OF THE THREE CAN GO
+        THERE. `references.DomainSuffixes` in opentonapi is
+        `map[tongo.AccountID]string`: ONE collection maps to ONE display suffix.
+        It is not a multimap and has no list form, so `.emoji` and `.emj` are NOT
+        both representable in it, and no amount of care with this schema changes
+        that. **Register `.emojiverse.ton` there.** It is the canonical form —
+        what is stored, hashed, walked and indexed — and, decisively, the only
+        spelling unmodified tonapi can resolve, so a name handed back by
+        `/v2/accounts/{id}/dns/backresolve` can be fed straight back into
+        `/v2/dns/{name}/resolve` without a 404. This follows the `.vipx.ton`
+        precedent already in that file: a fixed, fully-qualified suffix under a
+        real TLD. The aliases remain fully resolvable INPUTS via the separate
+        `ZoneAliases` table (`map[string]string`, which does take both) — they
+        are simply never what tonapi renders. See
+        `patches/opentonapi-zone-alias.patch`.
+
+        WHAT IT BUYS. Without it, every user action against this project renders
+        in tonapi (and therefore in Tonkeeper) as
+
+            SmartContractExec / 0x00000011
+
+        With it, the same transaction renders as
+
+            operation: "Reveal"
+            payload:
+              name_hash:      0xab423b…
+              emoji_count:    2
+              num_years:      1
+              raw_name:       (cell)
+
+        NOTHING HERE REDEFINES A STANDARD OPCODE. The item and collection speak
+        TEP-62 and TEP-66 with the standard tags — nft_transfer 0x5fcc3d14,
+        ownership_assigned 0x05138d91, excesses 0xd53276db, get_static_data
+        0x2fcb26a2, report_static_data 0x8b771735, get_royalty_params 0x693d3950,
+        report_royalty_params 0xa8cb00ad — and every one of those is already in
+        tongo's nft schema. Redeclaring them would add a competing decoder for no
+        gain. The auction's outbid_notification#557cea20 is likewise already
+        declared in dns.xml and is deliberately reused, byte-compatible.
+
+        ON THE SMALL OPCODES (0x00000002 … 0x0000004f). These are the registrar's
+        own admin and lifecycle tags. They are unused elsewhere in this directory
+        today (checked against abi/messages_generated.go, 337 registered
+        opcodes), and tongo tolerates a collision anyway: `multipleMsgsDecoder`
+        (abi/messages.go:41) tries every decoder registered for a tag and accepts
+        only the one that consumes the body exactly, so a same-tag/different-shape
+        message from another project still decodes correctly.
+
+        EVERY FIELD LAYOUT BELOW WAS EXTRACTED FROM THE `struct (0x…)`
+        DECLARATIONS IN contracts/*.tolk, not written from memory. The Tolk to
+        TL-B mapping used throughout:
+
+            uint64 / uint256 / uint32 / uint16 / uint8   ->  same
+            bool                                         ->  Bool          (1 bit)
+            coins                                        ->  Coins
+            address                                      ->  MsgAddress
+            address?                                     ->  MsgAddress    (addr_none arm)
+            cell                                         ->  ^Cell         (a ref)
+            cell?                                        ->  (Maybe ^Cell)
+            Cell<T>                                      ->  ^T            (a ref)
+
+        Cross-check: reveal#00000011 is 32+64+256+256+16+16+64 = 704 header bits
+        plus four refs, and a live reveal was measured at bodyBits=704.
+    -->
+
+    <types>
+        reveal_parties#_ new_owner:MsgAddress referrer:MsgAddress = EmojiverseRevealParties;
+        signature#_ sig:bits512 = EmojiverseSignature;
+        royalty_params#_ numerator:uint16 denominator:uint16 destination:MsgAddress = EmojiverseRoyaltyParams;
+    </types>
+
+    <!-- ================================================================== -->
+    <!--  INTERFACES                                                         -->
+    <!-- ================================================================== -->
+
+    <!--
+        Gated on three zero-argument get-methods. A method that TAKES ARGUMENTS
+        can never gate an interface in tongo — `inspect.go` only calls the
+        no-argument ones — so `isRegistered(nameHash)`, `ownerOf(nameHash)` and
+        friends are declared below for decoding but are deliberately absent from
+        the gate.
+    -->
+    <interface name="emojiverse_registrar">
+        <get_method name="contractInfo"/>
+        <get_method name="traction"/>
+        <get_method name="maxEmojiCount"/>
+        <msg_in>
+            <internal name="emojiverse_commit"/>
+            <internal name="emojiverse_reveal"/>
+            <internal name="emojiverse_renew_name"/>
+            <internal name="emojiverse_start_auction"/>
+            <internal name="emojiverse_place_bid"/>
+            <internal name="emojiverse_settle_auction"/>
+            <internal name="emojiverse_cancel_auction"/>
+            <internal name="emojiverse_make_permanent"/>
+            <internal name="emojiverse_sweep_commitment"/>
+            <internal name="emojiverse_push_term"/>
+            <internal name="emojiverse_adopt_item"/>
+            <internal name="emojiverse_owner_synced"/>
+        </msg_in>
+        <msg_out>
+            <internal name="emojiverse_mint"/>
+            <internal name="emojiverse_update_expiry_req"/>
+            <internal name="emojiverse_sync_name_owner"/>
+            <internal name="emojiverse_rejected_refund"/>
+            <internal name="emojiverse_sweep_bounty"/>
+            <internal name="outbid_notification"/>
+        </msg_out>
+        <!--
+            R26-I1. SIX OF THESE ROWS NAMED THE WRONG CONDITION, all six because
+            an ITEM or COLLECTION meaning had been written against a REGISTRAR
+            number. Re-derived from `emoji_registrar_v4.tolk`'s own constants —
+            which is why R17-39's rule (never reuse a number for a second
+            predicate) exists, and why an error table copied between contracts
+            is the exact hazard it warns about.
+
+                402  was "Not the minter"        -> ERR_BAD_SIGNATURE
+                406  was "Name is not registered"-> ERR_INSUFFICIENT_PAYMENT
+                410  was "Not the name owner"    -> ERR_BAD_PRICE_BOUND
+                414  was "Term may only be extended" -> ERR_COMMIT_TOO_NEW
+                421  was "Item is already from the current issuance"
+                                                 -> ERR_BAD_ADMIN_TIMELOCK
+                442  was "Name has lapsed past its grace period"
+                                                 -> ERR_ALREADY_PERMANENT
+
+            The three displaced meanings are real and reachable, so they are
+            added below under their true numbers (407, 408, 409) rather than
+            simply deleted. This list stays the user-reachable subset of the
+            registrar's 77 codes; `ErrRegistrar` in `wrappers/EmojiNft.ts` is
+            the complete map and is verified complete against the contract.
+        -->
+        <error code="401">Not the admin</error>
+        <error code="402">Signature is not valid for this request</error>
+        <error code="404">Number of years is out of range</error>
+        <error code="405">Name is already registered</error>
+        <error code="406">Not enough GRAM attached</error>
+        <error code="407">Name is not registered</error>
+        <error code="408">Name has lapsed past its 90-day grace period</error>
+        <error code="409">Not the name owner</error>
+        <error code="410">Price moved outside the bound you signed</error>
+        <error code="412">Emoji count below 1</error>
+        <error code="413">No commitment found — start the registration again</error>
+        <error code="414">Commitment is too new — wait, then reveal</error>
+        <error code="415">Commitment expired — start the registration again</error>
+        <error code="425">Attestation expired — retry</error>
+        <error code="427">Single emoji are released through drops only</error>
+        <error code="428">A drop is already running for this name</error>
+        <error code="430">The auction has ended</error>
+        <error code="431">The auction is still live</error>
+        <error code="432">Bid is below the minimum next bid</error>
+        <error code="434">Not available — in a drop or still held</error>
+        <error code="435">Emoji count above the 7-emoji cap</error>
+        <error code="440">Contains a skin-tone modifier</error>
+        <error code="442">This name is already permanent — there is nothing to renew</error>
+        <error code="448">Total term would exceed the 10-year horizon</error>
+        <error code="450">Contains a blocked look-alike emoji</error>
+        <error code="451">Longer than the 110-byte TEP-81 budget</error>
+        <error code="456">Attested emoji count does not match the bytes</error>
+        <error code="457">Not well-formed UTF-8</error>
+        <error code="460">URI suffix is not ASCII, not URI-safe, or over the 3-cell chain</error>
+        <error code="462">Codepoint is not in the emoji namespace</error>
+        <error code="463">Keycap base without its U+20E3 mark</error>
+        <error code="465">Unknown operation</error>
+        <error code="468">Message body does not match the operation's shape</error>
+        <error code="472">Metadata URI does not encode the name being registered</error>
+    </interface>
+
+    <!--
+        The collection is ALSO the zone's TEP-81 responder — it answers
+        `dnsresolve` as a router and delegates to each name's own item, the way
+        `.ton`'s own collection does. tongo already detects `nft_collection`
+        from `get_collection_data` and cannot detect `dns` at all (dnsresolve
+        takes arguments), so neither is asserted here.
+    -->
+    <interface name="emojiverse_nft_collection">
+        <get_method name="handover"/>
+        <get_method name="collection_resolver"/>
+        <get_method name="minter"/>
+        <msg_in>
+            <internal name="emojiverse_mint"/>
+            <internal name="emojiverse_update_expiry_req"/>
+            <internal name="emojiverse_sync_owner"/>
+            <internal name="emojiverse_change_admin"/>
+            <internal name="emojiverse_set_minter"/>
+            <internal name="emojiverse_set_resolver"/>
+            <internal name="emojiverse_set_content"/>
+            <internal name="emojiverse_set_royalty"/>
+        </msg_in>
+        <msg_out>
+            <internal name="emojiverse_init_or_reassign"/>
+            <internal name="emojiverse_update_expiry"/>
+            <internal name="emojiverse_owner_synced"/>
+            <internal name="emojiverse_rejected_refund"/>
+        </msg_out>
+        <!--
+            R28-C. THE COLLECTION'S ERROR TABLE, RE-DERIVED FROM THE "exit codes"
+            CONSTANT BLOCK IN `contracts/emoji_nft_collection.tolk`.
+
+            R26-I1 rebuilt the ITEM's and the REGISTRAR's tables from the
+            contracts and left this one at the three rows it shipped with, so 14
+            of the collection's 17 codes had no sentence and reached a user as a
+            bare number through tongo's `GetContractError`. Same defect, same
+            file, one interface over.
+
+            `70`, `460`, `461`, `465` and `468` deliberately carry the numbers
+            other contracts in this system already use for the identical
+            predicate (contract comment, :55-60 and :71-74) — R17-39's hazard is
+            one number meaning two things across contracts, and the cure is the
+            same number for the same meaning, so a client can map a code without
+            first working out which door answered.
+        -->
+        <error code="70">Subdomain is not byte-aligned (TEP-81)</error>
+        <error code="401">Not the admin</error>
+        <error code="402">Not the minter</error>
+        <error code="403">Sender is not the item it claims to be</error>
+        <error code="405">Royalty is not a fraction in [0, 1]</error>
+        <error code="407">Not enough GRAM attached to relay the ownership sync</error>
+        <error code="408">Expiry is outside the range this collection accepts</error>
+        <error code="409">Collection content is malformed or too large</error>
+        <error code="410">Address must not be the zero address</error>
+        <error code="411">The 48-hour handover timelock has not elapsed</error>
+        <error code="412">Nothing is staged for this handover step</error>
+        <error code="413">Only the nominated successor may accept</error>
+        <error code="460">Metadata suffix is not ASCII, not URI-safe, or over the 3-cell chain</error>
+        <error code="461">Royalty or payout destination is not in the basechain</error>
+        <error code="465">Unknown operation</error>
+        <!-- R30-D7: added with R31-3, which gave the collection the registrar's
+             ERR_SELF_REFERENCE guard on ChangeAdmin and SetMinter. -->
+        <error code="467">That address is this contract — a config slot may not point at itself</error>
+        <error code="468">Message body does not match the operation's shape</error>
+        <error code="479">Item index is negative — there is no such item</error>
+    </interface>
+
+    <interface name="emojiverse_nft_item">
+        <get_method name="get_name_record"/>
+        <get_method name="get_tier"/>
+        <get_method name="get_name_data"/>
+        <get_method name="get_records"/>
+        <msg_in>
+            <internal name="emojiverse_init_or_reassign"/>
+            <internal name="emojiverse_update_expiry"/>
+            <internal name="emojiverse_sync_owner"/>
+            <internal name="emojiverse_resync_owner"/>
+            <internal name="emojiverse_set_record"/>
+            <!--
+                R26-I1. THE TEP-81-ECOSYSTEM WRITE OPCODE. WITHOUT THESE TWO ROWS
+                A "LINK DOMAIN" ON ONE OF OUR ITEMS RENDERS AS AN UNDECODED BLOB.
+
+                The item has accepted `change_dns_record#4eb1f0f9` since R20-3 and
+                it is the ONLY write path any stock wallet knows: Tonkeeper's
+                `NFTEncoder.nftLinkBody`, MyTonWallet's
+                `DnsItem.buildChangeDnsWalletMessage`, tonweb's
+                `DnsItem.createChangeContentEntryBody` and dns.ton.org all build
+                exactly this body and send it AT THE ITEM. Measured exit 0 at
+                Tonkeeper's 0.02 and at MyTonWallet's hardcoded
+                `TON_GAS.changeDns` of 0.015. An op that is the single most
+                common holder action on the contract, and the interface said the
+                item did not take it.
+            -->
+            <internal name="emojiverse_change_dns_record"/>
+            <internal name="emojiverse_delete_dns_record"/>
+        </msg_in>
+        <msg_out>
+            <internal name="emojiverse_sync_owner"/>
+            <internal name="emojiverse_rejected_refund"/>
+        </msg_out>
+        <!--
+            R26-I1. THE ITEM ERROR TABLE, RE-DERIVED FROM
+            THE "exit codes" CONSTANT BLOCK IN `contracts/emoji_nft_item.tolk`.
+
+            It carried seven rows. Two of them named the wrong condition and
+            sixteen codes the item actually throws were absent, so a wallet
+            mapping an exit code through this table showed the user a sentence
+            about a different failure — worse than showing the number.
+
+              403  was "Not authorised".  403 is ERR_RESERVED: a foundation
+                   single that is deliberately non-transferable. A holder told
+                   "not authorised" retries with a different wallet; the correct
+                   copy is "this name cannot be transferred".
+              410  was "Not the owner".   410 is ERR_EXPIRED — the name is past
+                   `expiresAt + 90d`. That is the one refusal with a deadline
+                   attached and the one the user must act on (see the escrow
+                   note in docs/FRONTEND_TOUCHPOINTS.md § 7b); "not the owner"
+                   tells them to check their wallet instead of to renew.
+              401  ERR_NOT_OWNER — the commonest user failure on the contract —
+                   was not in the table at all.
+
+            All 23 codes below, ordered numerically. `70` and `333` are the
+            reference `nft-item.fc`'s own numbers, reused deliberately so an
+            integrator that already handles TEP-62 items sees the code it
+            expects (R9-5, R14B1-13).
+        -->
+        <error code="70">Subdomain is not byte-aligned (TEP-81)</error>
+        <error code="333">Transfer destination is not in the basechain</error>
+        <error code="401">Not the owner of this name</error>
+        <error code="402">Sender is not this item's collection</error>
+        <error code="403">This name is reserved and cannot be transferred</error>
+        <error code="405">Item is not initialised</error>
+        <error code="406">Records cannot be changed past the grace period</error>
+        <error code="407">Too many record categories (8 per name)</error>
+        <error code="410">This name has lapsed past its 90-day grace period</error>
+        <error code="411">The name is still valid — it cannot be reassigned yet</error>
+        <error code="412">Not enough GRAM attached (transfer floor is 0.04)</error>
+        <error code="414">Term may only be extended</error>
+        <error code="416">Record is too large (4 cells / 4,092 bits)</error>
+        <error code="417">Category 0 is the whole-dict selector, not a record</error>
+        <error code="418">Record message body is not the required length</error>
+        <error code="421">Item is already from the current issuance</error>
+        <error code="422">A name may not delegate to another resolver</error>
+        <error code="423">Item is not from any issuance and cannot be sold</error>
+        <error code="465">Unknown operation</error>
+        <error code="468">Message body does not match the operation's shape</error>
+        <error code="477">Renewal is not an item operation — renew at the registrar</error>
+        <error code="480">Record is too short to carry a TEP-81 tag (16 bits)</error>
+        <error code="708">Transfer body ends before forward_payload</error>
+    </interface>
+
+    <!-- ================================================================== -->
+    <!--  GET METHODS                                                        -->
+    <!-- ================================================================== -->
+
+    <get_method name="contractInfo">
+        <output fixed_length="true">
+            <int name="version">int64</int>
+            <int name="total_names">int64</int>
+            <int name="total_registrations">int64</int>
+            <int name="total_renewals">int64</int>
+            <int name="referral_bps">int64</int>
+            <int name="admin_timelock">int64</int>
+            <int name="max_emoji_count">int64</int>
+        </output>
+    </get_method>
+
+    <get_method name="traction">
+        <output fixed_length="true">
+            <int name="total_revenue">int257</int>
+            <int name="total_names">int64</int>
+            <int name="total_registrations">int64</int>
+            <int name="total_renewals">int64</int>
+        </output>
+    </get_method>
+
+    <get_method name="maxEmojiCount">
+        <output fixed_length="true">
+            <int name="max_emoji_count">int64</int>
+        </output>
+    </get_method>
+
+    <!--
+        (admin, pendingAdmin, pendingAdminAt, minter, pendingMinter,
+         pendingMinterAt, handoverLocked).
+
+        NOTE THE `nullable="true"` ON THE TWO `pending*` SLOTS. Unlike the item's
+        getters — which emit addr_none rather than a TVM null, as a house rule —
+        the collection's staged-handover getters return a genuine VmStkNull when
+        nothing is staged. Measured, not assumed:
+        audit/round18/tonapi/A_contract_shape.spec.ts pins it at exactly two
+        nulls here and one in collection_resolver, and fails if that changes.
+
+        Without the attribute the generated precheck would be
+        `SumType != "VmStkSlice"` and would reject an unstaged collection, so the
+        emojiverse_nft_collection interface would never be detected. With it the
+        precheck becomes `!= "VmStkSlice" && != "VmStkNull"`, which is exactly
+        what nft_sale.xml:83 already does for nft_owner_address.
+    -->
+    <get_method name="handover">
+        <output fixed_length="true">
+            <slice name="admin">msgaddress</slice>
+            <slice name="pending_admin" nullable="true">msgaddress</slice>
+            <int name="pending_admin_at">int64</int>
+            <slice name="minter">msgaddress</slice>
+            <slice name="pending_minter" nullable="true">msgaddress</slice>
+            <int name="pending_minter_at">int64</int>
+            <int name="handover_locked">bool</int>
+        </output>
+    </get_method>
+
+    <!-- (resolver, pendingResolver, pendingResolverAt). Same nullable rule. -->
+    <get_method name="collection_resolver">
+        <output fixed_length="true">
+            <slice name="resolver">msgaddress</slice>
+            <slice name="pending_resolver" nullable="true">msgaddress</slice>
+            <int name="pending_resolver_at">int64</int>
+        </output>
+    </get_method>
+
+    <get_method name="minter">
+        <output fixed_length="true">
+            <slice name="minter">msgaddress</slice>
+        </output>
+    </get_method>
+
+    <!-- (expiresAt, isReserved, isWithinGrace) -->
+    <get_method name="get_name_record">
+        <output fixed_length="true">
+            <int name="expires_at">int64</int>
+            <int name="is_reserved">bool</int>
+            <int name="is_within_grace">bool</int>
+        </output>
+    </get_method>
+
+    <!-- (emojiCount, syncNonce). 1 Mythic · 2 Legendary · 3 Epic · 4 Rare ·
+         5 Uncommon · 6-7 Common -->
+    <get_method name="get_tier">
+        <output fixed_length="true">
+            <int name="emoji_count">int64</int>
+            <int name="sync_nonce">int64</int>
+        </output>
+    </get_method>
+
+    <!-- Everything an indexer needs in one call. `owner` is addr_none, never a
+         TVM null, on an item that has never been issued. -->
+    <get_method name="get_name_data">
+        <output fixed_length="true">
+            <int name="index">int257</int>
+            <slice name="owner">msgaddress</slice>
+            <int name="expires_at">int64</int>
+            <int name="emoji_count">int64</int>
+            <int name="is_reserved">bool</int>
+        </output>
+    </get_method>
+
+    <!-- (recordCount, records). `records` is the RAW TEP-81 dict root —
+         Hashmap 256 -> ^DNSRecord, no leading maybe bit — and is null rather
+         than an empty cell when the holder has set nothing. -->
+    <get_method name="get_records">
+        <output fixed_length="true">
+            <int name="record_count">int64</int>
+            <cell name="records" nullable="true">DNS_RecordSet</cell>
+        </output>
+    </get_method>
+
+    <!-- ================================================================== -->
+    <!--  REGISTRAR MESSAGES                                                 -->
+    <!-- ================================================================== -->
+
+    <internal name="emojiverse_commit" fixed_length="true">
+        emojiverse_commit#00000010 query_id:uint64 commitment:uint256 = InternalMsgBody;
+    </internal>
+
+    <!--
+        Step two of commit/reveal. `raw_name` carries the UTF-8 name bytes with
+        no prefix, so `slice.bitsHash()` over it equals `name_hash`; that is what
+        lets the chain prove the bytes rather than trust them.
+    -->
+    <internal name="emojiverse_reveal" fixed_length="true">
+        emojiverse_reveal#00000011 query_id:uint64 name_hash:uint256 salt:uint256
+            emoji_count:uint16 num_years:uint16 sig_valid_until:uint64
+            parties:^EmojiverseRevealParties raw_name:^Cell content:^Cell
+            signature:^EmojiverseSignature = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_renew_name" fixed_length="true">
+        emojiverse_renew_name#00000002 query_id:uint64 name_hash:uint256 num_years:uint16 = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_start_auction" fixed_length="true">
+        emojiverse_start_auction#00000040 query_id:uint64 name_hash:uint256
+            emoji_count:uint16 num_years:uint16 start_bid:Coins duration:uint32
+            sig_valid_until:uint64 raw_name:^Cell content:^Cell
+            signature:^EmojiverseSignature = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_place_bid" fixed_length="true">
+        emojiverse_place_bid#00000041 query_id:uint64 name_hash:uint256 = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_settle_auction" fixed_length="true">
+        emojiverse_settle_auction#00000042 query_id:uint64 name_hash:uint256 = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_cancel_auction" fixed_length="true">
+        emojiverse_cancel_auction#00000043 query_id:uint64 name_hash:uint256 = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_make_permanent" fixed_length="true">
+        emojiverse_make_permanent#0000004b query_id:uint64 name_hash:uint256 = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_sweep_commitment" fixed_length="true">
+        emojiverse_sweep_commitment#00000027 query_id:uint64 commitment:uint256 = InternalMsgBody;
+    </internal>
+
+    <!-- Permissionless repair: re-asserts the term the registry already holds. -->
+    <internal name="emojiverse_push_term" fixed_length="true">
+        emojiverse_push_term#00000028 query_id:uint64 name_hash:uint256 = InternalMsgBody;
+    </internal>
+
+    <!-- Permissionless repair: re-mints an item that is not from the current
+         issuance. Refused when the nonces already agree, so it cannot seize. -->
+    <internal name="emojiverse_adopt_item" fixed_length="true">
+        emojiverse_adopt_item#00000029 query_id:uint64 name_hash:uint256 = InternalMsgBody;
+    </internal>
+
+    <!-- collection -> registrar, after an NFT changed hands on a marketplace -->
+    <internal name="emojiverse_owner_synced" fixed_length="true">
+        emojiverse_owner_synced#5ea3cc24 query_id:uint64 name_hash:uint256
+            new_owner:MsgAddress sync_nonce:uint32 = InternalMsgBody;
+    </internal>
+
+    <!--
+        Carries the exit code a throw WOULD have used, with the payment refunded.
+        Exists because a non-bounceable inbound message turns every `assert …
+        throw` into a silent confiscation; refunding instead of throwing is the
+        only fix, and the reason code keeps the client and the indexer informed.
+    -->
+    <internal name="emojiverse_rejected_refund" fixed_length="true">
+        emojiverse_rejected_refund#7e3a11c5 query_id:uint64 reason:uint32 = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_sweep_bounty" fixed_length="true">
+        emojiverse_sweep_bounty#5be3a077 query_id:uint64 = InternalMsgBody;
+    </internal>
+
+    <!-- registrar -> the .ton parent's resolver, keyed on the bare label -->
+    <internal name="emojiverse_sync_name_owner" fixed_length="true">
+        emojiverse_sync_name_owner#b2033a58 query_id:uint64 label_hash:uint256
+            new_owner:MsgAddress expires_at:uint32 = InternalMsgBody;
+    </internal>
+
+    <!-- ================================================================== -->
+    <!--  COLLECTION MESSAGES                                                -->
+    <!-- ================================================================== -->
+
+    <!-- registrar -> collection. `adopt` marks a repair rather than an issuance;
+         the collection zeroes it for any sender that is not the minter. R20-7
+         added `label` — the raw UTF-8 name, so the item can serve get_domain —
+         which the collection zeroes under the same rule and for the same reason. -->
+    <internal name="emojiverse_mint" fixed_length="true">
+        emojiverse_mint#1f04537a query_id:uint64 name_hash:uint256 owner:MsgAddress
+            expires_at:uint32 is_reserved:Bool emoji_count:uint8 sync_nonce:uint32
+            adopt:Bool individual_content:^Cell label:(Maybe ^Cell) = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_update_expiry_req" fixed_length="true">
+        emojiverse_update_expiry_req#3c81aa02 query_id:uint64 name_hash:uint256
+            new_expires_at:uint32 sync_nonce:uint32 = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_change_admin" fixed_length="true">
+        emojiverse_change_admin#94e81068 query_id:uint64 new_admin:MsgAddress = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_set_minter" fixed_length="true">
+        emojiverse_set_minter#61b4dd35 query_id:uint64 new_minter:MsgAddress = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_set_resolver" fixed_length="true">
+        emojiverse_set_resolver#61b4dd3a query_id:uint64 new_resolver:MsgAddress = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_set_content" fixed_length="true">
+        emojiverse_set_content#72c5ee46 query_id:uint64 collection_content:^Cell
+            common_content:^Cell = InternalMsgBody;
+    </internal>
+
+    <internal name="emojiverse_set_royalty" fixed_length="true">
+        emojiverse_set_royalty#83d6ff57 query_id:uint64
+            royalty:^EmojiverseRoyaltyParams = InternalMsgBody;
+    </internal>
+
+    <!-- ================================================================== -->
+    <!--  ITEM MESSAGES                                                      -->
+    <!-- ================================================================== -->
+
+    <!--
+        collection -> item. This is the mint/repair message. `content` is a
+        MAYBE ref, not a plain ref: an item may be initialised with no
+        individual content.
+    -->
+    <internal name="emojiverse_init_or_reassign" fixed_length="true">
+        emojiverse_init_or_reassign#2b71c34f query_id:uint64 owner:MsgAddress
+            expires_at:uint32 is_reserved:Bool emoji_count:uint8 sync_nonce:uint32
+            content:(Maybe ^Cell) label:(Maybe ^Cell) authoritative:Bool adopt:Bool
+            = InternalMsgBody;
+    </internal>
+
+    <!-- Same opcode as the collection's update_expiry_req, different shape: the
+         item's copy carries no name_hash (it IS the name) and adds the
+         `authoritative` bit. tongo's multipleMsgsDecoder separates them by
+         requiring an exact-length read. -->
+    <internal name="emojiverse_update_expiry" fixed_length="true">
+        emojiverse_update_expiry#3c81aa02 query_id:uint64 new_expires_at:uint32
+            authoritative:Bool sync_nonce:uint32 = InternalMsgBody;
+    </internal>
+
+    <!-- item -> collection -> registrar, after a TEP-62 transfer -->
+    <internal name="emojiverse_sync_owner" fixed_length="true">
+        emojiverse_sync_owner#4d92bb13 query_id:uint64 index:uint256
+            new_owner:MsgAddress sync_nonce:uint32 = InternalMsgBody;
+    </internal>
+
+    <!-- Permissionless: re-drives this item's owner upwards to the registry. -->
+    <internal name="emojiverse_resync_owner" fixed_length="true">
+        emojiverse_resync_owner#7e5a9c01 query_id:uint64 = InternalMsgBody;
+    </internal>
+
+    <!--
+        The holder's record writer, in this project's own wire shape. The
+        ecosystem's `change_dns_record#4eb1f0f9` is an ALIAS onto the same
+        function (see below), so the two entry points cannot diverge on guards,
+        body-shape checks or the rent charge. A null `record` deletes the entry,
+        and deleting the last one nulls the whole dict — which is what keeps the
+        contract from ever answering a full match with an empty cell, the shape
+        that makes tonapi answer 500.
+    -->
+    <internal name="emojiverse_set_record" fixed_length="true">
+        emojiverse_set_record#7e5a9c02 query_id:uint64 category:uint256
+            record:(Maybe ^Cell) = InternalMsgBody;
+    </internal>
+
+    <!--
+        ==================================================================
+        R26-I1 · `change_dns_record#4eb1f0f9` — THE ONE OPCODE EVERY WALLET
+        SENDS, AND THE ONE THIS FILE USED TO DENY
+        ==================================================================
+
+        WHAT THIS BLOCK REPLACES. The `emojiverse_set_record` comment above
+        used to read, verbatim: "NOT TEP-81 `change_dns_record` (0x4eb1f0f9):
+        that opcode is not accepted by this item, which is why the MyTonWallet
+        zone entry ships `isLinkable: false`." Both halves were false on the
+        shipped build. `contracts/emoji_nft_item.tolk` has carried a
+        `struct (0x4eb1f0f9) ChangeDnsRecord` arm since R20-3 — measured exit 0
+        at Tonkeeper's 0.02 and MyTonWallet's 0.015 — and all three published
+        descriptors (`integration/README.md`, `integration/emojiZone.ts`,
+        `integration/tonapi/zoneDescriptor.ts`) ship `isLinkable: true`, pinned
+        by tests/IntegrationDescriptor.spec.ts. A schema that says an item
+        refuses an op it accepts is worse than a missing schema: it is the
+        artifact an integrator reads INSTEAD of the contract.
+
+        THE WIRE SHAPE IS **NOT** `value:(Maybe ^DNSRecord)`, AND THAT IS WHY
+        THERE ARE TWO CONSTRUCTORS HERE. Read at source in four clients:
+
+            dns-contract/func/nft-item.fc:207   int has_value = in_msg_body.slice_refs() > 0;
+            tonweb      DnsItem.createChangeContentEntryBody   body.refs[0] = value  (no bit)
+            MyTonWallet DnsItem.buildChangeDnsWalletMessage    .storeRef(...)        (no bit)
+            Tonkeeper   NFTEncoder.nftLinkBody                 .storeRef(...)        (no bit)
+
+        The body is op(32) + query_id(64) + key(256) = **352 data bits exactly**,
+        and the REF's PRESENCE — not a Maybe bit — is the set/delete
+        discriminator. The item asserts that 352 verbatim
+        (`ERR_BAD_RECORD_BODY` 418) and refuses more than one ref. A single
+        `(Maybe ^Cell)` declaration would be 353 bits and would fail to decode
+        every real client's message; a mandatory `^Cell` would fail to decode
+        every DELETE. So the two shapes are declared separately under one tag,
+        exactly as `emojiverse_update_expiry` / `emojiverse_update_expiry_req`
+        already are: `multipleMsgsDecoder` (abi/messages.go:41) tries every
+        decoder registered for a tag and takes the one that consumes the body
+        exactly, and these two are mutually exclusive by ref count. If tongo's
+        own `dns.xml` also registers this tag, that same rule resolves it and
+        the fields decode identically either way — while the DELETE shape is one
+        only this schema accepts.
+
+        THE NAMES ARE PREFIXED. `emojiverse_*` cannot collide with a
+        `change_dns_record` already registered elsewhere in the directory, which
+        keeps this file the pure addition its header promises.
+
+        THIS IS THE FILE'S FIRST ONE-STRUCT / TWO-CONSTRUCTOR MAPPING, and
+        `audit/round18/tonapi/B_offchain_module.spec.ts` (O8) does not model it
+        yet: its cross-check counts the fields in each `<internal>` and demands
+        the number match a `struct (0x…)` in contracts/. `ChangeDnsRecord` has
+        three fields — `queryId`, `key`, `rest: RemainingBitsAndRefs` — and the
+        DELETE constructor here has two, because `rest` is a ZERO-BIT residue
+        whose REF COUNT is the discriminator, not a field with a wire encoding.
+        The set form matches at three and passes. O8 needs to allow `n - 1` for a
+        struct whose trailing field is `RemainingBitsAndRefs`; until it does, it
+        reports this pair as a mismatch. Do not "fix" that by collapsing these
+        into one `(Maybe ^Cell)` declaration — that is 353 bits and would fail to
+        decode every message any real wallet sends.
+
+        ONE SHAPE IS DELIBERATELY A REFUSAL, NOT A WRITE. `key == 0` with no ref
+        is Tonkeeper's RENEW button (`nft-encoder.ts`, `nftRenewAmount =
+        toNano('0.02')`), and tonapi's `bath/dns.go:28` renders exactly that
+        shape as "Domain Renew". Our term lives in the registrar, so the item
+        answers `477 ERR_RENEW_AT_REGISTRAR` and refunds rather than render a
+        renewal that did not happen. It decodes as `emojiverse_delete_dns_record`
+        with `key = 0`; the 477 row in the item's error table above is the
+        sentence to show.
+
+        ==================================================================
+        R28-B. AND THAT DECLARATION IS WHAT *SUPPRESSES* THE "Domain Renew"
+        LABEL. VERIFIED FROM SOURCE, NOT HOPED FOR.
+        ==================================================================
+
+        The paragraph above stopped one sentence short of the useful claim, and
+        the useful claim is the whole reason a maintainer should take this file:
+        merging it does not merely DECODE the Renew tap, it stops tonapi calling
+        it a renewal. Three facts, read at source 2026-08-18 and exercised in
+        `audit/round28/B_tonapi_renew_label.spec.ts`:
+
+          1. The straw is keyed on the decoded op NAME, a plain string compare —
+             `HasOperation(abi.DeleteDnsRecordMsgOp)` (opentonapi
+             `pkg/bath/dns.go:28`) resolving to `b.decodedBody.Operation == name`
+             (`pkg/bath/matcher.go:227`, `pkg/bath/bubble_tx.go:119`). Not the
+             opcode: the NAME.
+          2. An interface's own decoders run BEFORE the global opcode table —
+             `for _, i := range interfaces { for _, f := range i.IntMsgs() ... }`
+             in tongo `abi/messages.go:311-318`, and only then
+             `opcodedMsgInDecodeFunctions[tag]`. Today nothing claims this tag at
+             the interface level: `NftItem.IntMsgs()` is `{nft_transfer,
+             get_static_data}` (`abi/interfaces.go:2448`) and tongo's own
+             `abi/schemas/dns.xml` has `<internal name="change_dns_record"/>`
+             COMMENTED OUT of the `dns` interface.
+          3. So on an account where `emojiverse_nft_item` is detected, the Renew
+             body decodes as `EmojiverseDeleteDnsRecord`, `HasOperation` is
+             false, `DNSRenewStraw` does not fire, and the transaction falls
+             through to `BubbleTx.ToAction` (`pkg/bath/bubble_tx.go:56`) as
+             `SmartContractExec{ Operation: "EmojiverseDeleteDnsRecord" }`.
+
+        BLAST RADIUS, MEASURED THE ONLY WAY THAT MATTERS: `DeleteDnsRecordMsgOp`
+        and `ChangeDnsRecordMsgOp` appear in exactly ONE non-test line in all of
+        `opentonapi/pkg` — `bath/dns.go:28`. Displacing the name therefore has
+        exactly one consequence and no others.
+
+        WHY IT IS WORTH SUPPRESSING. `DNSRenewStraw`'s Builder sets `Success =
+        tx.success`, and the item's refusal is `rejectAndRefund`: compute exit 0,
+        action ok, TRANSACTION SUCCEEDS. Measured on the shipping build —
+        0.019687265 of 0.02 returned at the live fee row, 0.018123600 at the
+        pessimistic one, registrar `expiryOf` unmoved. So the unpatched rendering
+        is not a greyed-out failure a user would question. It is a GREEN
+        "Domain Renew" for a term that did not move.
+
+        ==================================================================
+        THE ORDER OF THE TWO `<internal>` ROWS IN `<msg_in>` IS LOAD-BEARING.
+        SET FIRST, DELETE SECOND. DO NOT SWAP THEM.
+        ==================================================================
+
+        The interface loop takes the FIRST decoder that returns no error. It does
+        NOT apply `completedRead` — that check exists only inside
+        `multipleMsgsDecoder.Decode` (`abi/messages.go:47`), which is the GLOBAL
+        table's path, and it is the only reason tongo's own delete-then-change
+        ordering is safe there. `tlb.Unmarshal` into `{QueryId, Key}` succeeds
+        happily on a body that still has an UNREAD REF hanging off it, so a
+        delete-first interface list swallows every SET.
+
+        Measured both ways in the R28 spec: with the shipped order a link body
+        decodes `EmojiverseChangeDnsRecord`; with the rows reversed the same body
+        decodes `EmojiverseDeleteDnsRecord` — i.e. every "link domain to wallet",
+        the single most common holder action on the contract, would render as the
+        opposite of what it is. The `msg_in` list above is in the correct order
+        and the spec pins it.
+    -->
+    <internal name="emojiverse_change_dns_record" fixed_length="true">
+        emojiverse_change_dns_record#4eb1f0f9 query_id:uint64 key:uint256
+            value:^Cell = InternalMsgBody;
+    </internal>
+
+    <!-- Same tag, zero refs: TEP-81 delete. Also the shape Tonkeeper's Renew
+         button produces with `key = 0`, which the item refuses with 477. -->
+    <internal name="emojiverse_delete_dns_record" fixed_length="true">
+        emojiverse_delete_dns_record#4eb1f0f9 query_id:uint64 key:uint256 = InternalMsgBody;
+    </internal>
+
+</abi>

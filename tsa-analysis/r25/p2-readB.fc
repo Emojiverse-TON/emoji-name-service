@@ -1,0 +1,12 @@
+;; R25-P2 — localise the blind spot: read the UNBID lot (highBidder == null).
+;; hasAuction() only tests isFound (no value parse); auctionEndsAt()/minNextBid()
+;; parse the Auction value, which for an unbid lot begins with addr_none.
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+const int MID_HAS_AUCTION    = 124223;
+const int MID_AUCTION_ENDSAT = 89802;
+const int LOT_B = 0xcf086bebb18884ffec1bd25a8c7858cc64088d3983b06c011411e1959426cffe;
+() main() impure {
+    tsa_fetch_value(tsa_call_1_1(LOT_B, 1, MID_HAS_AUCTION), 1);
+    throw(1000);
+}

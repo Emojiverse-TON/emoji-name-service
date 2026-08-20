@@ -1,0 +1,13 @@
+;; R25-P5 — auctionOf() on the UNBID lot: RETURNS the optional address itself.
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+const int MID_AUCTION_OF = 93813;
+const int LOT_B = 0xcf086bebb18884ffec1bd25a8c7858cc64088d3983b06c011411e1959426cffe;
+() main() impure {
+    (slice hb, int hbid, int sbid, int ends, int yrs) = tsa_call_5_1(LOT_B, 1, MID_AUCTION_OF);
+    tsa_fetch_value(hbid, 1);
+    tsa_fetch_value(sbid, 2);
+    tsa_fetch_value(ends, 3);
+    tsa_fetch_value(yrs, 4);
+    throw(1000);
+}

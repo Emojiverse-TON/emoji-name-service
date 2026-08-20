@@ -1,0 +1,92 @@
+name: nightly
+
+# R21-I9 — THE GATE'S ASSERTION ABOUT ITSELF.
+#
+# ci.yml proves the tests pass. It cannot prove they would FAIL if a contract were
+# wrong, and the R21 regression-integrity meta-audit measured exactly how far
+# apart those two statements are: six deliberate contract breaks that the
+# 1,405-test `tests/**` gate did not notice. Five were caught only by pins under
+# `audit/` — which, at the time, no CI step ran — and one, deleting the admin
+# check from `SetNftCollection`, was caught by nothing in the repository.
+#
+# This workflow breaks the contracts on purpose, eight ways across two jobs, and
+# requires each break to turn a green test red. See scripts/mutation-smoke.mjs for
+# why those eight and audit/round21/integrity/ for the full 31-mutation campaign.
+#
+# A mutation that fails to apply or fails to COMPILE is reported as INVALID and
+# fails the job. It is never tabled as "0 newly red" — an earlier version of the
+# harness did exactly that for M17 and a non-run was very nearly recorded as a
+# clean result.
+#
+# It is nightly rather than per-push because it compiles and runs the suite five
+# times over (~25 min). A hole in the gate is not an emergency the way a red test
+# is; it is something you must not be able to go a week without hearing about.
+
+on:
+  schedule:
+    # 03:17 UTC. Off the hour on purpose — the top of the hour is when every
+    # scheduled job on the platform queues at once and slow-starts.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  # Also on any change to the gate's own definition or to the pins the smoke
+  # depends on: those are precisely the edits that can silently unwire it.
+  pull_request:
+    paths:
+      - 'package.json'
+      - 'vitest.config.ts'
+      - 'vitest.audit.config.ts'
+      - 'audit/quarantine.json'
+      - '.github/workflows/**'
+      - 'scripts/mutation-smoke.mjs'
+      - 'tests/RedTeam.spec.ts'
+      - 'tests/_opcodes.ts'
+
+jobs:
+  # Two sets, two runners, because they answer different questions and neither
+  # should be able to crowd the other out of the 90-minute box.
+  #
+  #   core — M4 / M12 / M13 / P4: load-bearing invariants (wipe-on-transfer, the
+  #          namespace floor, the R17-6 escrow counter, and the issuance
+  #          precondition itself). Canaries: if one stops going red, a property
+  #          the product rests on has quietly lost its pin.
+  #   gate — M2 / M5 / M14 / M17: the breaks that prove the R21-I wiring. Three
+  #          are caught ONLY by a file under audit/, so they fail the moment
+  #          `npm run test:audit` is unwired or the pin is quarantined.
+  mutation-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [core, gate]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+
+      # The smoke works in a mirror under the runner temp dir, never in the
+      # checkout, so a killed run cannot leave a deliberately broken contract
+      # behind for a later step to compile and publish.
+      - name: Mutation smoke (${{ matrix.set }}) — four deliberate breaks must each go red
+        run: node scripts/mutation-smoke.mjs --set ${{ matrix.set }}
+
+  # The quarantine is not a hiding place: drive every excluded audit/ file nightly
+  # and surface any that has gone green, because a green quarantined file is a
+  # regression pin sitting outside the gate. Expected to be red; never fails the
+  # build (see scripts/run-quarantine.mjs).
+  quarantine-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Drive the audit/ quarantine and report anything now green
+        run: npm run ci:quarantine

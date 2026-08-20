@@ -1,0 +1,103 @@
+;; ============================================================================
+;; R25-A2 — SettleAuction: A LOT MAY ONLY LEAVE THE MAP AGAINST NAME OR MONEY
+;; ============================================================================
+;; `SettleAuction` is PERMISSIONLESS and it is the only op that can destroy a lot
+;; holding a bid.  R17-13 and R24-2 both turn on the same promise: when the lot
+;; disappears, the winner gets EITHER the name (the hammer) OR their whole bid
+;; back (the F-1b abandonment).  Never neither.
+;;
+;; Driven c4: one lot (sha256 "U+1F680"), high bid 500 GRAM, endsAt 1800086760,
+;; escrowedTotal 500 GRAM, and the name is NOT registered.
+;;
+;;   P1 evaporation : lot gone AND name not issued AND winner not paid in full
+;;   P2 ledger      : escrow_after is either 0 (settled) or 500 GRAM (refused)
+;;   P3 solvency    : balance_after >= escrow_after + MIN_STORAGE
+;;   P4 value       : out_total <= msg_value + escrow released
+;; ============================================================================
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+
+const int MIN_STORAGE   = 150000000;
+const int MID_ESCROW    = 111031;   ;; totalEscrowedBids()
+const int MID_LIVELOTS  = 93613;    ;; liveAuctionCount()
+const int MID_ISREG     = 104754;   ;; isRegistered(nameHash)
+const int OP_SETTLE     = 66;       ;; 0x00000042
+const int LOT_HASH = 0xebbc0b2870eb323f2b6cffa5c493ceef81ae7eb36afc73d4e0367301631daec5;
+
+global slice initial_sender;
+global slice contract_address;
+global int initial_value;
+global int balance_before;
+global int escrow_before;
+global int lots_before;
+global int reg_before;
+global int out_total;
+global int message_count;
+
+() on_internal_message_send(int balance, int msg_value, cell in_msg_full, slice msg_body, int input_id) impure method_id {
+    tsa_forbid_failures();
+    slice cs = in_msg_full.begin_parse();
+    cs~load_uint(4);
+    initial_sender = cs~load_msg_addr();
+    contract_address = cs~load_msg_addr();
+    initial_value = cs~load_coins();
+
+    slice b = msg_body;
+    tsa_assert(b.slice_bits() == 352);
+    tsa_assert(b~load_uint(32) == OP_SETTLE);
+    b~load_uint(64);
+    tsa_assert(b~load_uint(256) == LOT_HASH);
+
+    balance_before = balance;
+    escrow_before  = tsa_call_1_0(1, MID_ESCROW);
+    lots_before    = tsa_call_1_0(1, MID_LIVELOTS);
+    reg_before     = tsa_call_1_1(LOT_HASH, 1, MID_ISREG);
+
+    cell c4 = tsa_get_c4(1);
+    tsa_make_address_random(initial_sender);
+    tsa_make_slice_independent_from_random_addresses(c4.begin_parse());
+    tsa_make_slice_independent_from_random_addresses(contract_address);
+    tsa_allow_failures();
+}
+
+() on_out_message(cell msg_full, slice msg_body, int receiver_contract_id, int sender_contract_id) impure method_id {
+    tsa_fetch_value(msg_full, message_count * 2);
+    tsa_fetch_value(msg_body, message_count * 2 + 1);
+    message_count += 1;
+    slice cs = msg_full.begin_parse();
+    cs~skip_bits(4);
+    cs~load_msg_addr();
+    cs~load_msg_addr();
+    out_total += cs~load_grams();
+}
+
+() main() impure {
+    out_total = 0; message_count = 0;
+    balance_before = 0; escrow_before = 0; lots_before = 0; reg_before = 0;
+
+    tsa_send_internal_message(1, 0);
+
+    int balance_after = tsa_get_balance(1);
+    int escrow_after  = tsa_call_1_0(1, MID_ESCROW);
+    int lots_after    = tsa_call_1_0(1, MID_LIVELOTS);
+    int reg_after     = tsa_call_1_1(LOT_HASH, 1, MID_ISREG);
+
+    tsa_fetch_value(balance_before, 100);
+    tsa_fetch_value(initial_value, 101);
+    tsa_fetch_value(escrow_before, 102);
+    tsa_fetch_value(out_total, 103);
+    tsa_fetch_value(message_count, 104);
+    tsa_fetch_value(balance_after, 105);
+    tsa_fetch_value(escrow_after, 106);
+    tsa_fetch_value(lots_before, 107);
+    tsa_fetch_value(lots_after, 108);
+    tsa_fetch_value(reg_after, 109);
+
+    int gone       = lots_after < lots_before;
+    int evaporated = gone;  ;; COVERAGE CONTROL: fires iff the lot actually left the map
+    int ledger_bad = 0;
+    int solv_bad   = 0;
+    int value_bad  = 0;
+
+    throw_if(1000, evaporated | ledger_bad | solv_bad | value_bad);
+}

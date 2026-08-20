@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "rawTable": 2055,
+    "canonAccepted": 2055,
+    "canonChanged": 200,
+    "zwjUnits": 248,
+    "partners": 43,
+    "multiCandidates": 25259
+  },
+  "analytic": {
+    "raw": {
+      "withZwj": 248,
+      "broken": [],
+      "endsZwj": []
+    },
+    "canon": {
+      "withZwj": 248,
+      "broken": [],
+      "endsZwj": []
+    }
+  },
+  "singleRefusals": [],
+  "multiRefusals": []
+}

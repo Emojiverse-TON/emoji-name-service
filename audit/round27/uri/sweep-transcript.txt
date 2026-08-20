@@ -1,0 +1,54 @@
+frozen entries              2055  (codepoints 1333 + sequences 722)
+accepted as 1-unit names    2055  (rejected: {})
+distinct canonical units    1855
+corpus (names under test)   177254
+
+── shape ─────────────────────────────────────────────────────
+suffix bytes    min 9  max 312  (ceiling 381)
+cells           {"1":152881,"2":24326,"3":47}
+non-ASCII suffixes                0
+over 3-cell ceiling                0
+
+── HTTP path fidelity ────────────────────────────────────────
+new URL() threw                   0
+pathname != /item/<suffix>        0
+fragment or query appeared        0
+origin moved                      0
+
+── round trips ───────────────────────────────────────────────
+decodeUriSuffix mismatches        0
+Vercel-route decode mismatches    0
+
+── collisions ────────────────────────────────────────────────
+suffix             distinct 177254 / 177254 names   collisions 0
+full URI           distinct 177254 / 177254 names   collisions 0
+origin pathname    distinct 177254 / 177254 names   collisions 0
+
+── samples ───────────────────────────────────────────────────
+  🚀🌙  ->  https://api.emojiverse.xyz/item/%F0%9F%9A%80%F0%9F%8C%99
+     bytes 24  cells 1  pathname /item/%F0%9F%9A%80%F0%9F%8C%99
+  #️⃣  ->  https://api.emojiverse.xyz/item/%23%EF%B8%8F%E2%83%A3
+     bytes 21  cells 1  pathname /item/%23%EF%B8%8F%E2%83%A3
+  🚀#️⃣  ->  https://api.emojiverse.xyz/item/%F0%9F%9A%80%23%EF%B8%8F%E2%83%A3
+     bytes 33  cells 1  pathname /item/%F0%9F%9A%80%23%EF%B8%8F%E2%83%A3
+  *️⃣  ->  https://api.emojiverse.xyz/item/*%EF%B8%8F%E2%83%A3
+     bytes 19  cells 1  pathname /item/*%EF%B8%8F%E2%83%A3
+  1️⃣2️⃣  ->  https://api.emojiverse.xyz/item/1%EF%B8%8F%E2%83%A32%EF%B8%8F%E2%83%A3
+     bytes 38  cells 1  pathname /item/1%EF%B8%8F%E2%83%A32%EF%B8%8F%E2%83%A3
+  🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿  ->  https://api.emojiverse.xyz/item/%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%A5%F3%A0%81%AE%F3%A0%81%A7%F3%A0%81%BF%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF
+     bytes 168  cells 2  pathname /item/%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%A5%F3%A0%81%AE%F3%A0%81%A7%F3%A0%81%BF%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF
+  🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿  ->  https://api.emojiverse.xyz/item/%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%A5%F3%A0%81%AE%F3%A0%81%A7%F3%A0%81%BF%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B7%F3%A0%81%AC%F3%A0%81%B3%F3%A0%81%BF
+     bytes 252  cells 2  pathname /item/%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%A5%F3%A0%81%AE%F3%A0%81%A7%F3%A0%81%BF%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B7%F3%A0%81%AC%F3%A0%81%B3%F3%A0%81%BF
+
+  longest suffixes:
+     312 bytes / 3 cell(s)  👨‍🦯‍➡️🇦🇽👩‍🦽‍➡️🪹🏴󠁧󠁢󠁷󠁬󠁳󠁿🏋️‍♂️🇵🇸
+     303 bytes / 3 cell(s)  🔺🅿️🏴󠁧󠁢󠁷󠁬󠁳󠁿👩‍👩‍👧‍👧🪼👨‍👩‍👦‍👦🇧🇦
+     300 bytes / 3 cell(s)  🇪🇭🏊‍♀️🏴󠁧󠁢󠁥󠁮󠁧󠁿🇱🇻🧑‍🎤🏴󠁧󠁢󠁷󠁬󠁳󠁿📍
+     294 bytes / 3 cell(s)  👨‍👩‍👦‍👦📹🤾‍♀️🇱🇮💁‍♂️🇯🇪👩‍❤️‍💋‍👨
+     291 bytes / 3 cell(s)  🛡️👩‍❤️‍💋‍👩👨‍👨‍👧‍👧🏴󠁧󠁢󠁷󠁬󠁳󠁿👉☪️
+
+no problems found in the corpus sweep.
+
+── ceiling ───────────────────────────────────────────────────
+widest single unit  🏴󠁧󠁢󠁥󠁮󠁧󠁿  28 raw bytes -> 84 encoded
+MAX_NAME_BYTES 110 fully encoded = 330 bytes; 3 cells hold 381

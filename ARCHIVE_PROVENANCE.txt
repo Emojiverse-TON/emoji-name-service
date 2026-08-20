@@ -1,0 +1,53 @@
+EMOJI NAME SERVICE — ARCHIVE PROVENANCE
+=======================================
+
+Round:     R31 (over R26)
+Built:     2026-08-19
+Compiler:  Tolk 1.4.2 (@ton/tolk-js)
+
+CODE HASHES — freshly compiled from contracts/ at packaging time and verified
+against every document that publishes them (node verify-hashes.mjs):
+
+  ok   emoji_registrar_v4    published 429B0BC5A0DABB93  built 429B0BC5A0DABB93
+  ok   emoji_nft_collection  published 5906AEC77F285718  built 5906AEC77F285718
+  ok   emoji_nft_item        published AA2B986243C3679A  built AA2B986243C3679A
+  ok   emoji_resolver_v2     published F361D2B140F00C86  built F361D2B140F00C86
+
+ALL FOUR MOVED IN R31. They also all moved in R26. Every NFT item address
+derives from the collection address, and the collection address derives from the
+collection code plus its genesis storage, which carries the registrar address.
+THE VANITY SALT MUST BE RE-MINED. Any salt mined against an earlier build is
+dead, and the salt cannot be changed after the first mint.
+
+TEST STATE AT PACKAGING
+  tests/    1534 passed · 1 failed · 6 skipped   (86 files)
+  audit/    1519 passed · 0 failed · 13 skipped  (260 files)
+
+  The single failure is tests/R10WireFormat.spec.ts R10-10c, which is
+  DELIBERATE and is the launch blocker documented in docs/config-baseline.txt:
+  that file carries only network config params 18 and 43, and the test is red
+  until it is refreshed from a network that can reach toncenter. Run
+
+      node scripts/config-snapshot.mjs > docs/config-baseline.txt
+
+  before deploying. Every "live gas row" figure in the audit reports rests on
+  MAINNET_LIVE, which matches the sandbox zerostate but has not been checked
+  against a real mainnet BOC since that file was truncated.
+
+OTHER GATES, ALL CLEAN AT PACKAGING
+  npx tsc --noEmit              clean
+  node verify-hashes.mjs        4/4 across 3 published documents
+  npm run bench:gas:check       clean, every handler within tolerance
+  npm run check:table           1333 codepoints, 722 sequences, sha256 ee0cd211…
+  npm run verify:scan           clean
+  check-vendored.mjs            every vendored pair byte-identical
+  signer selftest-guards        S1-S10 all proven to fire
+
+DEPLOY PATH — CHANGED THIS ROUND, READ THIS
+  The vanity miner and the deploy script used to read different configuration,
+  so following the miner's own printed instruction produced a DIFFERENT address
+  than the one mined. That is fixed structurally: the miner now writes a
+  deploy-config.json carrying all 22 address-affecting inputs, the salt, the
+  expected addresses and the four code hashes, and the deploy script consumes
+  that file and refuses every address-affecting environment variable. See
+  AUDIT_R30_R31.md (R31-F8) and docs/LAUNCH_READINESS.md.

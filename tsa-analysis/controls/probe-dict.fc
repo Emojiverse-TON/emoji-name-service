@@ -1,0 +1,27 @@
+;; CALIBRATION PROBE 4 — can TSA read the DRIVEN c4's dictionaries at all?
+;; No message is sent; we only call the registrar's own get-methods on the
+;; supplied c4 and export what they return. Expected on the driven state:
+;;   totalNames = 3, isRegistered(rocket-moon) = -1, hasAuction(rocket) = -1,
+;;   minNextBid(rocket) = 525 TON, expiryOf(rocket-moon) > 0.
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+
+const int MID_TOTAL_NAMES    = 90259;
+const int MID_IS_REGISTERED  = 104754;
+const int MID_EXPIRY_OF      = 122592;
+const int MID_HAS_AUCTION    = 124223;
+const int MID_MIN_NEXT_BID   = 90227;
+const int MID_ESCROW         = 111031;
+
+const int LOT_HASH  = 0xebbc0b2870eb323f2b6cffa5c493ceef81ae7eb36afc73d4e0367301631daec5;
+const int NAME_HASH = 0xab423bb926f0669bb3dc95cc82071a4939ee808745eb5190a281830a0d46969d;
+
+() main() impure {
+    tsa_fetch_value(tsa_call_1_0(1, MID_TOTAL_NAMES), 1);
+    tsa_fetch_value(tsa_call_1_0(1, MID_ESCROW), 2);
+    tsa_fetch_value(tsa_call_1_1(NAME_HASH, 1, MID_IS_REGISTERED), 3);
+    tsa_fetch_value(tsa_call_1_1(NAME_HASH, 1, MID_EXPIRY_OF), 4);
+    tsa_fetch_value(tsa_call_1_1(LOT_HASH, 1, MID_HAS_AUCTION), 5);
+    tsa_fetch_value(tsa_call_1_1(LOT_HASH, 1, MID_MIN_NEXT_BID), 6);
+    throw(1000);
+}

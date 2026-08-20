@@ -1,0 +1,52 @@
+{
+  "baselined": true,
+  "measuredAt": "2026-08-19T10:59:52.882Z",
+  "note": "R26-3. Per-handler compute gas (gasUsed, summed per destination address inside each scenario's transaction tree), measured by scripts/gas-benchmark.ts against the four code hashes below. The funding constants these back — MINT_HOP_GAS, PUSH_TERM_GAS, REGISTER_COMPUTE_PER_BYTE, ADMIN_COMPUTE_BUDGET, MIN_TRANSFER_GAS — are baked into IMMUTABLE contracts, and the per-case specs that guard them assert bounds with slack, so a uniform 10-20% drift from a toolchain or config move fits under all of them at once. This file is what turns that into a diff. `--check` refuses to pass against different code hashes or a different environment rather than re-baselining silently, the same discipline as scripts/tsa-gate.mjs (R22-2).",
+  "thresholdPct": 1,
+  "thresholdFloorGas": 100,
+  "codeHashes": {
+    "emoji_registrar_v4": "429B0BC5A0DABB93",
+    "emoji_nft_collection": "5906AEC77F285718",
+    "emoji_nft_item": "AA2B986243C3679A",
+    "emoji_resolver_v2": "F361D2B140F00C86"
+  },
+  "environment": {
+    "@ton/tolk-js": "1.4.2",
+    "@ton/sandbox": "0.44.0",
+    "@ton/core": "0.61.0",
+    "configHash": "8BE066AC8D0EDE0C"
+  },
+  "handlers": {
+    "reveal.8B.registrar": 83246,
+    "reveal.8B.collection": 5746,
+    "reveal.8B.item": 3485,
+    "reveal.8B.resolver": 3247,
+    "commit.registrar": 6173,
+    "reveal.28B.registrar": 209445,
+    "reveal.28B.collection": 5746,
+    "reveal.28B.item": 3485,
+    "reveal.28B.resolver": 4372,
+    "reveal.42B.registrar": 306877,
+    "reveal.42B.collection": 5746,
+    "reveal.42B.item": 3485,
+    "reveal.42B.resolver": 4997,
+    "reveal.56B.registrar": 388586,
+    "reveal.56B.collection": 5746,
+    "reveal.56B.item": 3485,
+    "reveal.56B.resolver": 4372,
+    "reveal.100B.registrar": 652474,
+    "reveal.100B.collection": 5746,
+    "reveal.100B.item": 3485,
+    "reveal.100B.resolver": 4372,
+    "renew1y.registrar": 19961,
+    "renew1y.resolver": 6058,
+    "renew5y.registrar": 19961,
+    "renew5y.resolver": 6058,
+    "setRecord.item": 7060,
+    "transfer.item": 11895
+  },
+  "derived": {
+    "registerGasPerNameByte": 6187,
+    "registerGasAtMaxNameBytes": 714347
+  }
+}

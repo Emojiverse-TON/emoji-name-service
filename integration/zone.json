@@ -1,0 +1,392 @@
+{
+  "_README": [
+    "THE MACHINE-READABLE ZONE DESCRIPTOR. Read this if you are writing Go, Python, Rust,",
+    "Swift or Kotlin and do not want to parse TypeScript. It is the same data as",
+    "integration/emojiZone.ts (the drop-in) and integration/tonapi/zoneDescriptor.ts (the",
+    "wallet artifact), and it is CHECKED against them rather than kept in step by hand:",
+    "run `npx tsx integration/verifyZone.ts` — it fails loudly on any divergence.",
+    "",
+    "ADDRESSES ARE LIVE. Both `collection` and `collectionRaw` carry the deployed mainnet",
+    "collection as of 2026-08-19; `deployed: true` below says the same in one boolean. If",
+    "you ever receive this file with `deployed: false`, or with either address still",
+    "spelled PLACEHOLDER, do not wire anything against it.",
+    "",
+    "`collectionRaw` was the last placeholder standing: preflight K-3 compares the FRIENDLY",
+    "form only, so the raw form stayed unfilled through a green launch gate. It is the form",
+    "Go integrators paste (opentonapi's DomainSuffixes map is keyed by AccountID), so it is",
+    "the one that mattered most to the people this file exists for."
+  ],
+  "schemaVersion": 1,
+  "deployed": true,
+  "verifiedAt": "2026-08-19",
+  "zone": {
+    "collectionName": "Emoji Name Service",
+    "canonicalSuffix": "emojiverse.ton",
+    "suffixes": [
+      "emj",
+      "emoji",
+      "emojiverse.ton"
+    ],
+    "walletRowSuffixes": [
+      "emojiverse.ton"
+    ],
+    "aliasSuffixes": [
+      "emj",
+      "emoji"
+    ],
+    "collection": "EQCgVvls0cAemQI5KuWlr-jyfoXenhxoiKzFotSlrAJEmoji",
+    "collectionRaw": "0:a056f96cd1c01e9902392ae5a5afe8f27e85de9e1c6888acc5a2d4a5ac02449a",
+    "resolver": "EQCgVvls0cAemQI5KuWlr-jyfoXenhxoiKzFotSlrAJEmoji",
+    "flags": {
+      "isUnofficial": true,
+      "isRenewable": true,
+      "isLinkable": true,
+      "isTelemint": false
+    },
+    "_notes": {
+      "oneAddress": "collection == resolver, deliberately. The collection answers TEP-81 dnsresolve as a router and delegates to each name's own NFT item — the same split .ton uses, whose zone row also publishes the COLLECTION (EQC3dNlesg…).",
+      "suffixes": "what the CHAIN answers to: the collection consumes \\0emoji (48 bits) or \\0emj (32 bits) before the name label is read, so all three spellings are ONE name, one owner, one record set.",
+      "walletRowSuffixes": "what to put in a wallet zone table. MyTonWallet builds an NFT's display name as `${getDomain()}.${zone.suffixes[0]}` (src/api/chains/ton/util/tonCore.ts:346), so a shortest-first list would render every name as 🚀🌙.emj. Ask for the aliases in a follow-up.",
+      "isUnofficial": "true because config #4 does not serve this zone. In MyTonWallet it is a build-flavour filter (IS_FEATURE_LIMITED = IS_CORE_WALLET && !IS_GRAM_WALLET), so it costs nothing in Gram Wallet, the App Store build or either native build.",
+      "isRenewable": "names are rental; the expiry DATA in MyTonWallet comes from their server (api.mywallet.io/dns/getDomains), not from the chain, so the flag is inert until they add us.",
+      "isLinkable": "the item accepts change_dns_record (op 0x4eb1f0f9) on the same write path as our native SetRecord."
+    }
+  },
+  "label": {
+    "regex": {
+      "js": "^[\\p{Extended_Pictographic}\\u{FE0F}\\u{200D}\\u{20E3}\\u{1F1E6}-\\u{1F1FF}\\u{E0020}-\\u{E007F}#*0-9]{1,80}$",
+      "flags": "u",
+      "portableClass": "[#*0-9\\x{00A9}\\x{00AE}\\x{200D}\\x{203C}-\\x{2049}\\x{20E3}\\x{2122}-\\x{2139}\\x{2194}-\\x{21AA}\\x{231A}-\\x{2328}\\x{23CF}\\x{23E9}-\\x{23FA}\\x{24C2}\\x{25B6}-\\x{25C0}\\x{2600}-\\x{2764}\\x{2795}-\\x{27BF}\\x{2934}-\\x{2935}\\x{2B05}-\\x{2B1C}\\x{2B50}-\\x{2B55}\\x{3030}-\\x{303D}\\x{3297}-\\x{3299}\\x{FE0F}\\x{1F004}\\x{1F0CF}\\x{1F170}-\\x{1F19A}\\x{1F1E6}-\\x{1F251}\\x{1F300}-\\x{1F550}\\x{1F56F}-\\x{1F64F}\\x{1F680}-\\x{1F6FC}\\x{1F7E0}-\\x{1F7F0}\\x{1F90C}-\\x{1F9FF}\\x{1FA70}-\\x{1FAF8}\\x{E0062}-\\x{E0063}\\x{E0065}\\x{E0067}\\x{E006C}\\x{E006E}\\x{E0073}-\\x{E0074}\\x{E0077}\\x{E007F}]{1,80}",
+      "_notes": {
+        "whichToUse": "`js` needs a regex engine with Unicode property escapes (JS /u, ICU, PCRE, Go regexp does NOT support \\p{Extended_Pictographic}). `portableClass` needs nothing but \\x{...}: java.util.regex (Java 7+), ICU, PCRE, Python re with a translation of \\x{} to \\U0001XXXX.",
+        "java": "\\p{Extended_Pictographic} is a PatternSyntaxException in java.util.regex (measured on OpenJDK 21.0.10: 'Unknown character property name'). Use portableClass on Android. The property form in a Kotlin `val` is an ExceptionInInitializerError at class load, i.e. an app crash, not a rejected name.",
+        "measured": "portableClass compiled by java.util.regex and run against all 1,855 canonical single-emoji units of the frozen table: 0 rejected; 41 ranges, 2,077 code points, 693 over.",
+        "quantifier": "{1,80} counts CODE POINTS under /u (UTF-16 code units in Java/ICU). It is a loose ceiling: the widest legal cluster is a 7-code-point subdivision flag and the cap is 7 clusters. The CHAIN enforces the real bounds.",
+        "role": "PRE-FILTER, not a validator. It exists to stop a wasted RPC. A false accept costs one round trip; a false reject is a name that silently never resolves. Err permissive; ask the chain (see checkName) when you need the real answer."
+      }
+    },
+    "canonicalisation": {
+      "rule": "insert U+FE0F after every code point that is Emoji but not Emoji_Presentation, after stripping every existing U+FE0F",
+      "appliedBy": "the CLIENT, before hashing. dnsresolve hashes the query bytes verbatim.",
+      "reference": "canonicalLabel() in integration/emojiZone.ts; foldVs16()/parseEmojiName() in integration/tonapi/emojiNames.ts",
+      "example": {
+        "typed": "U+2764",
+        "hash": "U+2764 U+FE0F"
+      },
+      "whyItMatters": "a different label is a different sha256, which is a different item address — and the router answers for ANY label, so the wrong one yields a well-formed address that is not a wallet."
+    },
+    "caseFolding": {
+      "suffix": "case-insensitive",
+      "label": "never case-folded; fold ASCII only ([A-Z] -> [a-z]), because toLowerCase() rewrites code points the namespace can carry (U+2121 -> 'tel') and is not length-preserving (U+0130)"
+    },
+    "uriDressing": "one optional scheme://, then one trailing /, then one trailing . are stripped before the suffix match. Nothing else."
+  },
+  "dns": {
+    "standard": "TEP-81",
+    "categories": {
+      "wallet": "e8d44050873dba865aa7c170ab4cce64d90839a34dcfd6cf71d14e0205443b1b",
+      "dns_next_resolver": "19f02441ee588fdb26ee24b2568dd035c3c9206e11ab979be62e55558a1d17ff"
+    },
+    "tags": {
+      "dns_smc_address": "0x9fd3",
+      "dns_next_resolver": "0xba93"
+    },
+    "queryShapes": [
+      {
+        "id": "zoneTable",
+        "sentBy": "a client with a zone table (MyTonWallet, Gram Wallet, tonapi, Tonkeeper)",
+        "bytes": "\\0 + <label utf8> + \\0",
+        "leadingNul": true,
+        "example": {
+          "label": "🚀🌙",
+          "hex": "00f09f9a80f09f8c9900",
+          "bytes": 10,
+          "resolvedBits": 72
+        }
+      },
+      {
+        "id": "dotTonWalk",
+        "sentBy": "the emojiverse.ton NFT item delegating to us — i.e. every generic root walk",
+        "bytes": "<label utf8> + \\0",
+        "leadingNul": false,
+        "example": {
+          "label": "🚀🌙",
+          "hex": "f09f9a80f09f8c9900",
+          "bytes": 9,
+          "resolvedBits": 64
+        }
+      },
+      {
+        "id": "zoneRoot",
+        "sentBy": "tonweb / OpenMask with rootDnsAddress set to our collection",
+        "bytes": "\\0 + (\"emoji\"|\"emj\") + \\0 + <label utf8> + \\0",
+        "leadingNul": true,
+        "example": {
+          "label": "🚀🌙",
+          "hex": "00656d6f6a6900f09f9a80f09f8c9900",
+          "bytes": 16,
+          "resolvedBits": 120
+        }
+      }
+    ],
+    "guarantees": [
+      "the collection accepts the query with OR without a leading \\0 — both shapes are served",
+      "byte-aligned queries only; throws 70 otherwise, exactly like the reference root",
+      "resolved_bits is 0, 8, or exactly the query length — never more (tongo slices dom[bits/8:] with no bound check)",
+      "a query that continues in a ref cell returns (0, null) rather than answering for a deeper name",
+      "a lapsed name returns (0, null), never a stale address",
+      "sub-labels are refused rather than mis-resolved: pay.🚀🌙.emoji fails closed",
+      "the resolver stores nothing about any parent; adding a parent needs no migration"
+    ],
+    "unregisteredNamesResolve": {
+      "fact": "the collection is a router: for ANY well-formed label it returns dns_next_resolver pointing at item(sha256(label)), registered or not",
+      "consequence": "an unregistered name yields a well-formed address of an UNINIT account, and TON accepts transfers to uninit accounts",
+      "clientRule": "branch on the tag (0xba93 = keep walking, 0x9fd3 = payable) and confirm the final account is `active` before rendering a recipient"
+    }
+  },
+  "nft": {
+    "standards": [
+      "TEP-62",
+      "TEP-64",
+      "TEP-66",
+      "TEP-81"
+    ],
+    "collection": {
+      "address": "EQCgVvls0cAemQI5KuWlr-jyfoXenhxoiKzFotSlrAJEmoji",
+      "version": 2,
+      "getMethods": [
+        "get_collection_data",
+        "get_nft_address_by_index",
+        "get_nft_content",
+        "dnsresolve",
+        "royalty_params",
+        "collection_resolver",
+        "handover",
+        "minter",
+        "version"
+      ],
+      "indexDerivation": "index = sha256(canonical label, UTF-8 bytes) as uint256 — the same value the registrar calls nameHash, and the item's own index",
+      "content": "TEP-64 offchain: collection content is a URI cell; item content is commonContent + the percent-encoded label (see get_nft_content)"
+    },
+    "item": {
+      "getMethods": [
+        "get_nft_data",
+        "get_domain",
+        "get_full_domain",
+        "dnsresolve",
+        "get_records",
+        "get_name_data",
+        "get_name_record",
+        "get_tier"
+      ],
+      "absentGetMethods": [
+        "get_last_fill_up_time",
+        "get_editor",
+        "get_auction_info",
+        "get_revoked_time"
+      ],
+      "_absentNote": "all four are .ton-DNS-item methods with no analogue here (term lives in the registrar, no editor role, auctions are the registrar's, nothing is revocable). R30 CORRECTION: an earlier version of this note said recognition is what toncenter's DetectInterface does, gating on dnsresolve + get_domain. There is no DetectInterface symbol in ton-index-worker at all, and NFT recognition there gates on get_nft_data ALONE (tondb-scanner/src/smc-interfaces/Tokens.cpp:190). get_domain and dnsresolve are only reached inside an ADDRESS-equality gate against the two hardcoded DNS roots (Tokens.cpp:259-261, gate at :329), which we are not. See scanners.toncenter below.",
+      "recordCap": 8,
+      "recordCategoryBans": [
+        "category 0 (TEP-81's whole-dict selector) — rejected on write",
+        "sha256(\"dns_next_resolver\") on a NAME — rejected on write, because a name cannot delegate"
+      ],
+      "ownerChangeWipesRecords": true,
+      "_ownerChangeNote": "the record dict is cleared in the transaction that moves ownership, so a list-then-cancel round trip leaves the name resolving to nothing. Say so in your delisting copy."
+    },
+    "royalty": "TEP-66 royalty_params on the collection"
+  },
+  "limits": {
+    "maxNameBytes": 110,
+    "maxEmojiCount": 7,
+    "graceDays": 90,
+    "tonapiMaxDomainBytes": 127,
+    "tonapiBannedNameByteLengths": [
+      48,
+      52
+    ],
+    "tonkeeperMinUtf16Units": 8,
+    "_notes": {
+      "maxNameBytes": "set by the TEP-81 ROOT QUERY, not by tonapi: \\0 + \"ton\\0\" + \"emojiverse\\0\" + label + \\0 = 17 + 110 = 127 exactly. A 111-byte name would be registrable and permanently unresolvable — tonweb throws while BUILDING the cell.",
+      "tonapiBannedNameByteLengths": "tonapi rejects a DOMAIN NAME whose length is 48 or 52 bytes (it reads as an address). The guard runs on the string the caller sent, so each spelling hits it at a different label length.",
+      "tonkeeperMinUtf16Units": "seeIfInvalidDns rejects value.length < 8 in UTF-16 units, client-side. 🚀.emj is 6 and never leaves the phone; 🚀.emoji is 8; every .emojiverse.ton form passes. Measured over the 1,855 single-emoji names: .emj loses 1,345, .emoji loses 58, .emojiverse.ton loses 0."
+    }
+  },
+  "checkName": {
+    "how": "runGetMethod(<registrar>, \"checkName\", [<CANONICAL name cell>, <emojiCount>])",
+    "exit0": "the chain-side floor accepts these bytes. NOT \"the signer will sign this\" — see `policyOracle`.",
+    "why": "R30-D5 CORRECTION. This field used to read \"do not reimplement our name policy — this get method IS the issuance path, so it cannot drift from it\". Both halves were wrong. (1) checkName is a CODEPOINT-CLASS OVER-APPROXIMATION, not the policy: 693 of the 2,077 codepoints its floor accepts are not emoji at all, and it accepts 4,918 byte-spellings for 2,055 real names — 2,863 invisible variants (mostly VS-16 placements) that an honest signer refuses, so a user who trusts it can pay a commit deposit for a name whose Reveal can never be built. (2) It is unanswerable through a liteserver for a large slice of the namespace: the walk costs ~4,200 gas/byte and client_method_gas_limit is 300,000 (ton validator/impl/liteserver.hpp:81, an enum, not a config knob), so 546 of 1,744 measured legal ZWJ-heavy names return exit -14 on tonapi, tonweb, MyTonWallet and Tonkeeper. Use it as a floor check on the canonical form, over a 1M-gas RPC.",
+    "errors": {
+      "412": "emoji count below 1 — an empty or unit-less name has no tier",
+      "435": "emoji count above the 7-emoji namespace cap",
+      "440": "contains a skin-tone modifier",
+      "450": "contains a blocked look-alike emoji — a survivor exists for its class",
+      "451": "longer than the 110-byte TEP-81 budget",
+      "456": "the attested emoji count does not match the bytes",
+      "457": "not well-formed UTF-8",
+      "460": "the percent-encoded URI suffix does not fit one cell (1023 bits)",
+      "462": "a code point that is not in the emoji namespace, or one that is but sits in an illegal position (a tag character with no U+1F3F4 base open; a name ending on a joiner; a joiner followed by a continuer — another joiner, VS-16, or a keycap mark)",
+      "463": "a keycap base (0-9 # *) without its U+20E3 mark",
+      "471": "a variation selector (U+FE0F) in an impossible position — opening the name, or stacked on another variation selector. R30-D4: reachable from checkName and previously unpublished."
+    },
+    "policyOracle": {
+      "what": "the frozen off-chain normalizer — this is the name policy",
+      "files": [
+        "wrappers/normalization.ts",
+        "wrappers/emoji-table.json"
+      ],
+      "call": "normalizeEmojiName(input) -> { ok, canonical, emojiCount, reason?, suggestion? }",
+      "note": "Copy BOTH files together: policyHash() fingerprints the table, so a mismatched pair normalises under a ruleset the chain never published. Verify once at startup that your policyHash() equals normalizationPolicy().0 on the registrar."
+    },
+    "gasCeiling": {
+      "liteserver": 300000,
+      "liteserverSource": "ton validator/impl/liteserver.hpp:81 client_method_gas_limit (enum, not configurable)",
+      "tonlib": 1000000,
+      "tonlibSource": "ton crypto/smc-envelope/SmartContract.cpp:450",
+      "measured": {
+        "7x rocket 28B": 121405,
+        "3x kiss 81B": 342547,
+        "4x family 100B": 414378,
+        "4x kiss 108B": 454913
+      },
+      "overCeiling": "546 of 1,744 legal ZWJ-heavy names (audit/round31/verify/_out_C2_gas.json)"
+    }
+  },
+  "scanners": {
+    "_README": [
+      "R30. What each block explorer / chain scanner / indexer does with this zone,",
+      "established by reading each project's OWN SOURCE at the commit named, and by",
+      "replaying its parser against the compiled contracts in @ton/sandbox.",
+      "Regression suite: audit/round30/scanners/*.spec.ts.",
+      "Read `verdict` first; `evidence` is the file:line that establishes it."
+    ],
+    "toncenter": {
+      "source": "toncenter/ton-indexer @ eb9fbfa3 (2026-07-17), which vendors the PRODUCTION ton-index-worker. The standalone toncenter/ton-index-worker repo main branch is stale at 2f45efa4 (2025-03) and its Tokens.cpp differs — do not audit against it.",
+      "nftItems": {
+        "verdict": "indexed, in every item state including unminted shells",
+        "evidence": "tondb-scanner/src/smc-interfaces/Tokens.cpp:190 (5-slot type gate), :303 (get_nft_address_by_index must equal the item address), :320 (get_nft_content -> parse_token_data)",
+        "indexWidth": "full 256 bits: `index numeric` in Postgres (ton-index-postgres/src/migrate.cpp:326), `Index string` on the wire (ton-index-go/index/models/nft.go:32)",
+        "content": "{\"uri\": \"<commonContent + percent-encoded label>\"} — offchain TEP-64, byte-aligned, pure ASCII"
+      },
+      "dnsEntries": {
+        "verdict": "NEVER WRITTEN for this zone",
+        "evidence": "Tokens.cpp:328 process_domain_and_dns_data returns unless collection_address equals one of two compile-time constants: 0:b774d9…6ccf (.ton root) or 0:80d78a…73c2 (.t.me root), Tokens.cpp:259-261",
+        "consequence": [
+          "/api/v3/dns_records?domain=... returns [] (ton-index-go/index/crud/crud_dns.go:25 reads dns_entries only)",
+          "the toncenter address book `domain` field stays null for owners (crud.go:297)",
+          "nft_items.content has no `domain` key, where a .ton item has content {\"domain\":\"alice.ton\"}"
+        ],
+        "fixable": "not by any contract change — the gate is address equality against a constant. Upstream PR only, and it has to introduce the allowlist as well as our entry."
+      },
+      "actionLabels": {
+        "verdict": "change_dns_record with key==0 and no ref is labelled `renew_dns`, successfully, even though the item refuses and refunds it",
+        "evidence": "indexer/indexer/events/blocks/dns.py:42 (opcode-only test_self), :58-62 (key==0 -> DnsRenewBlock), messages/dns.py:11 (has_value = remaining_refs > 0)",
+        "fixable": "NO. The Python classifier has no interface gate and no ABI registry, unlike tonapi. Mitigate in our own UI and docs."
+      }
+    },
+    "tonapi": {
+      "source": "tonkeeper/opentonapi @ 2c93e12f (2026-08-18) and tonkeeper/tongo @ e6e47620 (2026-08-13)",
+      "detection": {
+        "verdict": "detected as NftItem / NftCollection",
+        "evidence": "tongo abi/inspect.go:171 runs every zero-argument method whose crc16 id is in the code cell's method dictionary (root.NextRef() as Hashmap<Uint19,_>), then abi/interfaces.go:1496 matches NftItem on GetNftDataResult"
+      },
+      "indexField": {
+        "verdict": "truncated to a meaningless int64",
+        "evidence": "pkg/api/nft_converters.go:24 `Index: item.Index.BigInt().Int64()`",
+        "note": "ecosystem-wide for hash-indexed NFTs; verified live on tonapi.io for the .ton root collection (sexcontact.ton reports index -8293690280373418629). Key on the item ADDRESS, never on tonapi's index."
+      },
+      "dnsResolveGuard": {
+        "verdict": "HTTP 400 for an FQDN of exactly 46 (with 0x prefix), 48 or 52 BYTES",
+        "evidence": "pkg/api/dns_handlers.go:78-79",
+        "reachableLabelBytes": {
+          "emojiverse.ton": [
+            33,
+            37
+          ],
+          "emoji": [
+            42,
+            46
+          ],
+          "emj": [
+            44,
+            48
+          ]
+        },
+        "mitigated": "assertTonapiSafe() in integration/tonapi/emojiNames.ts refuses all three spellings locally"
+      },
+      "renderPath": {
+        "verdict": "renders from our TEP-64 metadata, not the .ton DNS special case",
+        "evidence": "pkg/api/nft_converters.go:74 gates the domain-name/image override on collectionAddr == references.RootDotTon"
+      },
+      "backResolution": {
+        "verdict": "off until one line lands",
+        "evidence": "pkg/references/dns.go:10 DomainSuffixes — a hardcoded map that already carries a third-party zone (0:561b81…5e6a -> .vipx.ton), which is the precedent to cite"
+      }
+    },
+    "tonscan": {
+      "source": "catchain/tonscan @ e8f61171 (2025-03-25). Its README says the repo is a MIRROR and may lag; its data plane (api.ton.cat) is closed. Rendering-layer findings only.",
+      "search": "src/js/search.js:24 accepts any input of >= 8 UTF-16 units ending .ton — every <label>.emojiverse.ton passes; .emj and .emoji do not",
+      "nftIndex": "src/js/components/nft/PageNft.vue:28 does `response.index + 1`, which string-concatenates a decimal-string index and loses all precision on a JSON number",
+      "domainWidget": "src/js/components/address/ContractInfoDomain.vue:52-60 truncates with substr() (UTF-16 units, splits surrogate pairs) and appends '.ton' unconditionally. Not reachable while ton.cat classifies us as a plain nft_item; raise it if they ever add the zone."
+    },
+    "dton": {
+      "source": "CLOSED. Indexer is not published; API needs a key. Documentation-derived, docs.dton.io/examples.",
+      "detection": "code-level predicate account_state_state_init_code_method_name \"get_nft_data\" — satisfied, because our method dictionary decodes (audit/round30/scanners/S2_get_method_surface.spec.ts S2-1)",
+      "fields": [
+        "parsed_nft_index",
+        "parsed_nft_collection_address",
+        "parsed_nft_content_storage_type",
+        "parsed_nft_content_offchain_url"
+      ],
+      "dns": "no DNS or domain table in the documented schema"
+    },
+    "gasCeilings": {
+      "_README": "three different compile-time gas limits meet a get-method in the wild. Every zero-argument getter of ours fits the smallest; checkName at its byte ceiling does not.",
+      "liteserver_runSmcMethod": {
+        "gas": 300000,
+        "evidence": "ton validator/impl/liteserver.hpp:81 `client_method_gas_limit = 300000` (an enum, not configurable)",
+        "usedBy": [
+          "tonapi/tongo liteapi/client.go:522",
+          "tonweb over a liteserver",
+          "MyTonWallet",
+          "Tonkeeper"
+        ]
+      },
+      "tonlib_smc_runGetMethod": {
+        "gas": 1000000,
+        "evidence": "ton crypto/smc-envelope/SmartContract.cpp:450",
+        "usedBy": [
+          "toncenter v2 /runGetMethod",
+          "pytonlib",
+          "@ton/ton TonClient over toncenter"
+        ]
+      },
+      "ton_index_worker": {
+        "gas": 1000000,
+        "evidence": "same default; execute-smc.cpp never sets args.limits"
+      },
+      "checkNameCaveat": "checkName costs ~120k gas on a 28-byte name but ~447k on a legal 108-byte / 4-unit ZWJ name. Over a LITESERVER that is exit -14 (out of gas). Call it through toncenter v2 /runGetMethod, or validate client-side with the frozen normalization module."
+    },
+    "metadata": {
+      "nameMustBeFqdn": "the TEP-64 document's `name` must be `<label>.emojiverse.ton`. Nothing downstream appends the zone: tonapi does it only for RootDotTon (nft_converters.go:76) and toncenter only inside the same two-address gate (Tokens.cpp:445). See docs/VERCEL_NFT_PIPELINE.md."
+    }
+  },
+  "clients": {
+    "worksUnmodifiedToday": [
+      "tonapi / opentonapi — the TEP-81 walk in tongo is generic; GET /v2/dns/<name>.emojiverse.ton/resolve returns 200 with no patch",
+      "Tonkeeper web, desktop, Android, iOS — no character class anywhere; its gate is a length check and its resolver is tonapi",
+      "Telegram Wallet (@wallet / TON Space) — mainnet-verified 2026-08-12, funds delivered",
+      "tonweb and any generic TEP-81 walker — no suffix check at all",
+      "MyTonWallet / Gram Wallet, but only for ASCII sub-labels: alice.emojiverse.ton already passes their .ton row"
+    ],
+    "needsOneLine": {
+      "mytonwallet": "a zone row in src/config.ts:1049 (+ three native sites) — buys EMOJI labels through the pre-filter",
+      "opentonapi": "one DomainSuffixes line — buys back-resolution and NftItem.dns",
+      "tonkeeper-web": "one collection constant in KnownNFTDnsCollections — buys the Domains tab"
+    },
+    "needsNothing": [
+      "tonkeeper (resolution)",
+      "any TEP-81 walker"
+    ]
+  }
+}

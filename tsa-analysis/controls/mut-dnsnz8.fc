@@ -1,0 +1,41 @@
+;; ============================================================================
+;; CUSTOM CHECKER C — dnsresolve MUST NEVER OVER-REPORT RESOLVED BITS
+;; ============================================================================
+;; Property (TEP-81): for any byte-aligned subdomain slice of N bits and any
+;; category, `dnsresolve` must return bits_resolved <= N.
+;;
+;; Why it matters, in this system specifically: a client that continues a
+;; partial resolution does `dom[resolved_bits/8:]` with no bound check (tongo,
+;; contract/dns/dns.go:127 — the registrar's own source comment cites it). A
+;; resolver that reports MORE bits than it was handed makes the caller index
+;; past the end of its own buffer: a panic in tonapi, and in a client that does
+;; not panic, resolution of a DIFFERENT name than the user typed — a
+;; resolution-hijack primitive rather than a crash.
+;;
+;; The subdomain is symbolic (tsa_mk_int over the full N bits) so every byte
+;; pattern is in scope, including the leading-NUL self-reference form and
+;; embedded NUL terminators. N is fixed per run to keep the state space small;
+;; the runner sweeps N over 8/16/32/64/256.
+;;
+;; SUBDOMAIN_BITS and the target method id are substituted by the runner.
+;; ============================================================================
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+
+const int SUBDOMAIN_BITS = 8;
+const int MID_DNSRESOLVE = 123660;  ;; get fun dnsresolve(slice, uint256)
+
+() main() impure {
+    int raw = tsa_mk_int(SUBDOMAIN_BITS, 0);
+    slice sub = begin_cell().store_uint(raw, SUBDOMAIN_BITS).end_cell().begin_parse();
+    int category = tsa_mk_int(256, 0);
+
+    (int bits_resolved, cell record) = tsa_call_2_2(sub, category, 1, MID_DNSRESOLVE);
+
+    tsa_fetch_value(raw, 101);
+    tsa_fetch_value(category, 102);
+    tsa_fetch_value(bits_resolved, 103);
+
+    ;; over-report: the caller is told we consumed more of its buffer than exists
+    throw_if(1000, bits_resolved != 0);
+}

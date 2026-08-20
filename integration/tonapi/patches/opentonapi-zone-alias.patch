@@ -1,0 +1,313 @@
+From: Emoji Name Service <integrations@emojiverse.xyz>
+Subject: [PATCH] dns: add references.ZoneAliases, a string-to-string zone alias
+ table applied before the resolver walk
+
+WHAT THIS DOES
+--------------
+Adds a small `map[string]string` in `pkg/references/dns.go` and one call to
+it in `DnsResolve`, so that a short alias suffix is rewritten to the canonical
+name that already exists on chain before the TEP-81 walk starts.
+
+    GET /v2/dns/<emoji>.emoji/resolve   ->  walks <emoji>.emojiverse.ton
+    GET /v2/dns/<emoji>.emj/resolve     ->  walks <emoji>.emojiverse.ton
+
+Two entries, one target. `.emj` and `.emoji` are co-equal aliases of the same
+zone — the same NFT, the same owner, the same records; the collection's
+dnsresolve consumes either zone label before the name label is read — so they
+are two keys with one value, not two zones. Nothing about the map's shape
+changes to carry the second one: it is `map[string]string`, so an alias is one
+more line.
+
+`<emoji>.emojiverse.ton` already returns 200 on tonapi today, unmodified: the
+walk in tongo/contract/dns/dns.go is fully generic — no suffix allowlist, no
+depth cap, no .ton special-casing — and every hop of that name is a normal
+on-chain resolver. This patch changes nothing about how that name resolves. It
+only lets a second spelling reach the same walk.
+
+THE SECURITY PROPERTY, FIRST
+----------------------------
+AN ALIAS ENTRY CANNOT POINT THE RESOLVER AT AN ARBITRARY CONTRACT.
+
+The table holds no address. Both sides of every entry are strings, and the
+rewritten string is then resolved by the SAME blockchain-config-#4 root as
+every other request. So the only thing an entry can name is a domain that
+
+  * already exists under a real TLD, and
+  * whose owner has set its dns_next_resolver on chain.
+
+If the target is not owned, the walk 404s. If ownership changes, the alias
+follows the chain immediately, because nothing is cached here to go stale.
+
+That is categorically weaker than a root-override or resolver-address table,
+which would let an entry name a contract directly and hand it authority the
+chain never granted. This one cannot express that.
+
+The blast radius of a WRONG entry is also bounded by construction: an alias
+suffix is by definition a suffix that is not a TLD, so every input the rewrite
+can fire on is input that is currently guaranteed to 404. No name that resolves
+today can begin to resolve differently. `TestZoneAliasesCannotShadowARealTLD`
+asserts exactly that, so a future entry cannot quietly break the property.
+
+PLACEMENT
+---------
+The rewrite is applied AFTER the four existing guards (48/52 bytes, 46-byte
+"0x", >127 bytes, the sei1 regex), not before. Those guards are a heuristic on
+the string the caller actually sent, and an alias table must not be able to
+carry a name past them. The consequence is deliberate and documented on our
+side: both the alias spelling and the canonical spelling have to dodge the
+48/52-byte rule independently.
+
+CASE
+----
+Folded on the SUFFIX only, via an explicit `strings.ToLower` of the last label.
+The name label is never touched: these zones carry UTF-8 labels for which
+`strings.ToLower` is not a no-op (`İ` -> `i̇`, two code points), and rewriting
+those bytes would change the hash the resolver looks up and silently resolve a
+different name.
+
+TESTS
+-----
+`pkg/references/dns_test.go` adds four table tests: the rewrite and its no-ops
+(both aliases, both cases, and the near-misses `.emo`, `.emjs`, `.emojis` that
+must NOT be rewritten), the shadowing/idempotence security properties, the
+UTF-8 label cases, and the convergence property — two aliases of one zone must
+produce the same canonical name for the same label. `go vet` and `go test` pass
+on the extracted logic.
+
+RELATED, NOT INCLUDED HERE
+--------------------------
+A separate one-line change adds the collection to `DomainSuffixes`, which is
+what populates `NftItem.dns` and makes `/v2/accounts/{id}/dns/backresolve`
+return these names. That one is independent of this patch and is proposed on
+its own, following the `.dolboeb.t.me` and `.vipx.ton` precedents:
+
+    ton.MustParseAccountID("0:a056f96cd1c01e9902392ae5a5afe8f27e85de9e1c6888acc5a2d4a5ac02449a"): ".emojiverse.ton",
+
+Note the asymmetry, because it is a property of the two types and not an
+oversight: `ZoneAliases` is `map[string]string` and carries BOTH aliases, while
+`DomainSuffixes` is `map[tongo.AccountID]string` — one collection, one display
+suffix — so only one spelling is representable there. We pick the canonical
+`.emojiverse.ton`: it is what is stored and indexed, and it is the only form
+unmodified tonapi can resolve if a caller feeds a back-resolved name straight
+back into `/v2/dns/{name}/resolve`. Both aliases stay fully resolvable INPUTS;
+they are simply never what tonapi hands back.
+---
+ pkg/api/dns_handlers.go    |   7 ++++++-
+ pkg/references/dns.go      |  62 ++++++++++++++++++++++++++++++
+ pkg/references/dns_test.go | 114 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 182 insertions(+), 1 deletion(-)
+
+--- a/pkg/references/dns.go
++++ b/pkg/references/dns.go
+@@ -1,6 +1,8 @@
+ package references
+ 
+ import (
++	"strings"
++
+ 	"github.com/tonkeeper/tongo"
+ 	"github.com/tonkeeper/tongo/ton"
+ )
+@@ -15,5 +17,65 @@
+ 	//ton.MustParseAccountID("0:e1955aba7249f23e4fd2086654a176516d98b134e0df701302677c037c358b17"): "", //gg
+ }
+ 
++// ZoneAliases maps a short, non-existent suffix onto a real one that is already
++// owned on chain. It is applied to the request string, before the resolver walk
++// starts, so a resolution of an alias is byte-for-byte a resolution of the
++// canonical name.
++//
++// WHY THIS IS SAFE, AND WHY IT IS NOT A ROOT OVERRIDE.
++//
++// An entry here cannot point the resolver at an arbitrary contract. It can only
++// rewrite one suffix into another suffix, and the rewritten name is then walked
++// from the SAME blockchain-config-#4 root as every other name. So the target
++// must already be a domain that exists under a real TLD and whose owner set its
++// dns_next_resolver on chain. If the alias target is not owned, the walk 404s.
++// If ownership changes, the alias follows the chain, because there is nothing
++// cached here to go stale.
++//
++// Contrast a root-override or resolver-address table, which WOULD let an entry
++// name a contract directly and therefore hand it authority the chain never
++// granted. This map has no address in it at all, by construction: both sides
++// are strings, and every string is resolved by the existing walk.
++//
++// The blast radius of a wrong entry is confined to names ending in the alias
++// suffix. Because an alias suffix does not exist as a TLD, no name that
++// resolves today can begin to resolve differently — the rewrite only fires on
++// input that is currently guaranteed to 404.
++//
++// TWO KEYS MAY SHARE ONE VALUE. Aliases of the same zone are independent map
++// entries pointing at the same canonical name; the rewrite is a single lookup
++// either way, so there is no chaining and no ordering to get wrong.
++var ZoneAliases = map[string]string{
++	// Emoji Name Service. ".emoji" is not and cannot be a TLD: the on-chain
++	// root's contract has an empty recv_internal and is immutable. Names live
++	// under ".emojiverse.ton", which resolves through the normal walk today.
++	"emoji": "emojiverse.ton",
++	// ".emj" is the same zone under a shorter spelling, not a second one:
++	// <name>.emj and <name>.emoji are the same NFT with the same owner and the
++	// same records, because the collection consumes either zone label before
++	// the name label is read. Both therefore rewrite to the same canonical
++	// name, and a client may accept whichever the user typed.
++	"emj": "emojiverse.ton",
++}
++
++// ResolveZoneAlias rewrites a trailing alias suffix to its canonical form.
++// Names that do not end in a known alias are returned unchanged, so this is
++// safe to call unconditionally on every request.
++//
++// Matching is case-insensitive on the SUFFIX only. The label is never touched:
++// these zones carry UTF-8 labels for which Go's strings.ToLower is not a
++// no-op, and rewriting them would change the bytes the resolver hashes.
++func ResolveZoneAlias(domain string) string {
++	dot := strings.LastIndexByte(domain, '.')
++	if dot < 0 || dot == len(domain)-1 {
++		return domain
++	}
++	canonical, ok := ZoneAliases[strings.ToLower(domain[dot+1:])]
++	if !ok {
++		return domain
++	}
++	return domain[:dot+1] + canonical
++}
++
+ // use for checking ton-connect proofs
+ const AppDomain string = "tonapi.ton"
+--- a/pkg/api/dns_handlers.go
++++ b/pkg/api/dns_handlers.go
+@@ -84,11 +84,16 @@
+ 	if regexp.MustCompile(`^sei1[a-z0-9]{38}.*`).MatchString(params.DomainName) {
+ 		return nil, toError(http.StatusBadRequest, fmt.Errorf("domain is not allowed"))
+ 	}
++	// Rewrite a short zone alias to the canonical name that actually exists on
++	// chain. Deliberately AFTER the guards above: they are a security
++	// heuristic on the string the caller sent, and the alias table must not be
++	// able to move a name past them.
++	domainName := references.ResolveZoneAlias(params.DomainName)
+ 	dnsResolver, err := h.dnsResolver(ctx)
+ 	if err != nil {
+ 		return nil, toError(http.StatusInternalServerError, err)
+ 	}
+-	records, err := dnsResolver.Resolve(ctx, params.DomainName)
++	records, err := dnsResolver.Resolve(ctx, domainName)
+ 	if errors.Is(err, dns.ErrNotResolved) || errors.Is(err, core.ErrEntityNotFound) {
+ 		return nil, toError(http.StatusNotFound, err)
+ 	}
+--- /dev/null
++++ b/pkg/references/dns_test.go
+@@ -0,0 +1,114 @@
++package references
++
++import "testing"
++
++// TestResolveZoneAlias is a table test over the whole surface the alias table
++// exposes: the rewrite itself, the case rule, and — most importantly — the
++// inputs that MUST come back untouched, because every one of them is a name
++// that resolves today and must keep resolving to the same thing.
++func TestResolveZoneAlias(t *testing.T) {
++	cases := []struct {
++		name string
++		in   string
++		want string
++	}{
++		// the rewrite
++		{"alias is rewritten", "\U0001F680\U0001F319.emoji", "\U0001F680\U0001F319.emojiverse.ton"},
++		{"suffix case is folded", "\U0001F680\U0001F319.EMOJI", "\U0001F680\U0001F319.emojiverse.ton"},
++		{"suffix case is folded, mixed", "\U0001F680\U0001F319.EmOjI", "\U0001F680\U0001F319.emojiverse.ton"},
++
++		// the second alias of the same zone, on identical terms
++		{"short alias is rewritten", "\U0001F680\U0001F319.emj", "\U0001F680\U0001F319.emojiverse.ton"},
++		{"short alias case is folded", "\U0001F680\U0001F319.EMJ", "\U0001F680\U0001F319.emojiverse.ton"},
++		{"short alias case is folded, mixed", "\U0001F680\U0001F319.EmJ", "\U0001F680\U0001F319.emojiverse.ton"},
++
++		// a near-miss must NOT be eaten as an alias: only exact suffixes match
++		{"near-miss emo", "\U0001F680\U0001F319.emo", "\U0001F680\U0001F319.emo"},
++		{"near-miss emjs", "\U0001F680\U0001F319.emjs", "\U0001F680\U0001F319.emjs"},
++		{"near-miss emojis", "\U0001F680\U0001F319.emojis", "\U0001F680\U0001F319.emojis"},
++
++		// the canonical form is already canonical: rewriting must be idempotent
++		{"canonical is untouched", "\U0001F680\U0001F319.emojiverse.ton", "\U0001F680\U0001F319.emojiverse.ton"},
++
++		// THE LABEL IS NEVER TOUCHED. strings.ToLower is not a no-op on UTF-8
++		// and any change to these bytes changes the hash the resolver looks up.
++		{"uppercase-mapping label survives", "™️.emoji", "™️.emojiverse.ton"},
++		{"turkish dotted I label survives", "İ.emoji", "İ.emojiverse.ton"},
++		{"uppercase-mapping label survives, short alias", "™️.emj", "™️.emojiverse.ton"},
++		{"turkish dotted I label survives, short alias", "İ.emj", "İ.emojiverse.ton"},
++
++		// every existing zone must be a no-op
++		{"dot ton", "foundation.ton", "foundation.ton"},
++		{"telegram", "durov.t.me", "durov.t.me"},
++		{"third-party vipx", "test.vipx.ton", "test.vipx.ton"},
++		{"unknown tld", "x.notazone", "x.notazone"},
++
++		// degenerate inputs must not panic and must not invent a name
++		{"empty", "", ""},
++		{"no dot", "emoji", "emoji"},
++		{"no dot, short alias", "emj", "emj"},
++		{"trailing dot", "a.emoji.", "a.emoji."},
++		{"only a dot", ".", "."},
++		{"empty label", ".emoji", ".emojiverse.ton"},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			if got := ResolveZoneAlias(tc.in); got != tc.want {
++				t.Errorf("ResolveZoneAlias(%q) = %q, want %q", tc.in, got, tc.want)
++			}
++		})
++	}
++}
++
++// TestZoneAliasesCannotShadowARealTLD is the security property, asserted rather
++// than described: an alias suffix must not be a suffix that already resolves.
++// If one ever were, this table would change the meaning of names that work
++// today instead of only names that currently 404.
++func TestZoneAliasesCannotShadowARealTLD(t *testing.T) {
++	live := map[string]bool{"ton": true, "t.me": true, "me": true}
++	for alias, canonical := range ZoneAliases {
++		if live[alias] {
++			t.Errorf("alias %q shadows a live TLD", alias)
++		}
++		if alias == canonical {
++			t.Errorf("alias %q maps to itself", alias)
++		}
++		if _, loops := ZoneAliases[canonical]; loops {
++			t.Errorf("alias %q maps to %q, which is itself an alias", alias, canonical)
++		}
++		// The target must be a real, dotted name under a real TLD. An alias
++		// whose target is a bare label could never resolve and would only ever
++		// produce a confusing 404.
++		if len(canonical) == 0 || canonical[0] == '.' || canonical[len(canonical)-1] == '.' {
++			t.Errorf("alias %q has a malformed target %q", alias, canonical)
++		}
++	}
++}
++
++// TestResolveZoneAliasIsIdempotent — applying the table twice must equal
++// applying it once, or a future entry could chain into an unbounded rewrite.
++func TestResolveZoneAliasIsIdempotent(t *testing.T) {
++	for _, in := range []string{"\U0001F680.emoji", "\U0001F680.emj", "a.ton", "", ".", "x.emojiverse.ton"} {
++		once := ResolveZoneAlias(in)
++		if twice := ResolveZoneAlias(once); twice != once {
++			t.Errorf("ResolveZoneAlias not idempotent for %q: %q -> %q", in, once, twice)
++		}
++	}
++}
++
++// TestCoEqualAliasesConverge — aliases of the same zone must produce the same
++// canonical name for the same label. This is the property the whole alias table
++// exists to deliver: a user who types the short spelling must reach the same
++// domain, and therefore the same NFT and records, as one who types the long one.
++func TestCoEqualAliasesConverge(t *testing.T) {
++	for _, label := range []string{"\U0001F680\U0001F319", "™️", "İ"} {
++		long := ResolveZoneAlias(label + ".emoji")
++		short := ResolveZoneAlias(label + ".emj")
++		if long != short {
++			t.Errorf("%q: .emoji -> %q but .emj -> %q", label, long, short)
++		}
++		if want := label + ".emojiverse.ton"; long != want {
++			t.Errorf("%q: got %q, want %q", label, long, want)
++		}
++	}
++}

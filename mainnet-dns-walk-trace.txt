@@ -1,0 +1,107 @@
+==============================================================================
+ THE REAL TON DNS CHAIN, RUN LOCALLY
+==============================================================================
+ root (config #4) : Ef_lZ1T4NCb2mwkme9h2rJfESCE0W34ma9lWp7-_uY3zXDvq
+ .ton zone        : EQC3dNlesgVD8YbAazcauIrXBPfiVhMMr5YYk2in0Mtsz0Bz
+ t.me zone        : EQCA14o1-VWhS2efqoh_9M1b_A9DtKTuoqfmkn83AbJzwnPi
+ www.ton target   : EQB43-VCmf17O7YMd51fAvOjcMkCw46N_3JMCoegH_ZDo40e
+
+------------------------------------------------------------------------------
+ 1. WHAT ZONES DOES THE ROOT SERVE?
+------------------------------------------------------------------------------
+ Probing the real root with one child label under each candidate zone.
+
+  x.ton       consumed 3/6 bytes     0xba93 -> TON DNS Domains collection — the `.ton` zone
+  x.t.me      consumed 4/7 bytes     0xba93 -> Telegram Usernames collection — the `t.me` zone (Fragment)
+  x.www.ton   consumed 7/10 bytes    0xba93 -> `foundation.ton` domain item — also the target of the hardcoded `www.ton` entry
+  x.emoji     NOT SERVED             null
+  x.me        NOT SERVED             null
+  x.tg        NOT SERVED             null
+  x.vcard     NOT SERVED             null
+  x.eth       NOT SERVED             null
+
+------------------------------------------------------------------------------
+ 2. DOES THE ROOT LEAVE THE `\0` SEPARATOR FOR THE NEXT HOP?
+------------------------------------------------------------------------------
+ This is the question contracts/dns_parent.tolk has four modes for.
+
+  x.ton
+     asked the root : "ton\0x\0"
+     it consumed    : "ton"   (24 bits)
+     remainder      : "\0x\0"  <-- what the next hop is asked
+     leading \0?    : YES — separator left behind
+
+  x.t.me
+     asked the root : "me\0t\0x\0"
+     it consumed    : "me\0t"   (32 bits)
+     remainder      : "\0x\0"  <-- what the next hop is asked
+     leading \0?    : YES — separator left behind
+
+  x.www.ton
+     asked the root : "ton\0www\0x\0"
+     it consumed    : "ton\0www"   (56 bits)
+     remainder      : "\0x\0"  <-- what the next hop is asked
+     leading \0?    : YES — separator left behind
+
+------------------------------------------------------------------------------
+ 3. FULL WALKS THROUGH PRODUCTION BYTECODE
+------------------------------------------------------------------------------
+
+  === foundation.ton ===
+   hop 0: TON DNS root resolver (blockchain config #4)
+          asked "ton\0foundation\0"
+          -> resolved_bits=24 (3 bytes), record=dns_next_resolver
+   hop 1: TON DNS Domains collection — the `.ton` zone
+          asked "\0foundation\0"
+          -> resolved_bits=88 (11 bytes), record=dns_next_resolver
+   hop 2: `foundation.ton` domain item — also the target of the hardcoded `www.ton` entry
+          asked "\0"
+          -> resolved_bits=8 (1 bytes), record=dns_smc_address
+   => RESOLVED to EQCD39VS5jcptHL8vMjEXrzGaRcCVYto7HUn4bpAOg8xqB2N
+
+  === www.ton ===
+   hop 0: TON DNS root resolver (blockchain config #4)
+          asked "ton\0www\0"
+          -> resolved_bits=56 (7 bytes), record=dns_next_resolver
+   hop 1: `foundation.ton` domain item — also the target of the hardcoded `www.ton` entry
+          asked "\0"
+          -> resolved_bits=8 (1 bytes), record=dns_smc_address
+   => RESOLVED to EQCD39VS5jcptHL8vMjEXrzGaRcCVYto7HUn4bpAOg8xqB2N
+
+  === durov.t.me ===
+   hop 0: TON DNS root resolver (blockchain config #4)
+          asked "me\0t\0durov\0"
+          -> resolved_bits=32 (4 bytes), record=dns_next_resolver
+   hop 1: Telegram Usernames collection — the `t.me` zone (Fragment)
+          asked "\0durov\0"
+          -> resolved_bits=48 (6 bytes), record=dns_next_resolver
+   hop 2: EQAsaFglWKQBvx9yUf8x3bO7HewrbsNwseXO-63NBreLs6qw
+          asked "\0"
+          -> resolved_bits=-1 (-0.125 bytes), record=none
+   => stopped: get-method threw: Trying to run get method on non-active contract
+
+  === sub.foundation.ton ===
+   hop 0: TON DNS root resolver (blockchain config #4)
+          asked "ton\0foundation\0sub\0"
+          -> resolved_bits=24 (3 bytes), record=dns_next_resolver
+   hop 1: TON DNS Domains collection — the `.ton` zone
+          asked "\0foundation\0sub\0"
+          -> resolved_bits=88 (11 bytes), record=dns_next_resolver
+   hop 2: `foundation.ton` domain item — also the target of the hardcoded `www.ton` entry
+          asked "\0sub\0"
+          -> resolved_bits=8 (1 bytes), record=none
+   => stopped: partial resolution with no dns_next_resolver
+
+  === x.emoji ===
+   hop 0: TON DNS root resolver (blockchain config #4)
+          asked "emoji\0x\0"
+          -> resolved_bits=0 (0 bytes), record=none
+   => stopped: resolved_bits = 0 (name not found)
+
+------------------------------------------------------------------------------
+ 4. CROSS-CHECK: does the `.ton` collection derive the item address we hold?
+------------------------------------------------------------------------------
+  collection says foundation.ton lives at : EQB43-VCmf17O7YMd51fAvOjcMkCw46N_3JMCoegH_ZDo40e
+  the account we fetched from mainnet is  : EQB43-VCmf17O7YMd51fAvOjcMkCw46N_3JMCoegH_ZDo40e
+  MATCH — the fixture set is self-consistent.
+

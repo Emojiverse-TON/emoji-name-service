@@ -1,0 +1,13 @@
+mode	contract	wall_s	exit	results	cell_underflow	user_error	other
+D	emoji_registrar_v4	13	0	182	87	95	0
+D	emoji_nft_collection	8	0	128	45	83	0
+D	emoji_nft_item	11	0	72	34	38	0
+D	emoji_resolver_v2	6	0	46	18	28	0
+E	emoji_registrar_v4	208	0	909	245	567	97
+E	emoji_nft_collection	11	0	129	45	83	1
+E	emoji_nft_item	15	0	81	34	42	5
+E	emoji_resolver_v2	7	0	47	18	28	1
+F	emoji_registrar_v4	13	0	198	103	95	0
+F	emoji_nft_collection	12	0	135	52	83	0
+F	emoji_nft_item	13	0	77	39	38	0
+F	emoji_resolver_v2	7	0	49	21	28	0

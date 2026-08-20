@@ -1,0 +1,70 @@
+{
+  "corpus": 882,
+  "before": 41,
+  "after": 10,
+  "closed": 31,
+  "opened": [],
+  "residual": [
+    {
+      "hex": "1f680 fe0f 1f319",
+      "base": "1f680 1f319",
+      "units": 2,
+      "norm": "canonicalises to 1f680 1f319 count=2"
+    },
+    {
+      "hex": "1f680 1f319 fe0f",
+      "base": "1f680 1f319",
+      "units": 2,
+      "norm": "canonicalises to 1f680 1f319 count=2"
+    },
+    {
+      "hex": "1f680 fe0f",
+      "base": "1f680",
+      "units": 1,
+      "norm": "canonicalises to 1f680 count=1"
+    },
+    {
+      "hex": "1f1fa 200d 1f1f8",
+      "base": "1f1fa 1f1f8",
+      "units": 1,
+      "norm": "not_emoji"
+    },
+    {
+      "hex": "1f1fa fe0f 200d 1f1f8",
+      "base": "1f1fa 1f1f8",
+      "units": 1,
+      "norm": "not_emoji"
+    },
+    {
+      "hex": "1f1fa 1f1f8 fe0f",
+      "base": "1f1fa 1f1f8",
+      "units": 1,
+      "norm": "canonicalises to 1f1fa 1f1f8 count=1"
+    },
+    {
+      "hex": "31 fe0f 20e3 fe0f",
+      "base": "31 fe0f 20e3",
+      "units": 1,
+      "norm": "canonicalises to 31 fe0f 20e3 count=1"
+    },
+    {
+      "hex": "1f468 fe0f 200d 1f469 200d 1f467",
+      "base": "1f468 200d 1f469 200d 1f467",
+      "units": 1,
+      "norm": "canonicalises to 1f468 200d 1f469 200d 1f467 count=1"
+    },
+    {
+      "hex": "1f468 200d 1f469 fe0f 200d 1f467",
+      "base": "1f468 200d 1f469 200d 1f467",
+      "units": 1,
+      "norm": "canonicalises to 1f468 200d 1f469 200d 1f467 count=1"
+    },
+    {
+      "hex": "1f468 200d 1f469 200d 1f467 fe0f",
+      "base": "1f468 200d 1f469 200d 1f467",
+      "units": 1,
+      "norm": "canonicalises to 1f468 200d 1f469 200d 1f467 count=1"
+    }
+  ],
+  "falseNeg": []
+}

@@ -1,0 +1,41 @@
+{
+  "name": "emoji-ns",
+  "version": "6.0.0",
+  "license": "MIT",
+  "description": "Emojiverse — emoji domain names on TON. Contracts, wrappers and the integration kit.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "test:audit": "vitest run --config vitest.audit.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify:scan": "node verify-scan.mjs",
+    "verify:hashes": "node verify-hashes.mjs",
+    "bench:gas": "tsx scripts/gas-benchmark.ts",
+    "bench:gas:check": "tsx scripts/gas-benchmark.ts --check",
+    "check:table": "tsx scripts/freeze-emoji-table.ts --check",
+    "freeze:table": "tsx scripts/freeze-emoji-table.ts",
+    "ci:static": "npm run check:table && npm run build && npm run verify:hashes && npm run verify:scan && npm run typecheck && npm run bench:gas:check",
+    "ci": "npm run ci:static && npm run test && npm run test:audit",
+    "ci:tsa": "node scripts/tsa-gate.mjs",
+    "ci:full": "npm run ci && npm run ci:tsa",
+    "ci:quarantine": "node scripts/run-quarantine.mjs",
+    "ci:mutation": "node scripts/mutation-smoke.mjs",
+    "ci:mutation:gate": "node scripts/mutation-smoke.mjs --set gate"
+  },
+  "dependencies": {
+    "@ton/core": "^0.61.0",
+    "@ton/crypto": "^3.3.0",
+    "@ton/sandbox": "^0.44.0",
+    "@ton/tolk-js": "1.4.2",
+    "@ton/ton": "15.3.1"
+  },
+  "devDependencies": {
+    "@ton/test-utils": "^0.12.0",
+    "@types/node": "^26.1.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "unicode-emoji-json": "^0.9.0",
+    "vitest": "^2.1.0"
+  }
+}

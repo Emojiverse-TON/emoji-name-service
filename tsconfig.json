@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": [
+      "ES2024"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "wrappers/**/*.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.ts",
+    "integration/**/*.ts",
+    "audit/round18/tonapi/**/*.ts"
+  ]
+}

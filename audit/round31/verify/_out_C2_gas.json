@@ -1,0 +1,472 @@
+{
+  "builds": {
+    "base": "B14FE09011DBA7E4",
+    "eager": "8A7A73C00C411464",
+    "short": "D24217ACA70FDCD4",
+    "narrow": "429B0BC5A0DABB93"
+  },
+  "measured": 1744,
+  "ceiling": 300000,
+  "over": {
+    "base": 545,
+    "eager": 571,
+    "short": 559,
+    "narrow": 546
+  },
+  "crossings": {
+    "base>eager": {
+      "over": 26,
+      "under": 0
+    },
+    "base>short": {
+      "over": 14,
+      "under": 0
+    },
+    "base>narrow": {
+      "over": 1,
+      "under": 0
+    },
+    "eager>narrow": {
+      "over": 0,
+      "under": 25
+    },
+    "short>narrow": {
+      "over": 0,
+      "under": 13
+    }
+  },
+  "longest": [
+    {
+      "bytes": 110,
+      "cp": 35,
+      "units": 5,
+      "gas": {
+        "base": 467734,
+        "eager": 492474,
+        "short": 480919,
+        "narrow": 475809
+      },
+      "hex": "1F3C3 200D 2640 FE0F 200D 27A1 FE0F 1F3C3 200D 2640 FE0F 200D 27A1 FE0F 1F3C3 200D 2640 FE0F 200D 27A1 FE0F 1F3C3 200D 2640 FE0F 200D 27A1 FE0F 1F3C3 200D 2640 FE0F 200D 27A1 FE0F"
+    },
+    {
+      "bytes": 110,
+      "cp": 35,
+      "units": 5,
+      "gas": {
+        "base": 467734,
+        "eager": 492474,
+        "short": 480919,
+        "narrow": 475809
+      },
+      "hex": "1F3C3 200D 2642 FE0F 200D 27A1 FE0F 1F3C3 200D 2642 FE0F 200D 27A1 FE0F 1F3C3 200D 2642 FE0F 200D 27A1 FE0F 1F3C3 200D 2642 FE0F 200D 27A1 FE0F 1F3C3 200D 2642 FE0F 200D 27A1 FE0F"
+    },
+    {
+      "bytes": 110,
+      "cp": 35,
+      "units": 5,
+      "gas": {
+        "base": 470069,
+        "eager": 495144,
+        "short": 483254,
+        "narrow": 478144
+      },
+      "hex": "1F6B6 200D 2640 FE0F 200D 27A1 FE0F 1F6B6 200D 2640 FE0F 200D 27A1 FE0F 1F6B6 200D 2640 FE0F 200D 27A1 FE0F 1F6B6 200D 2640 FE0F 200D 27A1 FE0F 1F6B6 200D 2640 FE0F 200D 27A1 FE0F"
+    },
+    {
+      "bytes": 110,
+      "cp": 35,
+      "units": 5,
+      "gas": {
+        "base": 470069,
+        "eager": 495144,
+        "short": 483254,
+        "narrow": 478144
+      },
+      "hex": "1F6B6 200D 2642 FE0F 200D 27A1 FE0F 1F6B6 200D 2642 FE0F 200D 27A1 FE0F 1F6B6 200D 2642 FE0F 200D 27A1 FE0F 1F6B6 200D 2642 FE0F 200D 27A1 FE0F 1F6B6 200D 2642 FE0F 200D 27A1 FE0F"
+    },
+    {
+      "bytes": 110,
+      "cp": 35,
+      "units": 5,
+      "gas": {
+        "base": 471264,
+        "eager": 496339,
+        "short": 484449,
+        "narrow": 479339
+      },
+      "hex": "1F9CE 200D 2640 FE0F 200D 27A1 FE0F 1F9CE 200D 2640 FE0F 200D 27A1 FE0F 1F9CE 200D 2640 FE0F 200D 27A1 FE0F 1F9CE 200D 2640 FE0F 200D 27A1 FE0F 1F9CE 200D 2640 FE0F 200D 27A1 FE0F"
+    },
+    {
+      "bytes": 110,
+      "cp": 35,
+      "units": 5,
+      "gas": {
+        "base": 471264,
+        "eager": 496339,
+        "short": 484449,
+        "narrow": 479339
+      },
+      "hex": "1F9CE 200D 2642 FE0F 200D 27A1 FE0F 1F9CE 200D 2642 FE0F 200D 27A1 FE0F 1F9CE 200D 2642 FE0F 200D 27A1 FE0F 1F9CE 200D 2642 FE0F 200D 27A1 FE0F 1F9CE 200D 2642 FE0F 200D 27A1 FE0F"
+    },
+    {
+      "bytes": 108,
+      "cp": 32,
+      "units": 4,
+      "gas": {
+        "base": 446608,
+        "eager": 470713,
+        "short": 461501,
+        "narrow": 454913
+      },
+      "hex": "1F468 200D 2764 FE0F 200D 1F48B 200D 1F468 1F468 200D 2764 FE0F 200D 1F48B 200D 1F468 1F468 200D 2764 FE0F 200D 1F48B 200D 1F468 1F468 200D 2764 FE0F 200D 1F48B 200D 1F468"
+    },
+    {
+      "bytes": 108,
+      "cp": 32,
+      "units": 4,
+      "gas": {
+        "base": 446608,
+        "eager": 470713,
+        "short": 461501,
+        "narrow": 454913
+      },
+      "hex": "1F469 200D 2764 FE0F 200D 1F48B 200D 1F468 1F469 200D 2764 FE0F 200D 1F48B 200D 1F468 1F469 200D 2764 FE0F 200D 1F48B 200D 1F468 1F469 200D 2764 FE0F 200D 1F48B 200D 1F468"
+    },
+    {
+      "bytes": 108,
+      "cp": 32,
+      "units": 4,
+      "gas": {
+        "base": 446608,
+        "eager": 470713,
+        "short": 461501,
+        "narrow": 454913
+      },
+      "hex": "1F469 200D 2764 FE0F 200D 1F48B 200D 1F469 1F469 200D 2764 FE0F 200D 1F48B 200D 1F469 1F469 200D 2764 FE0F 200D 1F48B 200D 1F469 1F469 200D 2764 FE0F 200D 1F48B 200D 1F469"
+    },
+    {
+      "bytes": 108,
+      "cp": 30,
+      "units": 6,
+      "gas": {
+        "base": 438769,
+        "eager": 462874,
+        "short": 453634,
+        "narrow": 446794
+      },
+      "hex": "1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466"
+    },
+    {
+      "bytes": 108,
+      "cp": 30,
+      "units": 6,
+      "gas": {
+        "base": 438769,
+        "eager": 462874,
+        "short": 453634,
+        "narrow": 446794
+      },
+      "hex": "1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466"
+    },
+    {
+      "bytes": 108,
+      "cp": 30,
+      "units": 6,
+      "gas": {
+        "base": 438769,
+        "eager": 462874,
+        "short": 453634,
+        "narrow": 446794
+      },
+      "hex": "1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467"
+    }
+  ],
+  "base_eager_crossings": [
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466 1F468 200D 1F466 200D 1F466"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466 1F468 200D 1F467 200D 1F466"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467 1F468 200D 1F467 200D 1F467"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F468 200D 1F468 200D 1F466 1F468 200D 1F468 200D 1F466 1F468 200D 1F468 200D 1F466 1F468 200D 1F468 200D 1F466"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F468 200D 1F468 200D 1F467 1F468 200D 1F468 200D 1F467 1F468 200D 1F468 200D 1F467 1F468 200D 1F468 200D 1F467"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F468 200D 1F469 200D 1F466 1F468 200D 1F469 200D 1F466 1F468 200D 1F469 200D 1F466 1F468 200D 1F469 200D 1F466"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F468 200D 1F469 200D 1F467 1F468 200D 1F469 200D 1F467 1F468 200D 1F469 200D 1F467 1F468 200D 1F469 200D 1F467"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F469 200D 1F466 200D 1F466 1F469 200D 1F466 200D 1F466 1F469 200D 1F466 200D 1F466 1F469 200D 1F466 200D 1F466"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F469 200D 1F467 200D 1F466 1F469 200D 1F467 200D 1F466 1F469 200D 1F467 200D 1F466 1F469 200D 1F467 200D 1F466"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F469 200D 1F467 200D 1F467 1F469 200D 1F467 200D 1F467 1F469 200D 1F467 200D 1F467 1F469 200D 1F467 200D 1F467"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F469 200D 1F469 200D 1F466 1F469 200D 1F469 200D 1F466 1F469 200D 1F469 200D 1F466 1F469 200D 1F469 200D 1F466"
+    },
+    {
+      "bytes": 72,
+      "cp": 20,
+      "gas": {
+        "base": 294329,
+        "eager": 310374,
+        "short": 304214,
+        "narrow": 299654
+      },
+      "hex": "1F469 200D 1F469 200D 1F467 1F469 200D 1F469 200D 1F467 1F469 200D 1F469 200D 1F467 1F469 200D 1F469 200D 1F467"
+    },
+    {
+      "bytes": 68,
+      "cp": 20,
+      "gas": {
+        "base": 295720,
+        "eager": 310241,
+        "short": 302105,
+        "narrow": 299745
+      },
+      "hex": "1F441 FE0F 200D 1F5E8 FE0F 1F441 FE0F 200D 1F5E8 FE0F 1F441 FE0F 200D 1F5E8 FE0F 1F441 FE0F 200D 1F5E8 FE0F"
+    },
+    {
+      "bytes": 65,
+      "cp": 22,
+      "gas": {
+        "base": 284598,
+        "eager": 300083,
+        "short": 291011,
+        "narrow": 288903
+      },
+      "hex": "26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F A9 FE0F"
+    },
+    {
+      "bytes": 65,
+      "cp": 22,
+      "gas": {
+        "base": 284640,
+        "eager": 300125,
+        "short": 291053,
+        "narrow": 288945
+      },
+      "hex": "26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F AE FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289302,
+        "eager": 304787,
+        "short": 295715,
+        "narrow": 293607
+      },
+      "hex": "26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 203C FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289302,
+        "eager": 304787,
+        "short": 295715,
+        "narrow": 293607
+      },
+      "hex": "26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 2049 FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289119,
+        "eager": 304604,
+        "short": 295532,
+        "narrow": 293424
+      },
+      "hex": "26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 2122 FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289119,
+        "eager": 304604,
+        "short": 295532,
+        "narrow": 293424
+      },
+      "hex": "26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 26F9 FE0F 200D 2640 FE0F 2139 FE0F"
+    },
+    {
+      "bytes": 65,
+      "cp": 22,
+      "gas": {
+        "base": 284598,
+        "eager": 300083,
+        "short": 291011,
+        "narrow": 288903
+      },
+      "hex": "26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F A9 FE0F"
+    },
+    {
+      "bytes": 65,
+      "cp": 22,
+      "gas": {
+        "base": 284640,
+        "eager": 300125,
+        "short": 291053,
+        "narrow": 288945
+      },
+      "hex": "26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F AE FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289302,
+        "eager": 304787,
+        "short": 295715,
+        "narrow": 293607
+      },
+      "hex": "26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 203C FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289302,
+        "eager": 304787,
+        "short": 295715,
+        "narrow": 293607
+      },
+      "hex": "26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 2049 FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289119,
+        "eager": 304604,
+        "short": 295532,
+        "narrow": 293424
+      },
+      "hex": "26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 2122 FE0F"
+    },
+    {
+      "bytes": 66,
+      "cp": 22,
+      "gas": {
+        "base": 289119,
+        "eager": 304604,
+        "short": 295532,
+        "narrow": 293424
+      },
+      "hex": "26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 26F9 FE0F 200D 2642 FE0F 2139 FE0F"
+    },
+    {
+      "bytes": 70,
+      "cp": 20,
+      "gas": {
+        "base": 296324,
+        "eager": 310989,
+        "short": 303249,
+        "narrow": 300674
+      },
+      "hex": "1F3F3 FE0F 200D 1F308 1F3F3 FE0F 200D 1F308 1F3F3 FE0F 200D 1F308 1F3F3 FE0F 200D 1F308 1F3F3 FE0F 200D 1F308"
+    }
+  ]
+}

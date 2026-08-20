@@ -1,0 +1,33 @@
+node_modules/
+build/
+*.log
+
+# R25-B2: deploy summaries record the signer public key and, on localnet only,
+# the PUBLIC default seed. A real seed is never written (see deploy-localnet.ts),
+# but these files also carry live addresses and are per-network scratch — they
+# are outputs, not source.
+deploy-*.json
+localnet-state.json
+
+# --- added 2026-08-20, before first publication ---
+
+# Archives and hand-off bundles. Several carry full copies of the tree; one
+# (emoji-ns-R31-launch.zip) is a complete snapshot. None of it belongs in git,
+# and a stale copy of the contracts next to the live ones invites a reader to
+# audit the wrong bytecode.
+*.tgz
+*.zip
+SHA256SUMS*
+
+# Pre-R25 snapshot: 12 stale files including full copies of all four .tolk
+# contracts. Same hazard as above — two sets of contract sources in one repo
+# and no way for a stranger to tell which one is deployed.
+.r25-backup-*/
+
+# Anything that could carry a seed, a mnemonic or an API key. None of these are
+# in the tree today; the point is that they can never arrive by accident.
+*.env
+.env*
+localnet-env.sh
+*.key
+*.pem

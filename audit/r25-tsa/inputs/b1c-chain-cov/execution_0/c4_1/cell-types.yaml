@@ -1,0 +1,117 @@
+type: "DataCell"
+elements:
+- type: "address"
+  rawValue: "0:17db50387c8c3b857d639918ef253d035fb1ff15422d8f676e0815ad2b86b212"
+  length: 267
+- type: "address"
+  rawValue: "none"
+  length: 2
+- type: "uint"
+  value: "0"
+  length: 32
+- type: "uint"
+  value: "172800"
+  length: 32
+- type: "uint"
+  value: "0"
+  length: 32
+- type: "uint"
+  value: "0"
+  length: 32
+- type: "uint"
+  value: "1"
+  length: 1
+- type: "uint"
+  value: "3"
+  length: 32
+- type: "uint"
+  value: "60000000000"
+  length: 128
+- type: "uint"
+  value: "3"
+  length: 32
+- type: "uint"
+  value: "0"
+  length: 32
+- type: "uint"
+  value: "500000000000"
+  length: 64
+- type: "uint"
+  value: "1"
+  length: 32
+- type: "uint"
+  value: "1"
+  length: 1
+refs:
+- type: "DataCell"
+  elements:
+  - type: "address"
+    rawValue: "0:17db50387c8c3b857d639918ef253d035fb1ff15422d8f676e0815ad2b86b212"
+    length: 267
+  - type: "uint"
+    value: "105972701332782993179751780839298865295991511371060824367120795422459049726508"
+    length: 256
+  - type: "address"
+    rawValue: "0:625c056323a860fb8ff1153c2fd6a1dd7ad68d3f1e9f43903f45355fb37bd53e"
+    length: 267
+  - type: "uint"
+    value: "60"
+    length: 32
+  - type: "uint"
+    value: "86400"
+    length: 32
+  - type: "uint"
+    value: "500"
+    length: 16
+  - type: "uint"
+    value: "0"
+    length: 1
+  - type: "uint"
+    value: "1"
+    length: 1
+  refs:
+  - type: "DataCell"
+    elements:
+    - type: "uint"
+      value: "0"
+      length: 256
+    - type: "int"
+      value: "0"
+      length: 1
+    - type: "uint"
+      value: "0"
+      length: 1
+    - type: "uint"
+      value: "1000000000000"
+      length: 64
+    - type: "int"
+      value: "0"
+      length: 1
+    - type: "int"
+      value: "0"
+      length: 1
+    - type: "uint"
+      value: "20000000000"
+      length: 64
+    - type: "uint"
+      value: "15000000000"
+      length: 64
+    - type: "uint"
+      value: "5000000000"
+      length: 64
+    - type: "uint"
+      value: "3000000000"
+      length: 64
+    - type: "uint"
+      value: "1500000000"
+      length: 64
+    refs: []
+  - type: "DictCell"
+- type: "DictCell"
+- type: "DataCell"
+  elements:
+  - type: "bits"
+    length: 323
+    data: "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  refs: []
+- type: "DictCell"

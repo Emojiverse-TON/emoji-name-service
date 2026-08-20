@@ -1,0 +1,71 @@
+  [PRE ] 
+  [PRE ] item bal  txs     fees(burned)  item after     collection after  reached-dest
+  [PRE ]  500000000   123     35786369     480000000        4999978897  net-to-dest 10760
+  [PRE ] 1000000000  1647    468026297     480000000        5000003265  net-to-dest 35128
+  [PRE ] 2000000000  4696   1332545508     480000063        4999968137  net-to-dest 0
+  [PRE ] 
+  [PRE ] response_destination   txs   fees        item after      net to dest   ops emitted
+  [PRE ] the collection         1647   468026297      480000000         35128   0x5fcc3d14x1 0x4d92bb13x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x1642
+  [PRE ] the resolver           1881   457661017      480000000            44   0x5fcc3d14x1 0x4d92bb13x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x1876
+  [PRE ] the registrar             7     3280084      480000000     566756511   0x5fcc3d14x1 0x4d92bb13x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x2
+  [PRE ] a sibling item         1886   457438822      480000009             0   0x5fcc3d14x1 0x4d92bb13x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x1881
+  [PRE ] the item ITSELF        1886   457438822      480000009    -519999991   0x5fcc3d14x1 0x4d92bb13x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x1881
+  [PRE ] the sender (control)      5     2036573      480000000     488602446   0x5fcc3d14x1 0x4d92bb13x1 0xd53276dbx1 0x5ea3cc24x1
+  [PRE ] an uninit address         5     2015972      480000000     539025785   0x5fcc3d14x1 0x4d92bb13x1 0xd53276dbx1 0x5ea3cc24x1
+  [PRE ] 
+  [PRE ] new_owner              txs   fees        item after      ops emitted
+  [PRE ] the collection          158    45447895      480000000   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x152
+  [PRE ] the resolver            180    44470101      480000000   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x174
+  [PRE ] the registrar             8     3467862      480000000   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x2
+  [PRE ] a sibling item          180    44470112      480000000   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x174
+  [PRE ] the item ITSELF         180    44470112      480000034   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x174
+  [PRE ] 
+  [PRE ] combo                      txs   fees        item after      ops emitted
+  [PRE ] owner=coll, resp=coll      5397  1531364552      480006532   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x5391
+  [PRE ] owner=itemB, resp=itemB    6179  1496559290      480055051   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x6173
+  [PRE ] owner=coll, resp=resolver  6141  1498251475      480051803   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x6135
+  [PRE ] owner=resolver, resp=coll  5419  1530386758      480006532   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x5413
+  [PRE ] owner=itemA(self), resp=itemA 6179  1496559290      480055085   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x6173
+  [PRE ] owner=registrar, resp=coll 5247  1489384519      480006532   0x5fcc3d14x1 0x4d92bb13x1 0x5138d91x1 0xd53276dbx1 0x5ea3cc24x1 0x7e3a11c5x5241
+  [PRE ] 
+  [PRE ] injection value: 0.05 GRAM
+  [PRE ] target      sender      txs  target-bal-delta  sender-refunded
+  [PRE ] item        stranger      2               -13  49713532
+  [PRE ] item        collection  153                50  1908240832
+  [PRE ] item        resolver    175                50  2175988755
+  [PRE ] item        registrar     2               -13  49713532
+  [PRE ] collection  stranger      2                 0  49630332
+  [PRE ] collection  item        153                63  1901917632
+  [PRE ] collection  resolver    153                22  1897548582
+  [PRE ] collection  registrar     2                 0  49630332
+  [PRE ] resolver    stranger      2               -18  49711999
+  [PRE ] resolver    item        175                45  2175855384
+  [PRE ] resolver    collection  153                 4  1903755274
+  [PRE ] resolver    registrar     2               -18  49711999
+  [PRE ] registrar   stranger      1          49611799  0
+  [PRE ] registrar   item          1          49611799  0
+  [PRE ] registrar   collection    1          49611799  0
+  [PRE ] registrar   resolver      1          49611799  0
+  [PRE ] 
+  [PRE ] injection value: 0.05 GRAM
+  [PRE ] seed                       txs   fees        src delta        dst delta
+  [PRE ] item -> collection          153    43244158             -13              63
+  [PRE ] collection -> item          153    43244158               0              50
+  [PRE ] item -> resolver            175    42266364             -13              45
+  [PRE ] resolver -> item            175    42266364             -18              50
+  [PRE ] collection -> resolver      153    43244204               0               4
+  [PRE ] resolver -> collection      153    43244204             -18              22
+  [PRE ] item -> registrar             3     1264125             -13        48646996
+  [PRE ] registrar -> item             2      630236        49325331             -13
+  [PRE ] collection -> registrar       1      474334               0        49525666
+  [PRE ] registrar -> collection       2      713423        49242131               0
+  [PRE ] resolver -> registrar         3     1265663             -18        48645463
+  [PRE ] registrar -> resolver         2      631774        49323798             -18
+  [PRE ] itemA -> itemB              175    42266375             -13              34
+  [PRE ] 
+  [PRE ] response_destination   item bal before  remainder emitted  remainder KEPT by dest
+  [PRE ] the collection              1000000000          539025785  35128
+  [PRE ] the resolver                1000000000          539025785  44
+  [PRE ] a sibling item              1000000000          539025785  0
+  [PRE ] the registrar               1000000000          539025785  566756511
+  [PRE ] alice (control)             1000000000          539025785  488602446

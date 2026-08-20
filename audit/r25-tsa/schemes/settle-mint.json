@@ -1,0 +1,7 @@
+[
+  { "id": 1,
+    "inOpcodeToDestination": {
+      "00000042": { "type": "out_opcodes", "outOpcodeToDestination": { "1f04537a": [2] } }
+    } },
+  { "id": 2, "inOpcodeToDestination": {} }
+]

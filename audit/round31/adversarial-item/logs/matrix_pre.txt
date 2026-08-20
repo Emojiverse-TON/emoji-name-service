@@ -1,0 +1,756 @@
+R31F nft_item        AskTransfer            exact    401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            -1bit    401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            +1bit    401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            -1ref    0|0|.|468|1|.|R
+R31F nft_item        AskTransfer            +1ref    401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            op only  0|0|.|468|1|.|R
+R31F nft_item        AskStaticData          exact    0|0|.|-|1|.|R
+R31F nft_item        AskStaticData          -1bit    0|0|.|468|1|.|R
+R31F nft_item        AskStaticData          +1bit    0|0|.|468|1|.|R
+R31F nft_item        AskStaticData          -1ref    0|0|.|-|1|.|R
+R31F nft_item        AskStaticData          +1ref    0|0|.|-|1|.|R
+R31F nft_item        AskStaticData          op only  0|0|.|468|1|.|R
+R31F nft_item        InitOrReassign         exact    402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         -1bit    402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         +1bit    402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         -1ref    402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         +1ref    402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         op only  402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           exact    402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           -1bit    402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           +1bit    402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           -1ref    402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           +1ref    402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           op only  402|-|A|-|0|.|-
+R31F nft_item        ResyncOwner            exact    0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            -1bit    0|0|.|468|1|.|R
+R31F nft_item        ResyncOwner            +1bit    0|0|.|468|1|.|R
+R31F nft_item        ResyncOwner            -1ref    0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            +1ref    0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            op only  0|0|.|468|1|.|R
+R31F nft_item        SetRecord              exact    401|-|A|-|0|.|-
+R31F nft_item        SetRecord              -1bit    418|-|A|-|0|.|-
+R31F nft_item        SetRecord              +1bit    418|-|A|-|0|.|-
+R31F nft_item        SetRecord              -1ref    0|0|.|418|1|.|R
+R31F nft_item        SetRecord              +1ref    401|-|A|-|0|.|-
+R31F nft_item        SetRecord              op only  418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        exact    418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        -1bit    0|0|.|477|1|.|R
+R31F nft_item        ChangeDnsRecord        +1bit    418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        -1ref    418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        +1ref    418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        op only  418|-|A|-|0|.|-
+R31F nft_collection  Mint                   exact    460|-|A|-|0|.|-
+R31F nft_collection  Mint                   -1bit    9|-|A|-|0|.|-
+R31F nft_collection  Mint                   +1bit    460|-|A|-|0|.|-
+R31F nft_collection  Mint                   -1ref    9|-|A|-|0|.|-
+R31F nft_collection  Mint                   +1ref    460|-|A|-|0|.|-
+R31F nft_collection  Mint                   op only  9|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        exact    402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        -1bit    402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        +1bit    402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        -1ref    402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        +1ref    402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        op only  402|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              exact    403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              -1bit    0|0|.|468|1|.|R
+R31F nft_collection  SyncOwner              +1bit    0|0|.|468|1|.|R
+R31F nft_collection  SyncOwner              -1ref    403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              +1ref    0|0|.|468|1|.|R
+R31F nft_collection  SyncOwner              op only  0|0|.|468|1|.|R
+R31F nft_collection  AskRoyaltyParams       exact    0|0|.|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       -1bit    0|0|.|468|1|.|R
+R31F nft_collection  AskRoyaltyParams       +1bit    0|0|.|468|1|.|R
+R31F nft_collection  AskRoyaltyParams       -1ref    0|0|.|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       +1ref    0|0|.|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       op only  0|0|.|468|1|.|R
+R31F nft_collection  ChangeAdmin            exact    0|0|.|-|0|S|-
+R31F nft_collection  ChangeAdmin            -1bit    9|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            +1bit    0|0|.|-|0|S|-
+R31F nft_collection  ChangeAdmin            -1ref    0|0|.|-|0|S|-
+R31F nft_collection  ChangeAdmin            +1ref    0|0|.|-|0|S|-
+R31F nft_collection  ChangeAdmin            op only  9|-|A|-|0|.|-
+R31F nft_collection  SetMinter              exact    0|0|.|-|0|S|-
+R31F nft_collection  SetMinter              -1bit    9|-|A|-|0|.|-
+R31F nft_collection  SetMinter              +1bit    0|0|.|-|0|S|-
+R31F nft_collection  SetMinter              -1ref    0|0|.|-|0|S|-
+R31F nft_collection  SetMinter              +1ref    0|0|.|-|0|S|-
+R31F nft_collection  SetMinter              op only  9|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            exact    412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            -1bit    412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            +1bit    412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            -1ref    412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            +1ref    412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            op only  412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            exact    412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            -1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            +1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            -1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            +1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            op only  412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            exact    412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            -1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            +1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            -1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            +1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            op only  412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           exact    412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           -1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           +1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           -1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           +1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           op only  412|-|A|-|0|.|-
+R31F nft_collection  LockHandover           exact    0|0|.|-|0|S|-
+R31F nft_collection  LockHandover           -1bit    0|0|.|-|0|S|-
+R31F nft_collection  LockHandover           +1bit    0|0|.|-|0|S|-
+R31F nft_collection  LockHandover           -1ref    0|0|.|-|0|S|-
+R31F nft_collection  LockHandover           +1ref    0|0|.|-|0|S|-
+R31F nft_collection  LockHandover           op only  0|0|.|-|0|S|-
+R31F nft_collection  AnnounceMinter         exact    0|0|.|-|2|.|-
+R31F nft_collection  AnnounceMinter         -1bit    0|0|.|468|1|.|R
+R31F nft_collection  AnnounceMinter         +1bit    0|0|.|468|1|.|R
+R31F nft_collection  AnnounceMinter         -1ref    0|0|.|-|2|.|-
+R31F nft_collection  AnnounceMinter         +1ref    0|0|.|-|2|.|-
+R31F nft_collection  AnnounceMinter         op only  0|0|.|468|1|.|R
+R31F nft_collection  SetResolver            exact    0|0|.|-|0|S|-
+R31F nft_collection  SetResolver            -1bit    9|-|A|-|0|.|-
+R31F nft_collection  SetResolver            +1bit    0|0|.|-|0|S|-
+R31F nft_collection  SetResolver            -1ref    0|0|.|-|0|S|-
+R31F nft_collection  SetResolver            +1ref    0|0|.|-|0|S|-
+R31F nft_collection  SetResolver            op only  9|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          exact    412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          -1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          +1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          -1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          +1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          op only  412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         exact    412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         -1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         +1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         -1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         +1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         op only  412|-|A|-|0|.|-
+R31F nft_collection  SetContent             exact    409|-|A|-|0|.|-
+R31F nft_collection  SetContent             -1bit    409|-|A|-|0|.|-
+R31F nft_collection  SetContent             +1bit    409|-|A|-|0|.|-
+R31F nft_collection  SetContent             -1ref    9|-|A|-|0|.|-
+R31F nft_collection  SetContent             +1ref    409|-|A|-|0|.|-
+R31F nft_collection  SetContent             op only  9|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           exact    412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           -1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           +1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           -1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           +1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           op only  412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          exact    412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          -1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          +1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          -1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          +1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          op only  412|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             exact    9|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             -1bit    9|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             +1bit    9|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             -1ref    9|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             +1ref    9|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             op only  9|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           exact    412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           -1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           +1bit    412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           -1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           +1ref    412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           op only  412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          exact    412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          -1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          +1bit    412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          -1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          +1ref    412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          op only  412|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          exact    402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          -1bit    402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          +1bit    402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          -1ref    402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          +1ref    402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          op only  402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       exact    402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       -1bit    402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       +1bit    402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       -1ref    402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       +1ref    402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       op only  402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             exact    402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             -1bit    402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             +1bit    402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             -1ref    402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             +1ref    402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             op only  402|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              exact    417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              -1bit    0|0|.|468|1|.|R
+R31F resolver_v2     SetRecord              +1bit    0|0|.|468|1|.|R
+R31F resolver_v2     SetRecord              -1ref    0|0|.|468|1|.|R
+R31F resolver_v2     SetRecord              +1ref    417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              op only  0|0|.|468|1|.|R
+R31F resolver_v2     ChangeAdmin            exact    0|0|.|-|0|S|-
+R31F resolver_v2     ChangeAdmin            -1bit    9|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            +1bit    0|0|.|-|0|S|-
+R31F resolver_v2     ChangeAdmin            -1ref    0|0|.|-|0|S|-
+R31F resolver_v2     ChangeAdmin            +1ref    0|0|.|-|0|S|-
+R31F resolver_v2     ChangeAdmin            op only  9|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           exact    0|0|.|-|0|S|-
+R31F resolver_v2     SetRegistrar           -1bit    9|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           +1bit    0|0|.|-|0|S|-
+R31F resolver_v2     SetRegistrar           -1ref    0|0|.|-|0|S|-
+R31F resolver_v2     SetRegistrar           +1ref    0|0|.|-|0|S|-
+R31F resolver_v2     SetRegistrar           op only  9|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            exact    412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            -1bit    412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            +1bit    412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            -1ref    412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            +1ref    412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            op only  412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            exact    412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            -1bit    412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            +1bit    412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            -1ref    412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            +1ref    412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            op only  412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         exact    412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         -1bit    412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         +1bit    412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         -1ref    412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         +1ref    412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         op only  412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        exact    412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        -1bit    412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        +1bit    412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        -1ref    412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        +1ref    412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        op only  412|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           exact    0|0|.|-|0|S|-
+R31F resolver_v2     LockHandover           -1bit    0|0|.|-|0|S|-
+R31F resolver_v2     LockHandover           +1bit    0|0|.|-|0|S|-
+R31F resolver_v2     LockHandover           -1ref    0|0|.|-|0|S|-
+R31F resolver_v2     LockHandover           +1ref    0|0|.|-|0|S|-
+R31F resolver_v2     LockHandover           op only  0|0|.|-|0|S|-
+R31F nft_item        AskTransfer            admin       401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            owner       0|0|.|-|3|.|R
+R31F nft_item        AskTransfer            stranger    401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            registrar   401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            collection  401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            resolver    401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            item        401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            self        401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            mc-twin     401|-|A|-|0|.|-
+R31F nft_item        AskTransfer            1-bit-off   401|-|A|-|0|.|-
+R31F nft_item        AskStaticData          admin       0|0|.|-|1|.|R
+R31F nft_item        AskStaticData          owner       0|0|.|-|1|.|R
+R31F nft_item        AskStaticData          stranger    0|0|.|-|1|.|R
+R31F nft_item        AskStaticData          registrar   0|0|.|465|2|.|R
+R31F nft_item        AskStaticData          collection  -14|-|A|465|457|.|R
+R31F nft_item        AskStaticData          resolver    -14|-|A|465|522|.|R
+R31F nft_item        AskStaticData          item        0|0|.|465|1046|.|R
+R31F nft_item        AskStaticData          self        0|0|.|465|1046|.|R
+R31F nft_item        AskStaticData          mc-twin     skip|-|A|-|1|.|R
+R31F nft_item        AskStaticData          1-bit-off   0|0|.|-|1|.|R
+R31F nft_item        InitOrReassign         admin       402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         owner       402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         stranger    402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         registrar   402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         collection  411|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         resolver    402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         item        402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         self        402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         mc-twin     402|-|A|-|0|.|-
+R31F nft_item        InitOrReassign         1-bit-off   402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           admin       402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           owner       402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           stranger    402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           registrar   402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           collection  414|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           resolver    402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           item        402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           self        402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           mc-twin     402|-|A|-|0|.|-
+R31F nft_item        UpdateExpiry           1-bit-off   402|-|A|-|0|.|-
+R31F nft_item        ResyncOwner            admin       0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            owner       0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            stranger    0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            registrar   0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            collection  0|0|.|-|1|.|p
+R31F nft_item        ResyncOwner            resolver    0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            item        0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            self        0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            mc-twin     0|0|.|-|1|.|-
+R31F nft_item        ResyncOwner            1-bit-off   0|0|.|-|1|.|-
+R31F nft_item        SetRecord              admin       401|-|A|-|0|.|-
+R31F nft_item        SetRecord              owner       417|-|A|-|0|.|-
+R31F nft_item        SetRecord              stranger    401|-|A|-|0|.|-
+R31F nft_item        SetRecord              registrar   401|-|A|-|0|.|-
+R31F nft_item        SetRecord              collection  401|-|A|-|0|.|-
+R31F nft_item        SetRecord              resolver    401|-|A|-|0|.|-
+R31F nft_item        SetRecord              item        401|-|A|-|0|.|-
+R31F nft_item        SetRecord              self        401|-|A|-|0|.|-
+R31F nft_item        SetRecord              mc-twin     401|-|A|-|0|.|-
+R31F nft_item        SetRecord              1-bit-off   401|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        admin       418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        owner       418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        stranger    418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        registrar   418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        collection  418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        resolver    418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        item        418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        self        418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        mc-twin     418|-|A|-|0|.|-
+R31F nft_item        ChangeDnsRecord        1-bit-off   418|-|A|-|0|.|-
+R31F nft_collection  Mint                   admin       460|-|A|-|0|.|-
+R31F nft_collection  Mint                   owner       402|-|A|-|0|.|-
+R31F nft_collection  Mint                   stranger    402|-|A|-|0|.|-
+R31F nft_collection  Mint                   registrar   0|0|.|-|1|.|-
+R31F nft_collection  Mint                   collection  402|-|A|-|0|.|-
+R31F nft_collection  Mint                   resolver    402|-|A|-|0|.|-
+R31F nft_collection  Mint                   item        402|-|A|-|0|.|-
+R31F nft_collection  Mint                   self        402|-|A|-|0|.|-
+R31F nft_collection  Mint                   mc-twin     402|-|A|-|0|.|-
+R31F nft_collection  Mint                   1-bit-off   402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        admin       402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        owner       402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        stranger    402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        registrar   0|0|.|-|1|.|-
+R31F nft_collection  UpdateExpiryReq        collection  402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        resolver    402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        item        402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        self        402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        mc-twin     402|-|A|-|0|.|-
+R31F nft_collection  UpdateExpiryReq        1-bit-off   402|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              admin       403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              owner       403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              stranger    403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              registrar   403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              collection  403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              resolver    403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              item        403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              self        403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              mc-twin     403|-|A|-|0|.|-
+R31F nft_collection  SyncOwner              1-bit-off   403|-|A|-|0|.|-
+R31F nft_collection  AskRoyaltyParams       admin       0|0|.|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       owner       0|0|.|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       stranger    0|0|.|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       registrar   0|0|.|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       collection  -14|-|A|465|811|.|R
+R31F nft_collection  AskRoyaltyParams       resolver    -14|-|A|465|456|.|R
+R31F nft_collection  AskRoyaltyParams       item        -14|-|A|465|457|.|R
+R31F nft_collection  AskRoyaltyParams       self        -14|-|A|465|811|.|R
+R31F nft_collection  AskRoyaltyParams       mc-twin     skip|-|A|-|1|.|R
+R31F nft_collection  AskRoyaltyParams       1-bit-off   0|0|.|-|1|.|R
+R31F nft_collection  ChangeAdmin            admin       0|0|.|-|0|S|-
+R31F nft_collection  ChangeAdmin            owner       401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            stranger    401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            registrar   401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            collection  401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            resolver    401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            item        401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            self        401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  ChangeAdmin            1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              admin       0|0|.|-|0|S|-
+R31F nft_collection  SetMinter              owner       401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              stranger    401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              registrar   401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              collection  401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              resolver    401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              item        401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              self        401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  SetMinter              1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            admin       412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            owner       412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            stranger    412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            registrar   412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            collection  412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            resolver    412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            item        412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            self        412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            mc-twin     412|-|A|-|0|.|-
+R31F nft_collection  AcceptAdmin            1-bit-off   412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            admin       412|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            owner       401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            stranger    401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            registrar   401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            collection  401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            resolver    401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            item        401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            self        401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  CancelAdmin            1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            admin       412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            owner       412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            stranger    412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            registrar   412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            collection  412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            resolver    412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            item        412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            self        412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            mc-twin     412|-|A|-|0|.|-
+R31F nft_collection  ApplyMinter            1-bit-off   412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           admin       412|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           owner       401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           stranger    401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           registrar   401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           collection  401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           resolver    401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           item        401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           self        401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  CancelMinter           1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           admin       0|0|.|-|0|S|-
+R31F nft_collection  LockHandover           owner       401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           stranger    401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           registrar   401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           collection  401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           resolver    401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           item        401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           self        401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  LockHandover           1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         admin       0|0|.|-|2|.|-
+R31F nft_collection  AnnounceMinter         owner       401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         stranger    401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         registrar   401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         collection  401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         resolver    401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         item        401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         self        401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  AnnounceMinter         1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            admin       0|0|.|-|0|S|-
+R31F nft_collection  SetResolver            owner       401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            stranger    401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            registrar   401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            collection  401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            resolver    401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            item        401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            self        401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  SetResolver            1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          admin       412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          owner       412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          stranger    412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          registrar   412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          collection  412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          resolver    412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          item        412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          self        412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          mc-twin     412|-|A|-|0|.|-
+R31F nft_collection  ApplyResolver          1-bit-off   412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         admin       412|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         owner       401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         stranger    401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         registrar   401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         collection  401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         resolver    401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         item        401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         self        401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  CancelResolver         1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  SetContent             admin       409|-|A|-|0|.|-
+R31F nft_collection  SetContent             owner       401|-|A|-|0|.|-
+R31F nft_collection  SetContent             stranger    401|-|A|-|0|.|-
+R31F nft_collection  SetContent             registrar   401|-|A|-|0|.|-
+R31F nft_collection  SetContent             collection  401|-|A|-|0|.|-
+R31F nft_collection  SetContent             resolver    401|-|A|-|0|.|-
+R31F nft_collection  SetContent             item        401|-|A|-|0|.|-
+R31F nft_collection  SetContent             self        401|-|A|-|0|.|-
+R31F nft_collection  SetContent             mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  SetContent             1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           admin       412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           owner       412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           stranger    412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           registrar   412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           collection  412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           resolver    412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           item        412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           self        412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           mc-twin     412|-|A|-|0|.|-
+R31F nft_collection  ApplyContent           1-bit-off   412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          admin       412|-|A|-|0|.|-
+R31F nft_collection  CancelContent          owner       401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          stranger    401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          registrar   401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          collection  401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          resolver    401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          item        401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          self        401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  CancelContent          1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             admin       9|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             owner       401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             stranger    401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             registrar   401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             collection  401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             resolver    401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             item        401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             self        401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  SetRoyalty             1-bit-off   401|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           admin       412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           owner       412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           stranger    412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           registrar   412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           collection  412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           resolver    412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           item        412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           self        412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           mc-twin     412|-|A|-|0|.|-
+R31F nft_collection  ApplyRoyalty           1-bit-off   412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          admin       412|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          owner       401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          stranger    401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          registrar   401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          collection  401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          resolver    401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          item        401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          self        401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          mc-twin     401|-|A|-|0|.|-
+R31F nft_collection  CancelRoyalty          1-bit-off   401|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          admin       402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          owner       402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          stranger    402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          registrar   0|0|.|-|0|S|-
+R31F resolver_v2     SyncNameOwner          collection  402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          resolver    402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          item        402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          self        402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          mc-twin     402|-|A|-|0|.|-
+R31F resolver_v2     SyncNameOwner          1-bit-off   402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       admin       402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       owner       402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       stranger    402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       registrar   0|0|.|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       collection  402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       resolver    402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       item        402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       self        402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       mc-twin     402|-|A|-|0|.|-
+R31F resolver_v2     UpdateNameExpiry       1-bit-off   402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             admin       402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             owner       402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             stranger    402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             registrar   0|0|.|-|0|.|-
+R31F resolver_v2     DeleteName             collection  402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             resolver    402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             item        402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             self        402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             mc-twin     402|-|A|-|0|.|-
+R31F resolver_v2     DeleteName             1-bit-off   402|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              admin       417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              owner       417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              stranger    417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              registrar   417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              collection  417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              resolver    417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              item        417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              self        417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              mc-twin     417|-|A|-|0|.|-
+R31F resolver_v2     SetRecord              1-bit-off   417|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            admin       0|0|.|-|0|S|-
+R31F resolver_v2     ChangeAdmin            owner       401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            stranger    401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            registrar   401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            collection  401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            resolver    401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            item        401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            self        401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            mc-twin     401|-|A|-|0|.|-
+R31F resolver_v2     ChangeAdmin            1-bit-off   401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           admin       0|0|.|-|0|S|-
+R31F resolver_v2     SetRegistrar           owner       401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           stranger    401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           registrar   401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           collection  401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           resolver    401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           item        401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           self        401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           mc-twin     401|-|A|-|0|.|-
+R31F resolver_v2     SetRegistrar           1-bit-off   401|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            admin       412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            owner       412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            stranger    412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            registrar   412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            collection  412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            resolver    412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            item        412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            self        412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            mc-twin     412|-|A|-|0|.|-
+R31F resolver_v2     AcceptAdmin            1-bit-off   412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            admin       412|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            owner       401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            stranger    401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            registrar   401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            collection  401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            resolver    401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            item        401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            self        401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            mc-twin     401|-|A|-|0|.|-
+R31F resolver_v2     CancelAdmin            1-bit-off   401|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         admin       412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         owner       412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         stranger    412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         registrar   412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         collection  412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         resolver    412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         item        412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         self        412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         mc-twin     412|-|A|-|0|.|-
+R31F resolver_v2     ApplyRegistrar         1-bit-off   412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        admin       412|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        owner       401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        stranger    401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        registrar   401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        collection  401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        resolver    401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        item        401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        self        401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        mc-twin     401|-|A|-|0|.|-
+R31F resolver_v2     CancelRegistrar        1-bit-off   401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           admin       0|0|.|-|0|S|-
+R31F resolver_v2     LockHandover           owner       401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           stranger    401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           registrar   401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           collection  401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           resolver    401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           item        401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           self        401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           mc-twin     401|-|A|-|0|.|-
+R31F resolver_v2     LockHandover           1-bit-off   401|-|A|-|0|.|-
+R31F nft_item        empty                  stranger           0|0|.|-|0|.|-
+R31F nft_item        empty                  self               0|0|.|-|0|.|-
+R31F nft_item        empty                  collection         0|0|.|-|0|.|-
+R31F nft_item        empty                  stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        1 bit                  stranger           0|0|.|-|0|.|-
+R31F nft_item        1 bit                  self               0|0|.|-|0|.|-
+R31F nft_item        1 bit                  collection         0|0|.|-|0|.|-
+R31F nft_item        1 bit                  stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        31 bits                stranger           0|0|.|-|0|.|-
+R31F nft_item        31 bits                self               0|0|.|-|0|.|-
+R31F nft_item        31 bits                collection         0|0|.|-|0|.|-
+R31F nft_item        31 bits                stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        32 zero bits (op 0)    stranger           0|0|.|-|0|.|-
+R31F nft_item        32 zero bits (op 0)    self               0|0|.|-|0|.|-
+R31F nft_item        32 zero bits (op 0)    collection         0|0|.|-|0|.|-
+R31F nft_item        32 zero bits (op 0)    stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        op0 + comment          stranger           0|0|.|-|0|.|-
+R31F nft_item        op0 + comment          self               0|0|.|-|0|.|-
+R31F nft_item        op0 + comment          collection         0|0|.|-|0|.|-
+R31F nft_item        op0 + comment          stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        ref only, 0 bits       stranger           0|0|.|-|0|.|-
+R31F nft_item        ref only, 0 bits       self               0|0|.|-|0|.|-
+R31F nft_item        ref only, 0 bits       collection         0|0|.|-|0|.|-
+R31F nft_item        ref only, 0 bits       stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        unknown 0xdeadbeef     stranger           0|0|.|465|1|.|R
+R31F nft_item        unknown 0xdeadbeef     self               -14|-|A|465|1047|.|R
+R31F nft_item        unknown 0xdeadbeef     collection         -14|-|A|465|457|.|R
+R31F nft_item        unknown 0xdeadbeef     stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        0x7e3a11c5             stranger           0|0|.|465|1|.|R
+R31F nft_item        0x7e3a11c5             self               -14|-|A|465|1047|.|R
+R31F nft_item        0x7e3a11c5             collection         -14|-|A|465|457|.|R
+R31F nft_item        0x7e3a11c5             stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        0xd53276db excesses    stranger           0|0|.|465|1|.|R
+R31F nft_item        0xd53276db excesses    self               -14|-|A|465|1047|.|R
+R31F nft_item        0xd53276db excesses    collection         -14|-|A|465|457|.|R
+R31F nft_item        0xd53276db excesses    stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        0x05138d91 ownassigned stranger           0|0|.|465|1|.|R
+R31F nft_item        0x05138d91 ownassigned self               -14|-|A|465|1047|.|R
+R31F nft_item        0x05138d91 ownassigned collection         -14|-|A|465|457|.|R
+R31F nft_item        0x05138d91 ownassigned stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_item        0x2fcb26a2 static data stranger           0|0|.|-|1|.|R
+R31F nft_item        0x2fcb26a2 static data self               0|0|.|465|1046|.|R
+R31F nft_item        0x2fcb26a2 static data collection         -14|-|A|465|457|.|R
+R31F nft_item        0x2fcb26a2 static data stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  empty                  stranger           0|0|.|-|0|.|-
+R31F nft_collection  empty                  self               0|0|.|-|0|.|-
+R31F nft_collection  empty                  collection         0|0|.|-|0|.|-
+R31F nft_collection  empty                  stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  1 bit                  stranger           0|0|.|-|0|.|-
+R31F nft_collection  1 bit                  self               0|0|.|-|0|.|-
+R31F nft_collection  1 bit                  collection         0|0|.|-|0|.|-
+R31F nft_collection  1 bit                  stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  31 bits                stranger           0|0|.|-|0|.|-
+R31F nft_collection  31 bits                self               0|0|.|-|0|.|-
+R31F nft_collection  31 bits                collection         0|0|.|-|0|.|-
+R31F nft_collection  31 bits                stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  32 zero bits (op 0)    stranger           0|0|.|-|0|.|-
+R31F nft_collection  32 zero bits (op 0)    self               0|0|.|-|0|.|-
+R31F nft_collection  32 zero bits (op 0)    collection         0|0|.|-|0|.|-
+R31F nft_collection  32 zero bits (op 0)    stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  op0 + comment          stranger           0|0|.|-|0|.|-
+R31F nft_collection  op0 + comment          self               0|0|.|-|0|.|-
+R31F nft_collection  op0 + comment          collection         0|0|.|-|0|.|-
+R31F nft_collection  op0 + comment          stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  ref only, 0 bits       stranger           0|0|.|-|0|.|-
+R31F nft_collection  ref only, 0 bits       self               0|0|.|-|0|.|-
+R31F nft_collection  ref only, 0 bits       collection         0|0|.|-|0|.|-
+R31F nft_collection  ref only, 0 bits       stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  unknown 0xdeadbeef     stranger           0|0|.|465|1|.|R
+R31F nft_collection  unknown 0xdeadbeef     self               -14|-|A|465|811|.|R
+R31F nft_collection  unknown 0xdeadbeef     collection         -14|-|A|465|811|.|R
+R31F nft_collection  unknown 0xdeadbeef     stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  0x7e3a11c5             stranger           0|0|.|465|1|.|R
+R31F nft_collection  0x7e3a11c5             self               -14|-|A|465|811|.|R
+R31F nft_collection  0x7e3a11c5             collection         -14|-|A|465|811|.|R
+R31F nft_collection  0x7e3a11c5             stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  0xd53276db excesses    stranger           0|0|.|465|1|.|R
+R31F nft_collection  0xd53276db excesses    self               -14|-|A|465|811|.|R
+R31F nft_collection  0xd53276db excesses    collection         -14|-|A|465|811|.|R
+R31F nft_collection  0xd53276db excesses    stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  0x05138d91 ownassigned stranger           0|0|.|465|1|.|R
+R31F nft_collection  0x05138d91 ownassigned self               -14|-|A|465|811|.|R
+R31F nft_collection  0x05138d91 ownassigned collection         -14|-|A|465|811|.|R
+R31F nft_collection  0x05138d91 ownassigned stranger/BOUNCED   0|0|.|-|0|.|-
+R31F nft_collection  0x2fcb26a2 static data stranger           0|0|.|465|1|.|R
+R31F nft_collection  0x2fcb26a2 static data self               -14|-|A|465|811|.|R
+R31F nft_collection  0x2fcb26a2 static data collection         -14|-|A|465|811|.|R
+R31F nft_collection  0x2fcb26a2 static data stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     empty                  stranger           0|0|.|-|0|.|-
+R31F resolver_v2     empty                  self               0|0|.|-|0|.|-
+R31F resolver_v2     empty                  collection         0|0|.|-|0|.|-
+R31F resolver_v2     empty                  stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     1 bit                  stranger           0|0|.|-|0|.|-
+R31F resolver_v2     1 bit                  self               0|0|.|-|0|.|-
+R31F resolver_v2     1 bit                  collection         0|0|.|-|0|.|-
+R31F resolver_v2     1 bit                  stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     31 bits                stranger           0|0|.|-|0|.|-
+R31F resolver_v2     31 bits                self               0|0|.|-|0|.|-
+R31F resolver_v2     31 bits                collection         0|0|.|-|0|.|-
+R31F resolver_v2     31 bits                stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     32 zero bits (op 0)    stranger           0|0|.|-|0|.|-
+R31F resolver_v2     32 zero bits (op 0)    self               0|0|.|-|0|.|-
+R31F resolver_v2     32 zero bits (op 0)    collection         0|0|.|-|0|.|-
+R31F resolver_v2     32 zero bits (op 0)    stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     op0 + comment          stranger           0|0|.|-|0|.|-
+R31F resolver_v2     op0 + comment          self               0|0|.|-|0|.|-
+R31F resolver_v2     op0 + comment          collection         0|0|.|-|0|.|-
+R31F resolver_v2     op0 + comment          stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     ref only, 0 bits       stranger           0|0|.|-|0|.|-
+R31F resolver_v2     ref only, 0 bits       self               0|0|.|-|0|.|-
+R31F resolver_v2     ref only, 0 bits       collection         0|0|.|-|0|.|-
+R31F resolver_v2     ref only, 0 bits       stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     unknown 0xdeadbeef     stranger           0|0|.|465|1|.|R
+R31F resolver_v2     unknown 0xdeadbeef     self               -14|-|A|465|1041|.|R
+R31F resolver_v2     unknown 0xdeadbeef     collection         -14|-|A|465|456|.|R
+R31F resolver_v2     unknown 0xdeadbeef     stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     0x7e3a11c5             stranger           0|0|.|465|1|.|R
+R31F resolver_v2     0x7e3a11c5             self               -14|-|A|465|1041|.|R
+R31F resolver_v2     0x7e3a11c5             collection         -14|-|A|465|456|.|R
+R31F resolver_v2     0x7e3a11c5             stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     0xd53276db excesses    stranger           0|0|.|465|1|.|R
+R31F resolver_v2     0xd53276db excesses    self               -14|-|A|465|1041|.|R
+R31F resolver_v2     0xd53276db excesses    collection         -14|-|A|465|456|.|R
+R31F resolver_v2     0xd53276db excesses    stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     0x05138d91 ownassigned stranger           0|0|.|465|1|.|R
+R31F resolver_v2     0x05138d91 ownassigned self               -14|-|A|465|1041|.|R
+R31F resolver_v2     0x05138d91 ownassigned collection         -14|-|A|465|456|.|R
+R31F resolver_v2     0x05138d91 ownassigned stranger/BOUNCED   0|0|.|-|0|.|-
+R31F resolver_v2     0x2fcb26a2 static data stranger           0|0|.|465|1|.|R
+R31F resolver_v2     0x2fcb26a2 static data self               -14|-|A|465|1041|.|R
+R31F resolver_v2     0x2fcb26a2 static data collection         -14|-|A|465|456|.|R
+R31F resolver_v2     0x2fcb26a2 static data stranger/BOUNCED   0|0|.|-|0|.|-

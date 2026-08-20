@@ -1,0 +1,40 @@
+{
+ "_README": [
+  "PINNED NORMALIZATION POLICY. These are the values the mainnet registrar has",
+  "published in normalizationPolicy(). Do NOT recompute policyHash in a browser:",
+  "it needs filesystem access and the host's Unicode tables. Ship this file as a",
+  "constant, compare it against the chain on boot, and refuse to serve a",
+  "registration UI if they disagree.",
+  "Regenerate with: npx tsx scripts/policy-hash-explain.ts --json"
+ ],
+ "schema": "emoji-ns/pinned-policy/1",
+ "network": "mainnet",
+ "policyHash": "0x402b2df3ab54a028a53fa8312b668485b8bfaa6d0a1bfc3928680e911b77dd78",
+ "specVersion": 9,
+ "bounds": {
+  "MAX_NAME_BYTES": 110,
+  "MAX_EMOJI_COUNT": 7
+ },
+ "emojiTable": {
+  "sha256": "ee0cd2110cdaa1101a5bb981c315af2dcf508c60b34a264080887fb606884110",
+  "codepoints": 1333,
+  "sequences": 722
+ },
+ "behaviour": {
+  "vectors": 36,
+  "sha256": "97b2178f73048d1959e321af988e133c42030584709268a43615062fb13c35aa"
+ },
+ "vectorList": {
+  "count": 36,
+  "sha256": "7487b43923c92ee424971cabed84a77d45203650a90d84170ac498f2497853d0"
+ },
+ "blocked": {
+  "groups": 23,
+  "sha256": "3103780117c9ad263901885b07be193e437bcea6d0e2e80c00e1e584b7e3837d"
+ },
+ "builtWith": {
+  "runtime": "node v22.22.2",
+  "icu": "78.2",
+  "unicode": "17.0"
+ }
+}

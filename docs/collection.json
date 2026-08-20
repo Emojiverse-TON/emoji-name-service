@@ -1,0 +1,12 @@
+{
+  "name": "Emojiverse",
+  "description": "Emoji names on TON. 2–7 emoji, drawn from a frozen 2,055-unit namespace, registered as TEP-62 NFTs and resolvable as TEP-81 DNS under emojiverse.ton. Website: https://emojiverse.xyz · X: https://x.com/emojiverse_xyz",
+  "image": "https://emojiverse.xyz/img/collection-cover.png",
+  "cover_image": "https://emojiverse.xyz/img/collection-banner.png",
+  "external_link": "https://emojiverse.xyz",
+  "social_links": [
+    "https://emojiverse.xyz",
+    "https://x.com/emojiverse_xyz"
+  ],
+  "marketplace": "getgems.io"
+}

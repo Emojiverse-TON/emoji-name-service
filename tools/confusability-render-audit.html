@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emoji Name Service — Confusability Render Audit</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e6e8ec; --dim:#8b929e; --line:#242833;
+          --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:32px 24px 96px }
+  h1 { font-size:22px; margin:0 0 6px }
+  h2 { font-size:16px; margin:36px 0 10px; padding-top:20px; border-top:1px solid var(--line) }
+  p.lede { color:var(--dim); margin:0 0 24px; max-width:70ch }
+  .note { background:#161a22; border-left:3px solid var(--warn); padding:12px 16px;
+          margin:16px 0; color:var(--dim); font-size:14px; max-width:78ch }
+  table { border-collapse:collapse; width:100%; margin:10px 0 22px }
+  th,td { border-bottom:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:middle }
+  th { color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.06em }
+  .e12 { font-size:12px } .e16 { font-size:16px } .e20 { font-size:20px }
+  .e24 { font-size:24px } .e32 { font-size:32px }
+  .glyphs span { margin-right:.35em }
+  .verdict button { background:#1c212b; color:var(--fg); border:1px solid var(--line);
+                    border-radius:6px; padding:5px 11px; cursor:pointer; margin-right:6px; font-size:13px }
+  .verdict button.sel-same { background:var(--bad); border-color:var(--bad); color:#fff }
+  .verdict button.sel-diff { background:var(--ok); border-color:var(--ok); color:#08130a }
+  .tier { font-size:11px; padding:2px 7px; border-radius:99px; font-weight:600 }
+  .t-block { background:#3d1418; color:#ff9f9a }
+  .t-high  { background:#3d2f10; color:#f0c674 }
+  .t-med   { background:#1c2530; color:#9fb6cc }
+  #summary { position:fixed; left:0; right:0; bottom:0; background:#131722;
+             border-top:1px solid var(--line); padding:12px 24px; font-size:14px }
+  #summary b { color:var(--fg) } .mismatch { color:var(--bad) }
+  code { background:#1c212b; padding:1px 5px; border-radius:4px; font-size:13px }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Confusability Render Audit</h1>
+<p class="lede">
+Our policy blocks 35 emoji as <em>imperceptibly</em> similar and leaves everything
+else sellable with a warning badge. That split rests on an untested claim about
+what a person can actually distinguish at wallet render size. This page tests it
+on your fonts, on your screen.
+</p>
+
+<div class="note">
+<b>How to run it.</b> Sit at normal viewing distance. For each row, look only at
+the <b>12px and 16px</b> columns — that is roughly how an emoji name appears in a
+wallet list or a send-confirmation line. Then judge: could you tell these apart
+if one were impersonating the other? Record <b>Distinguishable</b> or
+<b>Identical</b>. Do not zoom, and do not look at the larger sizes first — they
+will bias you.
+</div>
+
+<div class="note">
+<b>What a correct result looks like.</b> Every <span class="tier t-block">BLOCKED</span>
+row should read <em>Identical</em> — that is what justifies removing them from the
+namespace. Every <span class="tier t-high">WARN·high</span> and
+<span class="tier t-med">WARN·med</span> row should read <em>Distinguishable</em> —
+that is what justifies keeping them sellable. Any row that disagrees is a policy
+bug, and the tier assignment for that group should move before
+<code>LockNormalizationPolicy</code> freezes it forever.
+</div>
+
+<h2>Tier 1 — BLOCKED (expect: Identical)</h2>
+<table><thead><tr>
+<th style="width:150px">Group</th><th>12px</th><th>16px</th><th>20px</th><th>24px</th><th>32px</th>
+<th style="width:230px">Your verdict</th></tr></thead>
+<tbody id="blocked"></tbody></table>
+
+<h2>Tier 2 — WARN, high severity (expect: Distinguishable)</h2>
+<p class="lede" style="margin-bottom:12px">Near-identical national flags. Deliberately not blocked —
+refusing 🇷🇴 because 🇹🇩 was registered first would be arbitrary and politically absurd.
+If these read <em>Identical</em> to you, the front-end warning is doing all the work
+and must be visually loud.</p>
+<table><thead><tr>
+<th style="width:150px">Group</th><th>12px</th><th>16px</th><th>20px</th><th>24px</th><th>32px</th>
+<th style="width:230px">Your verdict</th></tr></thead>
+<tbody id="high"></tbody></table>
+
+<h2>Tier 2 — WARN, medium severity (expect: Distinguishable)</h2>
+<table><thead><tr>
+<th style="width:150px">Group</th><th>12px</th><th>16px</th><th>20px</th><th>24px</th><th>32px</th>
+<th style="width:230px">Your verdict</th></tr></thead>
+<tbody id="med"></tbody></table>
+
+<h2>Hearts — colour-only differences (undecided, judge these)</h2>
+<p class="lede" style="margin-bottom:12px">
+Every heart is the same shape; only the fill colour differs. Most are clearly
+distinct and commercially valuable, so the family is currently <b>WARN·high</b>
+rather than blocked. But three pairs look suspect at small size. Judge these
+individually — anything that reads <em>Identical</em> should be promoted to
+BLOCKED before the policy is locked.
+</p>
+<table><thead><tr>
+<th style="width:150px">Pair</th><th>12px</th><th>16px</th><th>20px</th><th>24px</th><th>32px</th>
+<th style="width:230px">Your verdict</th></tr></thead>
+<tbody id="hearts"></tbody></table>
+
+<h2>Realistic context — a wallet send line</h2>
+<p class="lede">The judgement that actually matters happens here, not in a table.</p>
+<div style="background:#161a22;border:1px solid var(--line);border-radius:10px;padding:18px;max-width:420px">
+  <div style="color:var(--dim);font-size:12px;margin-bottom:6px">Send to</div>
+  <div style="font-size:16px" id="ctx1">🌈✨.emoji.ton</div>
+  <div style="color:var(--dim);font-size:12px;margin:14px 0 6px">Amount</div>
+  <div style="font-size:16px">250 GRAM</div>
+  <div style="margin-top:16px;padding:9px 12px;background:#3d2f10;border-radius:7px;color:#f0c674;font-size:13px">
+    ⚠ Similar-looking emoji exist for this name. Verify the recipient.
+  </div>
+</div>
+
+</div>
+
+<div id="summary">
+  <span id="counts">Judged <b>0</b> of <b>0</b></span> ·
+  <span id="mismatches"></span>
+</div>
+
+<script>
+const BLOCKED = [
+  ['clock faces',      ['🕐','🕑','🕒','🕓','🕔','🕕']],
+  ['clock half-hours', ['🕜','🕝','🕞','🕟','🕠','🕡']],
+  ['waxing crescents', ['🌒','🌓','🌔']],
+  ['waning crescents', ['🌖','🌗','🌘']],
+  ['heart duplicates', ['❤','♥']],
+  ['check duplicates', ['✔','🗸']],
+];
+const HIGH = [
+  ['Chad / Romania',            ['🇹🇩','🇷🇴']],
+  ['Indonesia/Monaco/Poland',   ['🇮🇩','🇲🇨','🇵🇱']],
+  ['Netherlands / Luxembourg',  ['🇳🇱','🇱🇺']],
+  ['Ireland / Côte d\'Ivoire',  ['🇮🇪','🇨🇮']],
+  ['Australia / New Zealand',   ['🇦🇺','🇳🇿']],
+  ['Slovenia/Slovakia/Russia',  ['🇸🇮','🇸🇰','🇷🇺']],
+];
+const MED = [
+  ['grinning faces',  ['😀','😃','😄','😁','😆']],
+  ['kissing faces',   ['😗','😙','😚','😘']],
+  ['neutral faces',   ['😐','😑','😶']],
+  ['frowns',          ['🙁','☹','😕']],
+  ['surprise',        ['😮','😯','😲']],
+  ['stars',           ['⭐','🌟','✨','💫']],
+  ['checks',          ['✅','☑']],
+  ['crosses',         ['❌','✖','❎']],
+  ['coloured circles',['🔴','🟠','🟡','🟢','🔵']],
+  ['coloured squares',['🟥','🟧','🟨','🟩','🟦']],
+  ['currency notes',  ['💵','💴','💶','💷']],
+  ['Venezuela/Ecuador/Colombia', ['🇻🇪','🇪🇨','🇨🇴']],
+];
+
+const HEARTS = [
+  ['blue / light blue',  ['💙','🩵']],
+  ['black / grey',       ['🖤','🩶']],
+  ['white / grey',       ['🤍','🩶']],
+  ['red / pink',         ['❤','🩷']],
+  ['red / orange',       ['❤','🧡']],
+  ['red / brown',        ['❤','🤎']],
+  ['full family',        ['❤','🩷','🧡','💛','💚','💙','🩵','💜','🤎','🖤','🩶','🤍']],
+];
+
+const results = new Map();
+
+function badge(tier) {
+  const map = { blocked:['t-block','BLOCKED'], high:['t-high','WARN·high'], med:['t-med','WARN·med'] };
+  const [cls, txt] = map[tier];
+  return `<span class="tier ${cls}">${txt}</span>`;
+}
+
+function render(tbodyId, rows, tier, expected) {
+  const tb = document.getElementById(tbodyId);
+  rows.forEach(([label, glyphs], i) => {
+    const key = tier + ':' + i;
+    const cells = [12,16,20,24,32].map(sz =>
+      `<td class="glyphs e${sz}">${glyphs.map(g=>`<span>${g}</span>`).join('')}</td>`).join('');
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${badge(tier)}<br><span style="color:var(--dim);font-size:13px">${label}</span></td>
+      ${cells}
+      <td class="verdict" data-key="${key}" data-expected="${expected}">
+        <button data-v="diff">Distinguishable</button>
+        <button data-v="same">Identical</button>
+      </td>`;
+    tb.appendChild(tr);
+  });
+}
+
+render('blocked', BLOCKED, 'blocked', 'same');
+render('high',    HIGH,    'high',    'diff');
+render('med',     MED,     'med',     'diff');
+render('hearts',  HEARTS,  'high',    'diff');
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.verdict button'); if (!btn) return;
+  const cell = btn.parentElement;
+  [...cell.querySelectorAll('button')].forEach(b => b.className = '');
+  btn.className = btn.dataset.v === 'same' ? 'sel-same' : 'sel-diff';
+  results.set(cell.dataset.key, { got: btn.dataset.v, want: cell.dataset.expected });
+  update();
+});
+
+function update() {
+  const total = BLOCKED.length + HIGH.length + MED.length + HEARTS.length;
+  const bad = [...results.values()].filter(r => r.got !== r.want).length;
+  document.getElementById('counts').innerHTML = `Judged <b>${results.size}</b> of <b>${total}</b>`;
+  document.getElementById('mismatches').innerHTML = bad === 0
+    ? (results.size === total ? '<b style="color:var(--ok)">Policy validated — every tier matches perception.</b>' : '')
+    : `<span class="mismatch"><b>${bad}</b> row(s) contradict the tier assignment — review before locking the policy.</span>`;
+}
+update();
+</script>
+</body>
+</html>

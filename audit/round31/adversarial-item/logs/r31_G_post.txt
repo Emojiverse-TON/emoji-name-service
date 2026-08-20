@@ -1,0 +1,46 @@
+  [POST] 
+  [POST] item path                          gas     nanoton @ live
+  [POST] AskTransfer happy (fwd=0)           11895  793000
+  [POST] AskTransfer happy (fwd=0.05)        13831  922067
+  [POST] AskTransfer malformed body           4184  278933
+  [POST] SetRecord happy                      7060  470667
+  [POST] SetRecord bad shape                  3665  244333
+  [POST] change_dns_record happy              7290  486000
+  [POST] change_dns_record bad shape          3722  248133
+  [POST] change_dns_record key=0 (renew)      4256  283733
+  [POST] AskStaticData                        3980  265333
+  [POST] ResyncOwner                          4635  309000
+  [POST] unknown op                           3902  260133
+  [POST] RejectedRefund inbound               2128  141867
+  [POST] bodiless top-up                       777  51800
+  [POST] 
+  [POST] path                                        gas
+  [POST] collection: SyncOwner relay (via transfer)    4980
+  [POST] collection: unknown op                        4991
+  [POST] collection: RejectedRefund                    3317
+  [POST] collection: op0 top-up                        3286
+  [POST] collection: ChangeAdmin(bob)                  3170
+  [POST] resolver: unknown op                          3627
+  [POST] resolver: RejectedRefund                      2228
+  [POST] resolver: op0 top-up                          2197
+  [POST] resolver: ChangeAdmin(bob)                    2840
+  [POST] 
+  [POST] item.dnsresolve(cat)           gasUsed=2921
+  [POST] item.dnsresolve(0)             gasUsed=2725
+  [POST] item.get_nft_data              gasUsed=1533
+  [POST] item.get_records               gasUsed=1301
+  [POST] collection.royalty_params      gasUsed=1569
+  [POST] resolver.version               gasUsed=509
+  [POST] 
+  [POST] asserted minimum transfer value (fwd=0): 0.040000000
+  [POST] mult   moved  exit  action  aborted  itemGas  gasCost
+  [POST]    1x  true      0       0  false      11854  790267
+  [POST]    6x  true      0       0  false      11854  4741602
+  [POST]   12x  true      0       0  false      11808  9446404
+  [POST]   20x  true      0       0  false      11808  15744007
+  [POST]   21x  true      0       0  false      11808  16531208
+  [POST]   22x  true      0       0  false      11808  17318408
+  [POST]   23x  false     0      37  true       11808  18105609
+  [POST]   24x  false     0      37  true       11808  18892809
+  [POST]   25x  false     0      37  true       11808  19680009
+  [POST]   30x  false     0      37  true       11808  23616011

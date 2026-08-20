@@ -1,0 +1,326 @@
+--- contracts/item_base.tolk	2026-08-11 18:18:55.659226013 +0000
++++ contracts/item_shim.tolk	2026-08-11 18:20:45.363404215 +0000
+@@ -335,8 +335,29 @@
+     record: cell?           // null = delete this category
+ }
+ 
++// R19 PROTOTYPE — the TEP-81-ecosystem compatibility alias.
++//
++// `change_dns_record#4eb1f0f9` is NOT in TEP-81 (0 hits across all 17 published
++// TEPs). It is a constant in ton-blockchain/dns-contract/func/dns-utils.fc:11
++// that every wallet then hard-coded, so it is the de-facto write interface for
++// a TON domain regardless of what the standard says.
++//
++// THE WIRE SHAPE IS **NOT** `value:(Maybe ^DNSRecord)`. Measured at source:
++//   dns-contract/func/nft-item.fc:207   int has_value = in_msg_body.slice_refs() > 0;
++//   tonweb  DnsItem.createChangeContentEntryBody     body.refs[0] = value  (no bit)
++//   MyTonWallet DnsItem.buildChangeDnsWalletMessage  .storeRef(...)        (no bit)
++//   Tonkeeper NFTEncoder.nftLinkBody                 .storeRef(...)        (no bit)
++// So the body is exactly op(32) + query_id(64) + key(256) = 352 data bits with
++// the record in a REF whose PRESENCE is the discriminator. A Maybe bit here
++// would reject every real client, which is the whole point of the alias.
++struct (0x4eb1f0f9) ChangeDnsRecord {
++    queryId: uint64
++    key: uint256
++    rest: RemainingBitsAndRefs      // 0 bits; 0 refs = delete, 1 ref = set
++}
++
+ type AllowedMessage = AskTransfer | AskStaticData | InitOrReassign | UpdateExpiry
+-                    | ResyncOwner | SetRecord;
++                    | ResyncOwner | SetRecord | ChangeDnsRecord;
+ 
+ // ---- helpers ----
+ 
+@@ -410,6 +431,134 @@
+     sync.send(SEND_MODE_PAY_FEES_SEPARATELY | SEND_MODE_BOUNCE_ON_ACTION_FAIL);
+ }
+ 
++// R19 PROTOTYPE. THE ONE WRITE PATH, SHARED BY BOTH OPCODES.
++//
++// Lifted verbatim out of the SetRecord arm so the alias cannot drift from it:
++// same owner check, same category-0 refusal, same dns_next_resolver ban, same
++// grace gate, same 1023-bit/4-ref root bound, same 4-cell/4092-bit tree bound,
++// same 8-category cap, same rent charge on a NEW category only, same delete
++// semantics. The only thing the two arms do differently is decode the body.
++fun applyRecordWrite(mutate storage: ItemStorage, sender: address,
++                     category: uint256, record: cell?) {
++    assert (storage.owner != null) throw ERR_NOT_INIT;
++    assert (sender == storage.owner!) throw ERR_NOT_OWNER;
++    // R12-5: category 0 is TEP-81's "return the whole record dict" selector,
++    // so `dnsresolve` intercepts it before any lookup and a record stored
++    // under it can never be read back. Accepting the write consumed one of
++    // the eight slots and charged rent for data that is unreachable by
++    // construction. Refuse it instead of storing an invisible record.
++    assert (category != 0) throw ERR_BAD_CATEGORY;
++    // R14-6. A NAME CANNOT DELEGATE, SO IT MUST NOT BE ABLE TO CLAIM IT DOES.
++    //
++    // `sha256("dns_next_resolver")` is the slot a TEP-81 client reads to
++    // continue resolution somewhere else. A holder could write it on their
++    // own name and point at another name — or at their own — and a client
++    // that follows the hop without bounding it walks in a circle. Measured
++    // against our own contracts: item A's record pointing at item B and B's
++    // back at A, walked with the hop cap removed, ran until the caller gave
++    // up. Real clients bound their hops, but wrappers/tonDnsClient.ts is
++    // the file we hand integrators and it must not be the thing that hangs.
++    //
++    // THE SAME ARGUMENT R12-5 MADE ABOUT CATEGORY 0: refuse a write that
++    // can never be read back as its author intends, rather than store an
++    // unreachable record, burn one of the eight slots and charge rent for
++    // it. `dnsresolve` here returns `totalBits` for EVERY answer — the
++    // whole query, always — because an item is one name and answers only
++    // for itself; the branch above it returns (0, null) the moment any
++    // label remains. So a next_resolver stored here can never be returned
++    // as a PARTIAL resolution, which is the only form TEP-81 gives it
++    // meaning in. It can only surface as a terminal answer for this
++    // category, where it means nothing to a conforming client and means
++    // "hop" to a naive one.
++    //
++    // IT BREAKS NO SUBDOMAIN DELEGATION, because there is none to break:
++    // `sub.name.emoji` already resolves to (0, null) before the record dict
++    // is consulted at all. `.ton`'s nft-item.fc does implement that shape —
++    // return (8, next_resolver) for the residual label — and if a future
++    // item version wants it, it ships as new item CODE, which moves every
++    // item address anyway.
++    //
++    // The 0xba93 record TAG is deliberately NOT sniffed under other
++    // categories. Records are opaque blobs by design, a tag check would be
++    // incomplete (nest it one cell down and it disappears), and a
++    // next_resolver-shaped cell filed under `wallet` is simply a malformed
++    // wallet record, indistinguishable from any other garbage a holder is
++    // free to store. The client-side hop bound and cycle detector are what
++    // make the walk provably terminating; this closes the one slot that is
++    // specifically an instruction to hop.
++    assert (category != CATEGORY_DNS_NEXT_RESOLVER) throw ERR_NEXT_RESOLVER_CAT;
++    // V7-6: write access must not outlive ownership. A lapsed holder wrote
++    // freely to the shared resolver for as long as the entry survived;
++    // here the same rule is enforced against this name's own term.
++    assert (storage.isWithinGrace()) throw ERR_NAME_EXPIRED_REC;
++
++    var records: dict = storage.records;
++    if (record != null) {
++        val rc = record!;
++        val rs = rc.beginParse();
++        // bound the ROOT cell...
++        assert (rs.remainingBitsCount() <= MAX_RECORD_BITS
++             && rs.remainingRefsCount() <= MAX_RECORD_REFS) throw ERR_RECORD_TOO_BIG;
++        // ...and then the WHOLE TREE (V7-5: the root check alone is not a
++        // bound — a root at the limits can carry an arbitrary subtree).
++        // calculateSize returns not-ok once traversal exceeds maxCells,
++        // which is itself the rejection.
++        val (rCells, rBits, _rRefs, sizeOk) = rc.calculateSize(MAX_RECORD_CELLS);
++        assert (sizeOk) throw ERR_RECORD_TOO_BIG;
++        assert (rCells! <= MAX_RECORD_CELLS && rBits! <= MAX_RECORD_TOTAL_BITS)
++            throw ERR_RECORD_TOO_BIG;
++        // V7-22: only a NEW category grows the state, so overwriting an
++        // existing one is always allowed.
++        val (_prev, existed) = records.uDictGetRef(256, category as int);
++        if (!existed) {
++            assert ((storage.recordCount as int) < MAX_CATEGORIES_PER_NAME)
++                throw ERR_TOO_MANY_RECORDS;
++            val newCount = (storage.recordCount as int) + 1;
++            // R17-10 (MEDIUM). THE WRITE THAT CREATES THE RENT OBLIGATION IS
++            // THE WRITE THAT MUST PAY FOR IT.
++            //
++            // Measured: a MAXIMUM-size record was accepted at 0.004 GRAM,
++            // with no value assert of any kind. So a holder — or a buyer
++            // refilling a freshly swept item — could grow the account to
++            // 79 cells / 44,809 bits while its balance stayed at the bare
++            // 0.05 floor, which on the pessimistic param-18 row buys 3.70
++            // years of a term this contract sells for up to 10. Frozen
++            // means get_nft_data throws and dnsresolve stops while the
++            // registrar still shows the name live — and there is no repair
++            // op for that.
++            //
++            // Charged only on a NEW category, for V7-22's reason: only a
++            // new category grows the state. An overwrite is already covered
++            // by the deposit that category paid, because RECORD_RENT_RESERVE
++            // is sized against the MAXIMUM record the bounds above allow,
++            // not against the one actually being written.
++            //
++            // Asserted on the BALANCE, not on in.valueCoins, so it states
++            // the same invariant AskTransfer reserves — "this item can pay
++            // ten years of rent for the state it holds" — instead of a
++            // proxy for it. A well-funded item therefore adds a record for
++            // free (the rent is already sitting there), and an item swept
++            // to the floor pays exactly the increment. getOriginalBalance()
++            // is the balance at the start of the compute phase, so it
++            // already includes this message's value and does not yet include
++            // this message's gas; the ~0.004 GRAM of slippage that leaves is
++            // inside the 0.035 figure's rounding headroom (0.0339 needed).
++            assert ((contract.getOriginalBalance() as int)
++                    >= ITEM_MIN_STORAGE + newCount * RECORD_RENT_RESERVE)
++                throw ERR_INSUFFICIENT_VALUE;
++            storage.recordCount = newCount as uint8;
++        }
++        records.uDictSetRef(256, category as int, rc);
++    } else {
++        val (_p2, had) = records.uDictGetRef(256, category as int);
++        if (had && (storage.recordCount as int) > 0) {
++            storage.recordCount = ((storage.recordCount as int) - 1) as uint8;
++        }
++        records.uDictDelete(256, category as int);
++    }
++    storage.records = records;
++}
++
+ // ---- entrypoint ----
+ 
+ fun onInternalMessage(in: InMessage) {
+@@ -961,139 +1110,25 @@
+ 
+         // R12: the holder writes their own records, directly on their own name.
+         SetRecord => {
+-            // R12-3-GAP. THE OPCODE CHANGE ALONE DID NOT CLOSE THE CLASS.
+-            //
+-            // R12-3 gave this handler its own opcode so that the resolver's
+-            // prefix-compatible body — which carries an extra leading labelHash:256
+-            // — would fail loudly instead of being silently misread. That closed
+-            // *old opcode + old shape*. It did not close *NEW opcode + old shape*:
+-            // a front end that updates the opcode constant (a one-line change, and
+-            // the obvious response to a rejected message) but keeps the old builder
+-            // is back to exit 0 with an empty wallet category.
+-            //
+-            // Tolk's `lazy` union parsing does not assert the body was fully
+-            // consumed, so shape confusion can only be ruled out by measuring. The
+-            // body is exactly op(32) + queryId(64) + category(256) + Maybe(1) = 353
+-            // bits, with the record itself in a ref. Anything else is a different
+-            // message wearing this opcode.
+             assert (in.body.remainingBitsCount() == 353) throw ERR_BAD_RECORD_BODY;
+-            assert (storage.owner != null) throw ERR_NOT_INIT;
+-            assert (in.senderAddress == storage.owner!) throw ERR_NOT_OWNER;
+-            // R12-5: category 0 is TEP-81's "return the whole record dict" selector,
+-            // so `dnsresolve` intercepts it before any lookup and a record stored
+-            // under it can never be read back. Accepting the write consumed one of
+-            // the eight slots and charged rent for data that is unreachable by
+-            // construction. Refuse it instead of storing an invisible record.
+-            assert (msg.category != 0) throw ERR_BAD_CATEGORY;
+-            // R14-6. A NAME CANNOT DELEGATE, SO IT MUST NOT BE ABLE TO CLAIM IT DOES.
+-            //
+-            // `sha256("dns_next_resolver")` is the slot a TEP-81 client reads to
+-            // continue resolution somewhere else. A holder could write it on their
+-            // own name and point at another name — or at their own — and a client
+-            // that follows the hop without bounding it walks in a circle. Measured
+-            // against our own contracts: item A's record pointing at item B and B's
+-            // back at A, walked with the hop cap removed, ran until the caller gave
+-            // up. Real clients bound their hops, but wrappers/tonDnsClient.ts is
+-            // the file we hand integrators and it must not be the thing that hangs.
+-            //
+-            // THE SAME ARGUMENT R12-5 MADE ABOUT CATEGORY 0: refuse a write that
+-            // can never be read back as its author intends, rather than store an
+-            // unreachable record, burn one of the eight slots and charge rent for
+-            // it. `dnsresolve` here returns `totalBits` for EVERY answer — the
+-            // whole query, always — because an item is one name and answers only
+-            // for itself; the branch above it returns (0, null) the moment any
+-            // label remains. So a next_resolver stored here can never be returned
+-            // as a PARTIAL resolution, which is the only form TEP-81 gives it
+-            // meaning in. It can only surface as a terminal answer for this
+-            // category, where it means nothing to a conforming client and means
+-            // "hop" to a naive one.
+-            //
+-            // IT BREAKS NO SUBDOMAIN DELEGATION, because there is none to break:
+-            // `sub.name.emoji` already resolves to (0, null) before the record dict
+-            // is consulted at all. `.ton`'s nft-item.fc does implement that shape —
+-            // return (8, next_resolver) for the residual label — and if a future
+-            // item version wants it, it ships as new item CODE, which moves every
+-            // item address anyway.
+-            //
+-            // The 0xba93 record TAG is deliberately NOT sniffed under other
+-            // categories. Records are opaque blobs by design, a tag check would be
+-            // incomplete (nest it one cell down and it disappears), and a
+-            // next_resolver-shaped cell filed under `wallet` is simply a malformed
+-            // wallet record, indistinguishable from any other garbage a holder is
+-            // free to store. The client-side hop bound and cycle detector are what
+-            // make the walk provably terminating; this closes the one slot that is
+-            // specifically an instruction to hop.
+-            assert (msg.category != CATEGORY_DNS_NEXT_RESOLVER) throw ERR_NEXT_RESOLVER_CAT;
+-            // V7-6: write access must not outlive ownership. A lapsed holder wrote
+-            // freely to the shared resolver for as long as the entry survived;
+-            // here the same rule is enforced against this name's own term.
+-            assert (storage.isWithinGrace()) throw ERR_NAME_EXPIRED_REC;
+-
+-            var records: dict = storage.records;
+-            if (msg.record != null) {
+-                val rc = msg.record!;
+-                val rs = rc.beginParse();
+-                // bound the ROOT cell...
+-                assert (rs.remainingBitsCount() <= MAX_RECORD_BITS
+-                     && rs.remainingRefsCount() <= MAX_RECORD_REFS) throw ERR_RECORD_TOO_BIG;
+-                // ...and then the WHOLE TREE (V7-5: the root check alone is not a
+-                // bound — a root at the limits can carry an arbitrary subtree).
+-                // calculateSize returns not-ok once traversal exceeds maxCells,
+-                // which is itself the rejection.
+-                val (rCells, rBits, _rRefs, sizeOk) = rc.calculateSize(MAX_RECORD_CELLS);
+-                assert (sizeOk) throw ERR_RECORD_TOO_BIG;
+-                assert (rCells! <= MAX_RECORD_CELLS && rBits! <= MAX_RECORD_TOTAL_BITS)
+-                    throw ERR_RECORD_TOO_BIG;
+-                // V7-22: only a NEW category grows the state, so overwriting an
+-                // existing one is always allowed.
+-                val (_prev, existed) = records.uDictGetRef(256, msg.category as int);
+-                if (!existed) {
+-                    assert ((storage.recordCount as int) < MAX_CATEGORIES_PER_NAME)
+-                        throw ERR_TOO_MANY_RECORDS;
+-                    val newCount = (storage.recordCount as int) + 1;
+-                    // R17-10 (MEDIUM). THE WRITE THAT CREATES THE RENT OBLIGATION IS
+-                    // THE WRITE THAT MUST PAY FOR IT.
+-                    //
+-                    // Measured: a MAXIMUM-size record was accepted at 0.004 GRAM,
+-                    // with no value assert of any kind. So a holder — or a buyer
+-                    // refilling a freshly swept item — could grow the account to
+-                    // 79 cells / 44,809 bits while its balance stayed at the bare
+-                    // 0.05 floor, which on the pessimistic param-18 row buys 3.70
+-                    // years of a term this contract sells for up to 10. Frozen
+-                    // means get_nft_data throws and dnsresolve stops while the
+-                    // registrar still shows the name live — and there is no repair
+-                    // op for that.
+-                    //
+-                    // Charged only on a NEW category, for V7-22's reason: only a
+-                    // new category grows the state. An overwrite is already covered
+-                    // by the deposit that category paid, because RECORD_RENT_RESERVE
+-                    // is sized against the MAXIMUM record the bounds above allow,
+-                    // not against the one actually being written.
+-                    //
+-                    // Asserted on the BALANCE, not on in.valueCoins, so it states
+-                    // the same invariant AskTransfer reserves — "this item can pay
+-                    // ten years of rent for the state it holds" — instead of a
+-                    // proxy for it. A well-funded item therefore adds a record for
+-                    // free (the rent is already sitting there), and an item swept
+-                    // to the floor pays exactly the increment. getOriginalBalance()
+-                    // is the balance at the start of the compute phase, so it
+-                    // already includes this message's value and does not yet include
+-                    // this message's gas; the ~0.004 GRAM of slippage that leaves is
+-                    // inside the 0.035 figure's rounding headroom (0.0339 needed).
+-                    assert ((contract.getOriginalBalance() as int)
+-                            >= ITEM_MIN_STORAGE + newCount * RECORD_RENT_RESERVE)
+-                        throw ERR_INSUFFICIENT_VALUE;
+-                    storage.recordCount = newCount as uint8;
+-                }
+-                records.uDictSetRef(256, msg.category as int, rc);
+-            } else {
+-                val (_p2, had) = records.uDictGetRef(256, msg.category as int);
+-                if (had && (storage.recordCount as int) > 0) {
+-                    storage.recordCount = ((storage.recordCount as int) - 1) as uint8;
+-                }
+-                records.uDictDelete(256, msg.category as int);
+-            }
+-            storage.records = records;
++            applyRecordWrite(mutate storage, in.senderAddress, msg.category, msg.record);
++            storage.save();
++        }
++
++        // R19 PROTOTYPE — the alias. Identical semantics, different wire shape.
++        //
++        // The body-length guard is the analogue of SetRecord's 353: exactly 352
++        // data bits and at most one ref. That closes the same shape-confusion
++        // class R12-3-GAP found — a front end aiming the RESOLVER's
++        // `op|queryId|labelHash:256|category:256|Maybe` body at this opcode
++        // carries 609 bits and is refused, rather than silently writing an
++        // empty record under a garbage category.
++        ChangeDnsRecord => {
++            assert (in.body.remainingBitsCount() == 352) throw ERR_BAD_RECORD_BODY;
++            var restS = msg.rest;
++            assert (restS.remainingRefsCount() <= 1) throw ERR_BAD_RECORD_BODY;
++            val value: cell? = restS.remainingRefsCount() > 0 ? restS.loadRef() : null;
++            applyRecordWrite(mutate storage, in.senderAddress, msg.key, value);
+             storage.save();
+         }
+ 

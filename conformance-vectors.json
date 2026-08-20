@@ -1,0 +1,1179 @@
+{
+  "$schema": "emoji-ns conformance vectors v1",
+  "generatedFrom": {
+    "normalizer": "wrappers/normalization.ts",
+    "frozenTable": "wrappers/emoji-table.json",
+    "tableSha256": "ee0cd2110cdaa1101a5bb981c315af2dcf508c60b34a264080887fb606884110",
+    "codepoints": 1333,
+    "sequences": 722,
+    "behaviour": {
+      "vectors": 36,
+      "sha256": "97b2178f73048d1959e321af988e133c42030584709268a43615062fb13c35aa"
+    },
+    "policyHash": "0x402b2df3ab54a028a53fa8312b668485b8bfaa6d0a1bfc3928680e911b77dd78"
+  },
+  "rules": {
+    "maxNameBytes": 110,
+    "maxEmojiCount": 7,
+    "vs16": "CANONICAL FORM BEARS VS-16. Strip every U+FE0F, then re-insert after each codepoint that is Emoji but not Emoji_Presentation. Do NOT simply strip.",
+    "skinTone": "REJECT (not collapse). U+1F3FB..U+1F3FF anywhere in the name.",
+    "vs15": "REJECT U+FE0E.",
+    "zwj": "ZWJ sequences are ONE unit, but ONLY if the whole cluster is RGI. A non-RGI ZWJ join is REJECTED.",
+    "unitRule": "A unit is one RGI emoji (\\p{RGI_Emoji}), not one Extended_Pictographic codepoint.",
+    "confusables": "A fixed set of look-alikes is REJECTED; each class has one designated survivor. See BLOCKED_GROUPS.",
+    "tier": "tier == unit count. This selects the price AND is re-derived on-chain; a mismatch is refused with exit 456.",
+    "uri": "The NFT metadata suffix percent-encodes '#' and '?'; '/' and '\\\\' are refused outright (R9-3/R9-4)."
+  },
+  "onChainOracles": {
+    "checkName": "checkName(rawName: cell, emojiCount: int) -> units, or throws 440/450/451/456/457/462/463. THE authoritative answer.",
+    "emojiUnitsOf": "emojiUnitsOf(rawName: cell) -> unit count (segmenter only, no namespace floor)."
+  },
+  "count": 131,
+  "vectors": [
+    {
+      "input": "😀",
+      "inputCodepoints": "U+1F600",
+      "ok": false,
+      "note": "plain single (blocked confusable — survivor is U+1F606)",
+      "reason": "confusable_variant",
+      "suggestion": "😆"
+    },
+    {
+      "input": "😆",
+      "inputCodepoints": "U+1F606",
+      "ok": true,
+      "note": "plain single, accepted",
+      "canonicalCodepoints": "U+1F606",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%98%86"
+    },
+    {
+      "input": "🚀🌙",
+      "inputCodepoints": "U+1F680 U+1F319",
+      "ok": true,
+      "note": "two plain emoji — the common case",
+      "canonicalCodepoints": "U+1F680 U+1F319",
+      "emojiCount": 2,
+      "uriSuffix": "%F0%9F%9A%80%F0%9F%8C%99"
+    },
+    {
+      "input": "❤",
+      "inputCodepoints": "U+2764",
+      "ok": true,
+      "note": "heart WITHOUT VS-16 typed — canonical form ADDS U+FE0F",
+      "canonicalCodepoints": "U+2764 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%9D%A4%EF%B8%8F"
+    },
+    {
+      "input": "❤️",
+      "inputCodepoints": "U+2764 U+FE0F",
+      "ok": true,
+      "note": "heart WITH VS-16 typed — same canonical form, same hash",
+      "canonicalCodepoints": "U+2764 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%9D%A4%EF%B8%8F"
+    },
+    {
+      "input": "✔",
+      "inputCodepoints": "U+2714",
+      "ok": true,
+      "note": "check mark, text-presentation base — canonical ADDS VS-16",
+      "canonicalCodepoints": "U+2714 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%9C%94%EF%B8%8F"
+    },
+    {
+      "input": "©",
+      "inputCodepoints": "U+A9",
+      "ok": true,
+      "note": "copyright — canonical ADDS VS-16",
+      "canonicalCodepoints": "U+A9 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%C2%A9%EF%B8%8F"
+    },
+    {
+      "input": "🇮🇹",
+      "inputCodepoints": "U+1F1EE U+1F1F9",
+      "ok": true,
+      "note": "flag: regional-indicator pair = ONE unit",
+      "canonicalCodepoints": "U+1F1EE U+1F1F9",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%AE%F0%9F%87%B9"
+    },
+    {
+      "input": "🇮🇹🇯🇵",
+      "inputCodepoints": "U+1F1EE U+1F1F9 U+1F1EF U+1F1F5",
+      "ok": true,
+      "note": "two flags = TWO units (RI pairing must not run on)",
+      "canonicalCodepoints": "U+1F1EE U+1F1F9 U+1F1EF U+1F1F5",
+      "emojiCount": 2,
+      "uriSuffix": "%F0%9F%87%AE%F0%9F%87%B9%F0%9F%87%AF%F0%9F%87%B5"
+    },
+    {
+      "input": "🇮",
+      "inputCodepoints": "U+1F1EE",
+      "ok": false,
+      "note": "a LONE regional indicator — not RGI, rejected",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "👨‍👩‍👧",
+      "inputCodepoints": "U+1F468 U+200D U+1F469 U+200D U+1F467",
+      "ok": true,
+      "note": "ZWJ family = ONE unit",
+      "canonicalCodepoints": "U+1F468 U+200D U+1F469 U+200D U+1F467",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7"
+    },
+    {
+      "input": "👩‍💻",
+      "inputCodepoints": "U+1F469 U+200D U+1F4BB",
+      "ok": true,
+      "note": "woman technologist = ONE unit",
+      "canonicalCodepoints": "U+1F469 U+200D U+1F4BB",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%A9%E2%80%8D%F0%9F%92%BB"
+    },
+    {
+      "input": "🏳️‍🌈",
+      "inputCodepoints": "U+1F3F3 U+FE0F U+200D U+1F308",
+      "ok": true,
+      "note": "rainbow flag (ZWJ + VS-16) = ONE unit",
+      "canonicalCodepoints": "U+1F3F3 U+FE0F U+200D U+1F308",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8F%B3%EF%B8%8F%E2%80%8D%F0%9F%8C%88"
+    },
+    {
+      "input": "🚀‍🚀",
+      "inputCodepoints": "U+1F680 U+200D U+1F680",
+      "ok": false,
+      "note": "ZWJ between two emoji that do NOT form an RGI sequence — REJECTED (V7-2: it renders as nothing and would hash differently while looking identical)",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "inputCodepoints": "U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F",
+      "ok": true,
+      "note": "SCOTLAND subdivision flag = ONE unit (7 codepoints)",
+      "canonicalCodepoints": "U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF"
+    },
+    {
+      "input": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "inputCodepoints": "U+1F3F4 U+E0067 U+E0062 U+E0065 U+E006E U+E0067 U+E007F",
+      "ok": true,
+      "note": "ENGLAND subdivision flag = ONE unit",
+      "canonicalCodepoints": "U+1F3F4 U+E0067 U+E0062 U+E0065 U+E006E U+E0067 U+E007F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%A5%F3%A0%81%AE%F3%A0%81%A7%F3%A0%81%BF"
+    },
+    {
+      "input": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+      "inputCodepoints": "U+1F3F4 U+E0067 U+E0062 U+E0077 U+E006C U+E0073 U+E007F",
+      "ok": true,
+      "note": "WALES subdivision flag = ONE unit",
+      "canonicalCodepoints": "U+1F3F4 U+E0067 U+E0062 U+E0077 U+E006C U+E0073 U+E007F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B7%F3%A0%81%AC%F3%A0%81%B3%F3%A0%81%BF"
+    },
+    {
+      "input": "🏴󠁧󠁢󠁸󠁸󠁸󠁿",
+      "inputCodepoints": "U+1F3F4 U+E0067 U+E0062 U+E0078 U+E0078 U+E0078 U+E007F",
+      "ok": false,
+      "note": "a FAKE subdivision (gb-xxx) — not RGI, rejected",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "5️⃣",
+      "inputCodepoints": "U+35 U+FE0F U+20E3",
+      "ok": true,
+      "note": "keycap 5 = ONE unit",
+      "canonicalCodepoints": "U+35 U+FE0F U+20E3",
+      "emojiCount": 1,
+      "uriSuffix": "5%EF%B8%8F%E2%83%A3"
+    },
+    {
+      "input": "#️⃣",
+      "inputCodepoints": "U+23 U+FE0F U+20E3",
+      "ok": true,
+      "note": "keycap # = ONE unit — NOTE the uriSuffix percent-encodes it",
+      "canonicalCodepoints": "U+23 U+FE0F U+20E3",
+      "emojiCount": 1,
+      "uriSuffix": "%23%EF%B8%8F%E2%83%A3"
+    },
+    {
+      "input": "5",
+      "inputCodepoints": "U+35",
+      "ok": false,
+      "note": "a bare ASCII digit with no keycap mark — REJECTED",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "#",
+      "inputCodepoints": "U+23",
+      "ok": false,
+      "note": "a bare # with no keycap mark — REJECTED",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "1️⃣2️⃣3️⃣",
+      "inputCodepoints": "U+31 U+FE0F U+20E3 U+32 U+FE0F U+20E3 U+33 U+FE0F U+20E3",
+      "ok": true,
+      "note": "three keycaps = THREE units",
+      "canonicalCodepoints": "U+31 U+FE0F U+20E3 U+32 U+FE0F U+20E3 U+33 U+FE0F U+20E3",
+      "emojiCount": 3,
+      "uriSuffix": "1%EF%B8%8F%E2%83%A32%EF%B8%8F%E2%83%A33%EF%B8%8F%E2%83%A3"
+    },
+    {
+      "input": "👍🏽",
+      "inputCodepoints": "U+1F44D U+1F3FD",
+      "ok": false,
+      "note": "skin-toned thumbs up — REJECTED (policy 1)",
+      "reason": "skin_tone"
+    },
+    {
+      "input": "👍",
+      "inputCodepoints": "U+1F44D",
+      "ok": true,
+      "note": "neutral thumbs up — accepted",
+      "canonicalCodepoints": "U+1F44D",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%8D"
+    },
+    {
+      "input": "👨🏿‍💻",
+      "inputCodepoints": "U+1F468 U+1F3FF U+200D U+1F4BB",
+      "ok": false,
+      "note": "skin tone inside a ZWJ sequence — REJECTED",
+      "reason": "skin_tone"
+    },
+    {
+      "input": "🙁",
+      "inputCodepoints": "U+1F641",
+      "ok": false,
+      "note": "slightly frowning — BLOCKED, survivor U+1F615",
+      "reason": "confusable_variant",
+      "suggestion": "😕"
+    },
+    {
+      "input": "😕",
+      "inputCodepoints": "U+1F615",
+      "ok": true,
+      "note": "confused face — the survivor, accepted",
+      "canonicalCodepoints": "U+1F615",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%98%95"
+    },
+    {
+      "input": "♥",
+      "inputCodepoints": "U+2665",
+      "ok": false,
+      "note": "black heart suit — BLOCKED, survivor U+2764",
+      "reason": "confusable_variant",
+      "suggestion": "❤"
+    },
+    {
+      "input": "😃",
+      "inputCodepoints": "U+1F603",
+      "ok": false,
+      "note": "smiling open mouth — BLOCKED, survivor U+1F606",
+      "reason": "confusable_variant",
+      "suggestion": "😆"
+    },
+    {
+      "input": "🚀​🌙",
+      "inputCodepoints": "U+1F680 U+200B U+1F319",
+      "ok": false,
+      "note": "zero-width space injected — REJECTED",
+      "reason": "invisible_char"
+    },
+    {
+      "input": "🚀︎",
+      "inputCodepoints": "U+1F680 U+FE0E",
+      "ok": false,
+      "note": "VS-15 text presentation — REJECTED",
+      "reason": "text_presentation"
+    },
+    {
+      "input": "🚀‮🌙",
+      "inputCodepoints": "U+1F680 U+202E U+1F319",
+      "ok": false,
+      "note": "RTL override — REJECTED",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "paypal",
+      "inputCodepoints": "U+70 U+61 U+79 U+70 U+61 U+6C",
+      "ok": false,
+      "note": "ASCII word — REJECTED (and the chain refuses it independently, exit 462)",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "аррӏе",
+      "inputCodepoints": "U+430 U+440 U+440 U+4CF U+435",
+      "ok": false,
+      "note": "Cyrillic homograph of \"apple\" — REJECTED",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "emoji",
+      "inputCodepoints": "U+65 U+6D U+6F U+6A U+69",
+      "ok": false,
+      "note": "our own zone label as a name — REJECTED",
+      "reason": "not_emoji"
+    },
+    {
+      "input": "🚀🚀🚀🚀🚀🚀🚀",
+      "inputCodepoints": "U+1F680 U+1F680 U+1F680 U+1F680 U+1F680 U+1F680 U+1F680",
+      "ok": true,
+      "note": "7 units — the maximum",
+      "canonicalCodepoints": "U+1F680 U+1F680 U+1F680 U+1F680 U+1F680 U+1F680 U+1F680",
+      "emojiCount": 7,
+      "uriSuffix": "%F0%9F%9A%80%F0%9F%9A%80%F0%9F%9A%80%F0%9F%9A%80%F0%9F%9A%80%F0%9F%9A%80%F0%9F%9A%80"
+    },
+    {
+      "input": "🚀🚀🚀🚀🚀🚀🚀🚀",
+      "inputCodepoints": "U+1F680 U+1F680 U+1F680 U+1F680 U+1F680 U+1F680 U+1F680 U+1F680",
+      "ok": false,
+      "note": "8 units — over the cap, REJECTED",
+      "reason": "too_many_emoji"
+    },
+    {
+      "input": "",
+      "inputCodepoints": "",
+      "ok": false,
+      "note": "empty — REJECTED",
+      "reason": "empty"
+    },
+    {
+      "input": "©",
+      "inputCodepoints": "U+A9",
+      "ok": true,
+      "note": "frozen-table unit #0",
+      "canonicalCodepoints": "U+A9 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%C2%A9%EF%B8%8F"
+    },
+    {
+      "input": "☂",
+      "inputCodepoints": "U+2602",
+      "ok": true,
+      "note": "frozen-table unit #37",
+      "canonicalCodepoints": "U+2602 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%98%82%EF%B8%8F"
+    },
+    {
+      "input": "♻",
+      "inputCodepoints": "U+267B",
+      "ok": true,
+      "note": "frozen-table unit #74",
+      "canonicalCodepoints": "U+267B U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%99%BB%EF%B8%8F"
+    },
+    {
+      "input": "⛷",
+      "inputCodepoints": "U+26F7",
+      "ok": true,
+      "note": "frozen-table unit #111",
+      "canonicalCodepoints": "U+26F7 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%9B%B7%EF%B8%8F"
+    },
+    {
+      "input": "➿",
+      "inputCodepoints": "U+27BF",
+      "ok": true,
+      "note": "frozen-table unit #148",
+      "canonicalCodepoints": "U+27BF",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%9E%BF"
+    },
+    {
+      "input": "🈴",
+      "inputCodepoints": "U+1F234",
+      "ok": true,
+      "note": "frozen-table unit #185",
+      "canonicalCodepoints": "U+1F234",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%88%B4"
+    },
+    {
+      "input": "🌟",
+      "inputCodepoints": "U+1F31F",
+      "ok": true,
+      "note": "frozen-table unit #222",
+      "canonicalCodepoints": "U+1F31F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8C%9F"
+    },
+    {
+      "input": "🍆",
+      "inputCodepoints": "U+1F346",
+      "ok": true,
+      "note": "frozen-table unit #259",
+      "canonicalCodepoints": "U+1F346",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8D%86"
+    },
+    {
+      "input": "🍫",
+      "inputCodepoints": "U+1F36B",
+      "ok": true,
+      "note": "frozen-table unit #296",
+      "canonicalCodepoints": "U+1F36B",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8D%AB"
+    },
+    {
+      "input": "🎐",
+      "inputCodepoints": "U+1F390",
+      "ok": true,
+      "note": "frozen-table unit #333",
+      "canonicalCodepoints": "U+1F390",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8E%90"
+    },
+    {
+      "input": "🎺",
+      "inputCodepoints": "U+1F3BA",
+      "ok": true,
+      "note": "frozen-table unit #370",
+      "canonicalCodepoints": "U+1F3BA",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8E%BA"
+    },
+    {
+      "input": "🏟",
+      "inputCodepoints": "U+1F3DF",
+      "ok": true,
+      "note": "frozen-table unit #407",
+      "canonicalCodepoints": "U+1F3DF U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8F%9F%EF%B8%8F"
+    },
+    {
+      "input": "🐌",
+      "inputCodepoints": "U+1F40C",
+      "ok": true,
+      "note": "frozen-table unit #444",
+      "canonicalCodepoints": "U+1F40C",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%90%8C"
+    },
+    {
+      "input": "🐱",
+      "inputCodepoints": "U+1F431",
+      "ok": true,
+      "note": "frozen-table unit #481",
+      "canonicalCodepoints": "U+1F431",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%90%B1"
+    },
+    {
+      "input": "👖",
+      "inputCodepoints": "U+1F456",
+      "ok": true,
+      "note": "frozen-table unit #518",
+      "canonicalCodepoints": "U+1F456",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%96"
+    },
+    {
+      "input": "👻",
+      "inputCodepoints": "U+1F47B",
+      "ok": true,
+      "note": "frozen-table unit #555",
+      "canonicalCodepoints": "U+1F47B",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%BB"
+    },
+    {
+      "input": "💢",
+      "inputCodepoints": "U+1F4A2",
+      "ok": true,
+      "note": "frozen-table unit #592",
+      "canonicalCodepoints": "U+1F4A2",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%92%A2"
+    },
+    {
+      "input": "📈",
+      "inputCodepoints": "U+1F4C8",
+      "ok": true,
+      "note": "frozen-table unit #629",
+      "canonicalCodepoints": "U+1F4C8",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%93%88"
+    },
+    {
+      "input": "📮",
+      "inputCodepoints": "U+1F4EE",
+      "ok": true,
+      "note": "frozen-table unit #666",
+      "canonicalCodepoints": "U+1F4EE",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%93%AE"
+    },
+    {
+      "input": "🔕",
+      "inputCodepoints": "U+1F515",
+      "ok": true,
+      "note": "frozen-table unit #703",
+      "canonicalCodepoints": "U+1F515",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%94%95"
+    },
+    {
+      "input": "🔺",
+      "inputCodepoints": "U+1F53A",
+      "ok": true,
+      "note": "frozen-table unit #740",
+      "canonicalCodepoints": "U+1F53A",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%94%BA"
+    },
+    {
+      "input": "🗒",
+      "inputCodepoints": "U+1F5D2",
+      "ok": true,
+      "note": "frozen-table unit #777",
+      "canonicalCodepoints": "U+1F5D2 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%97%92%EF%B8%8F"
+    },
+    {
+      "input": "😞",
+      "inputCodepoints": "U+1F61E",
+      "ok": true,
+      "note": "frozen-table unit #814",
+      "canonicalCodepoints": "U+1F61E",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%98%9E"
+    },
+    {
+      "input": "🙋",
+      "inputCodepoints": "U+1F64B",
+      "ok": true,
+      "note": "frozen-table unit #851",
+      "canonicalCodepoints": "U+1F64B",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%99%8B"
+    },
+    {
+      "input": "🚠",
+      "inputCodepoints": "U+1F6A0",
+      "ok": true,
+      "note": "frozen-table unit #888",
+      "canonicalCodepoints": "U+1F6A0",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%9A%A0"
+    },
+    {
+      "input": "🛅",
+      "inputCodepoints": "U+1F6C5",
+      "ok": true,
+      "note": "frozen-table unit #925",
+      "canonicalCodepoints": "U+1F6C5",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%9B%85"
+    },
+    {
+      "input": "🟠",
+      "inputCodepoints": "U+1F7E0",
+      "ok": true,
+      "note": "frozen-table unit #962",
+      "canonicalCodepoints": "U+1F7E0",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%9F%A0"
+    },
+    {
+      "input": "🤤",
+      "inputCodepoints": "U+1F924",
+      "ok": true,
+      "note": "frozen-table unit #999",
+      "canonicalCodepoints": "U+1F924",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A4%A4"
+    },
+    {
+      "input": "🥋",
+      "inputCodepoints": "U+1F94B",
+      "ok": true,
+      "note": "frozen-table unit #1036",
+      "canonicalCodepoints": "U+1F94B",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A5%8B"
+    },
+    {
+      "input": "🥰",
+      "inputCodepoints": "U+1F970",
+      "ok": true,
+      "note": "frozen-table unit #1073",
+      "canonicalCodepoints": "U+1F970",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A5%B0"
+    },
+    {
+      "input": "🦕",
+      "inputCodepoints": "U+1F995",
+      "ok": true,
+      "note": "frozen-table unit #1110",
+      "canonicalCodepoints": "U+1F995",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A6%95"
+    },
+    {
+      "input": "🦺",
+      "inputCodepoints": "U+1F9BA",
+      "ok": true,
+      "note": "frozen-table unit #1147",
+      "canonicalCodepoints": "U+1F9BA",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A6%BA"
+    },
+    {
+      "input": "🧟",
+      "inputCodepoints": "U+1F9DF",
+      "ok": true,
+      "note": "frozen-table unit #1184",
+      "canonicalCodepoints": "U+1F9DF",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A7%9F"
+    },
+    {
+      "input": "🩴",
+      "inputCodepoints": "U+1FA74",
+      "ok": true,
+      "note": "frozen-table unit #1221",
+      "canonicalCodepoints": "U+1FA74",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A9%B4"
+    },
+    {
+      "input": "🪡",
+      "inputCodepoints": "U+1FAA1",
+      "ok": true,
+      "note": "frozen-table unit #1258",
+      "canonicalCodepoints": "U+1FAA1",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%AA%A1"
+    },
+    {
+      "input": "🫆",
+      "inputCodepoints": "U+1FAC6",
+      "ok": true,
+      "note": "frozen-table unit #1295",
+      "canonicalCodepoints": "U+1FAC6",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%AB%86"
+    },
+    {
+      "input": "🫸",
+      "inputCodepoints": "U+1FAF8",
+      "ok": true,
+      "note": "frozen-table unit #1332",
+      "canonicalCodepoints": "U+1FAF8",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%AB%B8"
+    },
+    {
+      "input": "🇧🇸",
+      "inputCodepoints": "U+1F1E7 U+1F1F8",
+      "ok": true,
+      "note": "frozen-table unit #1369",
+      "canonicalCodepoints": "U+1F1E7 U+1F1F8",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%A7%F0%9F%87%B8"
+    },
+    {
+      "input": "🇪🇬",
+      "inputCodepoints": "U+1F1EA U+1F1EC",
+      "ok": true,
+      "note": "frozen-table unit #1406",
+      "canonicalCodepoints": "U+1F1EA U+1F1EC",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%AA%F0%9F%87%AC"
+    },
+    {
+      "input": "🇮🇨",
+      "inputCodepoints": "U+1F1EE U+1F1E8",
+      "ok": true,
+      "note": "frozen-table unit #1443",
+      "canonicalCodepoints": "U+1F1EE U+1F1E8",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%AE%F0%9F%87%A8"
+    },
+    {
+      "input": "🇲🇦",
+      "inputCodepoints": "U+1F1F2 U+1F1E6",
+      "ok": true,
+      "note": "frozen-table unit #1480",
+      "canonicalCodepoints": "U+1F1F2 U+1F1E6",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%B2%F0%9F%87%A6"
+    },
+    {
+      "input": "🇵🇪",
+      "inputCodepoints": "U+1F1F5 U+1F1EA",
+      "ok": true,
+      "note": "frozen-table unit #1517",
+      "canonicalCodepoints": "U+1F1F5 U+1F1EA",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%B5%F0%9F%87%AA"
+    },
+    {
+      "input": "🇸🇽",
+      "inputCodepoints": "U+1F1F8 U+1F1FD",
+      "ok": true,
+      "note": "frozen-table unit #1554",
+      "canonicalCodepoints": "U+1F1F8 U+1F1FD",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%B8%F0%9F%87%BD"
+    },
+    {
+      "input": "🇾🇪",
+      "inputCodepoints": "U+1F1FE U+1F1EA",
+      "ok": true,
+      "note": "frozen-table unit #1591",
+      "canonicalCodepoints": "U+1F1FE U+1F1EA",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%87%BE%F0%9F%87%AA"
+    },
+    {
+      "input": "🏋️",
+      "inputCodepoints": "U+1F3CB U+FE0F",
+      "ok": true,
+      "note": "frozen-table unit #1628",
+      "canonicalCodepoints": "U+1F3CB U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%8F%8B%EF%B8%8F"
+    },
+    {
+      "input": "👨‍🌾",
+      "inputCodepoints": "U+1F468 U+200D U+1F33E",
+      "ok": true,
+      "note": "frozen-table unit #1665",
+      "canonicalCodepoints": "U+1F468 U+200D U+1F33E",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%A8%E2%80%8D%F0%9F%8C%BE"
+    },
+    {
+      "input": "👨‍🦽",
+      "inputCodepoints": "U+1F468 U+200D U+1F9BD",
+      "ok": true,
+      "note": "frozen-table unit #1702",
+      "canonicalCodepoints": "U+1F468 U+200D U+1F9BD",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%A8%E2%80%8D%F0%9F%A6%BD"
+    },
+    {
+      "input": "👩‍🦼",
+      "inputCodepoints": "U+1F469 U+200D U+1F9BC",
+      "ok": true,
+      "note": "frozen-table unit #1739",
+      "canonicalCodepoints": "U+1F469 U+200D U+1F9BC",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%91%A9%E2%80%8D%F0%9F%A6%BC"
+    },
+    {
+      "input": "🕴️",
+      "inputCodepoints": "U+1F574 U+FE0F",
+      "ok": true,
+      "note": "frozen-table unit #1776",
+      "canonicalCodepoints": "U+1F574 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%95%B4%EF%B8%8F"
+    },
+    {
+      "input": "🙅‍♀️",
+      "inputCodepoints": "U+1F645 U+200D U+2640 U+FE0F",
+      "ok": true,
+      "note": "frozen-table unit #1813",
+      "canonicalCodepoints": "U+1F645 U+200D U+2640 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%99%85%E2%80%8D%E2%99%80%EF%B8%8F"
+    },
+    {
+      "input": "🤦‍♂️",
+      "inputCodepoints": "U+1F926 U+200D U+2642 U+FE0F",
+      "ok": true,
+      "note": "frozen-table unit #1850",
+      "canonicalCodepoints": "U+1F926 U+200D U+2642 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A4%A6%E2%80%8D%E2%99%82%EF%B8%8F"
+    },
+    {
+      "input": "🧑‍💻",
+      "inputCodepoints": "U+1F9D1 U+200D U+1F4BB",
+      "ok": true,
+      "note": "frozen-table unit #1887",
+      "canonicalCodepoints": "U+1F9D1 U+200D U+1F4BB",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A7%91%E2%80%8D%F0%9F%92%BB"
+    },
+    {
+      "input": "🧛‍♀️",
+      "inputCodepoints": "U+1F9DB U+200D U+2640 U+FE0F",
+      "ok": true,
+      "note": "frozen-table unit #1924",
+      "canonicalCodepoints": "U+1F9DB U+200D U+2640 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%F0%9F%A7%9B%E2%80%8D%E2%99%80%EF%B8%8F"
+    },
+    {
+      "input": "☁️",
+      "inputCodepoints": "U+2601 U+FE0F",
+      "ok": true,
+      "note": "frozen-table unit #1961",
+      "canonicalCodepoints": "U+2601 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%98%81%EF%B8%8F"
+    },
+    {
+      "input": "⚱️",
+      "inputCodepoints": "U+26B1 U+FE0F",
+      "ok": true,
+      "note": "frozen-table unit #1998",
+      "canonicalCodepoints": "U+26B1 U+FE0F",
+      "emojiCount": 1,
+      "uriSuffix": "%E2%9A%B1%EF%B8%8F"
+    },
+    {
+      "input": "*️⃣",
+      "inputCodepoints": "U+2A U+FE0F U+20E3",
+      "ok": true,
+      "note": "frozen-table unit #2035",
+      "canonicalCodepoints": "U+2A U+FE0F U+20E3",
+      "emojiCount": 1,
+      "uriSuffix": "*%EF%B8%8F%E2%83%A3"
+    },
+    {
+      "input": "©🍼",
+      "inputCodepoints": "U+A9 U+1F37C",
+      "ok": true,
+      "note": "generated 2-unit name",
+      "canonicalCodepoints": "U+A9 U+FE0F U+1F37C",
+      "emojiCount": 2,
+      "uriSuffix": "%C2%A9%EF%B8%8F%F0%9F%8D%BC"
+    },
+    {
+      "input": "🏙🔠",
+      "inputCodepoints": "U+1F3D9 U+1F520",
+      "ok": true,
+      "note": "generated 2-unit name",
+      "canonicalCodepoints": "U+1F3D9 U+FE0F U+1F520",
+      "emojiCount": 2,
+      "uriSuffix": "%F0%9F%8F%99%EF%B8%8F%F0%9F%94%A0"
+    },
+    {
+      "input": "😍🦚",
+      "inputCodepoints": "U+1F60D U+1F99A",
+      "ok": true,
+      "note": "generated 2-unit name",
+      "canonicalCodepoints": "U+1F60D U+1F99A",
+      "emojiCount": 2,
+      "uriSuffix": "%F0%9F%98%8D%F0%9F%A6%9A"
+    },
+    {
+      "input": "🧲🇵🇦",
+      "inputCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6",
+      "ok": true,
+      "note": "generated 2-unit name",
+      "canonicalCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6",
+      "emojiCount": 2,
+      "uriSuffix": "%F0%9F%A7%B2%F0%9F%87%B5%F0%9F%87%A6"
+    },
+    {
+      "input": "🌩️🧗‍♂️",
+      "inputCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F",
+      "ok": true,
+      "note": "generated 2-unit name",
+      "canonicalCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F",
+      "emojiCount": 2,
+      "uriSuffix": "%F0%9F%8C%A9%EF%B8%8F%F0%9F%A7%97%E2%80%8D%E2%99%82%EF%B8%8F"
+    },
+    {
+      "input": "⛰️🍊",
+      "inputCodepoints": "U+26F0 U+FE0F U+1F34A",
+      "ok": true,
+      "note": "generated 2-unit name",
+      "canonicalCodepoints": "U+26F0 U+FE0F U+1F34A",
+      "emojiCount": 2,
+      "uriSuffix": "%E2%9B%B0%EF%B8%8F%F0%9F%8D%8A"
+    },
+    {
+      "input": "©🍼📅",
+      "inputCodepoints": "U+A9 U+1F37C U+1F4C5",
+      "ok": true,
+      "note": "generated 3-unit name",
+      "canonicalCodepoints": "U+A9 U+FE0F U+1F37C U+1F4C5",
+      "emojiCount": 3,
+      "uriSuffix": "%C2%A9%EF%B8%8F%F0%9F%8D%BC%F0%9F%93%85"
+    },
+    {
+      "input": "🏙🔠🥁",
+      "inputCodepoints": "U+1F3D9 U+1F520 U+1F941",
+      "ok": true,
+      "note": "generated 3-unit name",
+      "canonicalCodepoints": "U+1F3D9 U+FE0F U+1F520 U+1F941",
+      "emojiCount": 3,
+      "uriSuffix": "%F0%9F%8F%99%EF%B8%8F%F0%9F%94%A0%F0%9F%A5%81"
+    },
+    {
+      "input": "😍🦚🇬🇳",
+      "inputCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3",
+      "ok": true,
+      "note": "generated 3-unit name",
+      "canonicalCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3",
+      "emojiCount": 3,
+      "uriSuffix": "%F0%9F%98%8D%F0%9F%A6%9A%F0%9F%87%AC%F0%9F%87%B3"
+    },
+    {
+      "input": "🧲🇵🇦🚵‍♀️",
+      "inputCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F",
+      "ok": true,
+      "note": "generated 3-unit name",
+      "canonicalCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F",
+      "emojiCount": 3,
+      "uriSuffix": "%F0%9F%A7%B2%F0%9F%87%B5%F0%9F%87%A6%F0%9F%9A%B5%E2%80%8D%E2%99%80%EF%B8%8F"
+    },
+    {
+      "input": "🌩️🧗‍♂️🆗",
+      "inputCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197",
+      "ok": true,
+      "note": "generated 3-unit name",
+      "canonicalCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197",
+      "emojiCount": 3,
+      "uriSuffix": "%F0%9F%8C%A9%EF%B8%8F%F0%9F%A7%97%E2%80%8D%E2%99%82%EF%B8%8F%F0%9F%86%97"
+    },
+    {
+      "input": "⛰️🍊💑",
+      "inputCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491",
+      "ok": true,
+      "note": "generated 3-unit name",
+      "canonicalCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491",
+      "emojiCount": 3,
+      "uriSuffix": "%E2%9B%B0%EF%B8%8F%F0%9F%8D%8A%F0%9F%92%91"
+    },
+    {
+      "input": "©🍼📅🛝",
+      "inputCodepoints": "U+A9 U+1F37C U+1F4C5 U+1F6DD",
+      "ok": true,
+      "note": "generated 4-unit name",
+      "canonicalCodepoints": "U+A9 U+FE0F U+1F37C U+1F4C5 U+1F6DD",
+      "emojiCount": 4,
+      "uriSuffix": "%C2%A9%EF%B8%8F%F0%9F%8D%BC%F0%9F%93%85%F0%9F%9B%9D"
+    },
+    {
+      "input": "🏙🔠🥁🇦🇫",
+      "inputCodepoints": "U+1F3D9 U+1F520 U+1F941 U+1F1E6 U+1F1EB",
+      "ok": true,
+      "note": "generated 4-unit name",
+      "canonicalCodepoints": "U+1F3D9 U+FE0F U+1F520 U+1F941 U+1F1E6 U+1F1EB",
+      "emojiCount": 4,
+      "uriSuffix": "%F0%9F%8F%99%EF%B8%8F%F0%9F%94%A0%F0%9F%A5%81%F0%9F%87%A6%F0%9F%87%AB"
+    },
+    {
+      "input": "😍🦚🇬🇳👩‍🦽",
+      "inputCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD",
+      "ok": true,
+      "note": "generated 4-unit name",
+      "canonicalCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD",
+      "emojiCount": 4,
+      "uriSuffix": "%F0%9F%98%8D%F0%9F%A6%9A%F0%9F%87%AC%F0%9F%87%B3%F0%9F%91%A9%E2%80%8D%F0%9F%A6%BD"
+    },
+    {
+      "input": "🧲🇵🇦🚵‍♀️⚡",
+      "inputCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1",
+      "ok": true,
+      "note": "generated 4-unit name",
+      "canonicalCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1",
+      "emojiCount": 4,
+      "uriSuffix": "%F0%9F%A7%B2%F0%9F%87%B5%F0%9F%87%A6%F0%9F%9A%B5%E2%80%8D%E2%99%80%EF%B8%8F%E2%9A%A1"
+    },
+    {
+      "input": "🌩️🧗‍♂️🆗🐸",
+      "inputCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438",
+      "ok": true,
+      "note": "generated 4-unit name",
+      "canonicalCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438",
+      "emojiCount": 4,
+      "uriSuffix": "%F0%9F%8C%A9%EF%B8%8F%F0%9F%A7%97%E2%80%8D%E2%99%82%EF%B8%8F%F0%9F%86%97%F0%9F%90%B8"
+    },
+    {
+      "input": "⛰️🍊💑🚡",
+      "inputCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1",
+      "ok": true,
+      "note": "generated 4-unit name",
+      "canonicalCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1",
+      "emojiCount": 4,
+      "uriSuffix": "%E2%9B%B0%EF%B8%8F%F0%9F%8D%8A%F0%9F%92%91%F0%9F%9A%A1"
+    },
+    {
+      "input": "©🍼📅🛝🪛",
+      "inputCodepoints": "U+A9 U+1F37C U+1F4C5 U+1F6DD U+1FA9B",
+      "ok": true,
+      "note": "generated 5-unit name",
+      "canonicalCodepoints": "U+A9 U+FE0F U+1F37C U+1F4C5 U+1F6DD U+1FA9B",
+      "emojiCount": 5,
+      "uriSuffix": "%C2%A9%EF%B8%8F%F0%9F%8D%BC%F0%9F%93%85%F0%9F%9B%9D%F0%9F%AA%9B"
+    },
+    {
+      "input": "🏙🔠🥁🇦🇫🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "inputCodepoints": "U+1F3D9 U+1F520 U+1F941 U+1F1E6 U+1F1EB U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F",
+      "ok": true,
+      "note": "generated 5-unit name",
+      "canonicalCodepoints": "U+1F3D9 U+FE0F U+1F520 U+1F941 U+1F1E6 U+1F1EB U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F",
+      "emojiCount": 5,
+      "uriSuffix": "%F0%9F%8F%99%EF%B8%8F%F0%9F%94%A0%F0%9F%A5%81%F0%9F%87%A6%F0%9F%87%AB%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF"
+    },
+    {
+      "input": "😍🦚🇬🇳👩‍🦽®️",
+      "inputCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD U+AE U+FE0F",
+      "ok": true,
+      "note": "generated 5-unit name",
+      "canonicalCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD U+AE U+FE0F",
+      "emojiCount": 5,
+      "uriSuffix": "%F0%9F%98%8D%F0%9F%A6%9A%F0%9F%87%AC%F0%9F%87%B3%F0%9F%91%A9%E2%80%8D%F0%9F%A6%BD%C2%AE%EF%B8%8F"
+    },
+    {
+      "input": "🧲🇵🇦🚵‍♀️⚡🏘",
+      "inputCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1 U+1F3D8",
+      "ok": true,
+      "note": "generated 5-unit name",
+      "canonicalCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1 U+1F3D8 U+FE0F",
+      "emojiCount": 5,
+      "uriSuffix": "%F0%9F%A7%B2%F0%9F%87%B5%F0%9F%87%A6%F0%9F%9A%B5%E2%80%8D%E2%99%80%EF%B8%8F%E2%9A%A1%F0%9F%8F%98%EF%B8%8F"
+    },
+    {
+      "input": "🌩️🧗‍♂️🆗🐸😋",
+      "inputCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438 U+1F60B",
+      "ok": true,
+      "note": "generated 5-unit name",
+      "canonicalCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438 U+1F60B",
+      "emojiCount": 5,
+      "uriSuffix": "%F0%9F%8C%A9%EF%B8%8F%F0%9F%A7%97%E2%80%8D%E2%99%82%EF%B8%8F%F0%9F%86%97%F0%9F%90%B8%F0%9F%98%8B"
+    },
+    {
+      "input": "⛰️🍊💑🚡🧱",
+      "inputCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1 U+1F9F1",
+      "ok": true,
+      "note": "generated 5-unit name",
+      "canonicalCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1 U+1F9F1",
+      "emojiCount": 5,
+      "uriSuffix": "%E2%9B%B0%EF%B8%8F%F0%9F%8D%8A%F0%9F%92%91%F0%9F%9A%A1%F0%9F%A7%B1"
+    },
+    {
+      "input": "©🍼📅🛝🪛🇹🇱",
+      "inputCodepoints": "U+A9 U+1F37C U+1F4C5 U+1F6DD U+1FA9B U+1F1F9 U+1F1F1",
+      "ok": true,
+      "note": "generated 6-unit name",
+      "canonicalCodepoints": "U+A9 U+FE0F U+1F37C U+1F4C5 U+1F6DD U+1FA9B U+1F1F9 U+1F1F1",
+      "emojiCount": 6,
+      "uriSuffix": "%C2%A9%EF%B8%8F%F0%9F%8D%BC%F0%9F%93%85%F0%9F%9B%9D%F0%9F%AA%9B%F0%9F%87%B9%F0%9F%87%B1"
+    },
+    {
+      "input": "🏙🔠🥁🇦🇫🏴󠁧󠁢󠁳󠁣󠁴󠁿☑️",
+      "inputCodepoints": "U+1F3D9 U+1F520 U+1F941 U+1F1E6 U+1F1EB U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F U+2611 U+FE0F",
+      "ok": true,
+      "note": "generated 6-unit name",
+      "canonicalCodepoints": "U+1F3D9 U+FE0F U+1F520 U+1F941 U+1F1E6 U+1F1EB U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F U+2611 U+FE0F",
+      "emojiCount": 6,
+      "uriSuffix": "%F0%9F%8F%99%EF%B8%8F%F0%9F%94%A0%F0%9F%A5%81%F0%9F%87%A6%F0%9F%87%AB%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF%E2%98%91%EF%B8%8F"
+    },
+    {
+      "input": "😍🦚🇬🇳👩‍🦽®️🍻",
+      "inputCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD U+AE U+FE0F U+1F37B",
+      "ok": true,
+      "note": "generated 6-unit name",
+      "canonicalCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD U+AE U+FE0F U+1F37B",
+      "emojiCount": 6,
+      "uriSuffix": "%F0%9F%98%8D%F0%9F%A6%9A%F0%9F%87%AC%F0%9F%87%B3%F0%9F%91%A9%E2%80%8D%F0%9F%A6%BD%C2%AE%EF%B8%8F%F0%9F%8D%BB"
+    },
+    {
+      "input": "🧲🇵🇦🚵‍♀️⚡🏘🔟",
+      "inputCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1 U+1F3D8 U+1F51F",
+      "ok": true,
+      "note": "generated 6-unit name",
+      "canonicalCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1 U+1F3D8 U+FE0F U+1F51F",
+      "emojiCount": 6,
+      "uriSuffix": "%F0%9F%A7%B2%F0%9F%87%B5%F0%9F%87%A6%F0%9F%9A%B5%E2%80%8D%E2%99%80%EF%B8%8F%E2%9A%A1%F0%9F%8F%98%EF%B8%8F%F0%9F%94%9F"
+    },
+    {
+      "input": "🌩️🧗‍♂️🆗🐸😋🦙",
+      "inputCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438 U+1F60B U+1F999",
+      "ok": true,
+      "note": "generated 6-unit name",
+      "canonicalCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438 U+1F60B U+1F999",
+      "emojiCount": 6,
+      "uriSuffix": "%F0%9F%8C%A9%EF%B8%8F%F0%9F%A7%97%E2%80%8D%E2%99%82%EF%B8%8F%F0%9F%86%97%F0%9F%90%B8%F0%9F%98%8B%F0%9F%A6%99"
+    },
+    {
+      "input": "⛰️🍊💑🚡🧱🇴🇲",
+      "inputCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1 U+1F9F1 U+1F1F4 U+1F1F2",
+      "ok": true,
+      "note": "generated 6-unit name",
+      "canonicalCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1 U+1F9F1 U+1F1F4 U+1F1F2",
+      "emojiCount": 6,
+      "uriSuffix": "%E2%9B%B0%EF%B8%8F%F0%9F%8D%8A%F0%9F%92%91%F0%9F%9A%A1%F0%9F%A7%B1%F0%9F%87%B4%F0%9F%87%B2"
+    },
+    {
+      "input": "©🍼📅🛝🪛🇹🇱🧑‍🌾",
+      "inputCodepoints": "U+A9 U+1F37C U+1F4C5 U+1F6DD U+1FA9B U+1F1F9 U+1F1F1 U+1F9D1 U+200D U+1F33E",
+      "ok": true,
+      "note": "generated 7-unit name",
+      "canonicalCodepoints": "U+A9 U+FE0F U+1F37C U+1F4C5 U+1F6DD U+1FA9B U+1F1F9 U+1F1F1 U+1F9D1 U+200D U+1F33E",
+      "emojiCount": 7,
+      "uriSuffix": "%C2%A9%EF%B8%8F%F0%9F%8D%BC%F0%9F%93%85%F0%9F%9B%9D%F0%9F%AA%9B%F0%9F%87%B9%F0%9F%87%B1%F0%9F%A7%91%E2%80%8D%F0%9F%8C%BE"
+    },
+    {
+      "input": "🏙🔠🥁🇦🇫🏴󠁧󠁢󠁳󠁣󠁴󠁿☑️🌡",
+      "inputCodepoints": "U+1F3D9 U+1F520 U+1F941 U+1F1E6 U+1F1EB U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F U+2611 U+FE0F U+1F321",
+      "ok": true,
+      "note": "generated 7-unit name",
+      "canonicalCodepoints": "U+1F3D9 U+FE0F U+1F520 U+1F941 U+1F1E6 U+1F1EB U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F U+2611 U+FE0F U+1F321 U+FE0F",
+      "emojiCount": 7,
+      "uriSuffix": "%F0%9F%8F%99%EF%B8%8F%F0%9F%94%A0%F0%9F%A5%81%F0%9F%87%A6%F0%9F%87%AB%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF%E2%98%91%EF%B8%8F%F0%9F%8C%A1%EF%B8%8F"
+    },
+    {
+      "input": "😍🦚🇬🇳👩‍🦽®️🍻📄",
+      "inputCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD U+AE U+FE0F U+1F37B U+1F4C4",
+      "ok": true,
+      "note": "generated 7-unit name",
+      "canonicalCodepoints": "U+1F60D U+1F99A U+1F1EC U+1F1F3 U+1F469 U+200D U+1F9BD U+AE U+FE0F U+1F37B U+1F4C4",
+      "emojiCount": 7,
+      "uriSuffix": "%F0%9F%98%8D%F0%9F%A6%9A%F0%9F%87%AC%F0%9F%87%B3%F0%9F%91%A9%E2%80%8D%F0%9F%A6%BD%C2%AE%EF%B8%8F%F0%9F%8D%BB%F0%9F%93%84"
+    },
+    {
+      "input": "🧲🇵🇦🚵‍♀️⚡🏘🔟🥀",
+      "inputCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1 U+1F3D8 U+1F51F U+1F940",
+      "ok": true,
+      "note": "generated 7-unit name",
+      "canonicalCodepoints": "U+1F9F2 U+1F1F5 U+1F1E6 U+1F6B5 U+200D U+2640 U+FE0F U+26A1 U+1F3D8 U+FE0F U+1F51F U+1F940",
+      "emojiCount": 7,
+      "uriSuffix": "%F0%9F%A7%B2%F0%9F%87%B5%F0%9F%87%A6%F0%9F%9A%B5%E2%80%8D%E2%99%80%EF%B8%8F%E2%9A%A1%F0%9F%8F%98%EF%B8%8F%F0%9F%94%9F%F0%9F%A5%80"
+    },
+    {
+      "input": "🌩️🧗‍♂️🆗🐸😋🦙🇬🇲",
+      "inputCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438 U+1F60B U+1F999 U+1F1EC U+1F1F2",
+      "ok": true,
+      "note": "generated 7-unit name",
+      "canonicalCodepoints": "U+1F329 U+FE0F U+1F9D7 U+200D U+2642 U+FE0F U+1F197 U+1F438 U+1F60B U+1F999 U+1F1EC U+1F1F2",
+      "emojiCount": 7,
+      "uriSuffix": "%F0%9F%8C%A9%EF%B8%8F%F0%9F%A7%97%E2%80%8D%E2%99%82%EF%B8%8F%F0%9F%86%97%F0%9F%90%B8%F0%9F%98%8B%F0%9F%A6%99%F0%9F%87%AC%F0%9F%87%B2"
+    },
+    {
+      "input": "⛰️🍊💑🚡🧱🇴🇲🚴‍♂️",
+      "inputCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1 U+1F9F1 U+1F1F4 U+1F1F2 U+1F6B4 U+200D U+2642 U+FE0F",
+      "ok": true,
+      "note": "generated 7-unit name",
+      "canonicalCodepoints": "U+26F0 U+FE0F U+1F34A U+1F491 U+1F6A1 U+1F9F1 U+1F1F4 U+1F1F2 U+1F6B4 U+200D U+2642 U+FE0F",
+      "emojiCount": 7,
+      "uriSuffix": "%E2%9B%B0%EF%B8%8F%F0%9F%8D%8A%F0%9F%92%91%F0%9F%9A%A1%F0%9F%A7%B1%F0%9F%87%B4%F0%9F%87%B2%F0%9F%9A%B4%E2%80%8D%E2%99%82%EF%B8%8F"
+    }
+  ]
+}

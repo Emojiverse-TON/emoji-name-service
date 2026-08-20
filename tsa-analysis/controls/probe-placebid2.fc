@@ -1,0 +1,62 @@
+;; CALIBRATION PROBE 2 — PlaceBid (op 0x41), the handler that moves escrow.
+;; Answers: does tsa_call_1_0 after tsa_send_internal_message observe the
+;; POST-execution c4, and does tsa_get_balance move with outgoing sends?
+;; Constrained to a well-formed PlaceBid body (op + queryId + nameHash = 352 bits)
+;; on the lot that the driven c4 actually holds.
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+
+const int MID_TOTAL_ESCROWED_BIDS = 111031;
+const int OP_PLACE_BID = 65;   ;; 0x00000041
+
+global slice initial_sender;
+global slice contract_address;
+global int initial_value;
+global int out_total;
+global int message_count;
+global int escrow_before;
+
+() on_internal_message_send(int balance, int msg_value, cell in_msg_full, slice msg_body, int input_id) impure method_id {
+    tsa_forbid_failures();
+    slice cs = in_msg_full.begin_parse();
+    cs~load_uint(4);
+    initial_sender = cs~load_msg_addr();
+    contract_address = cs~load_msg_addr();
+    initial_value = cs~load_coins();
+
+    tsa_assert(msg_body.slice_bits() == 352);
+    tsa_assert(msg_body.preload_uint(32) == OP_PLACE_BID);
+
+    escrow_before = tsa_call_1_0(1, MID_TOTAL_ESCROWED_BIDS);
+    tsa_fetch_value(balance, 100);
+    tsa_fetch_value(initial_value, 102);
+    tsa_fetch_value(escrow_before, 104);
+
+    cell c4 = tsa_get_c4(1);
+    tsa_make_address_random(initial_sender);
+    tsa_make_slice_independent_from_random_addresses(c4.begin_parse());
+    tsa_make_slice_independent_from_random_addresses(contract_address);
+    tsa_allow_failures();
+}
+
+() on_out_message(cell msg_full, slice msg_body, int receiver_contract_id, int sender_contract_id) impure method_id {
+    slice cs = msg_full.begin_parse();
+    cs~skip_bits(4);
+    cs~load_msg_addr();
+    cs~load_msg_addr();
+    out_total += cs~load_grams();
+    message_count += 1;
+}
+
+() main() impure {
+    out_total = 0;
+    message_count = 0;
+    escrow_before = 0;
+    tsa_send_internal_message(1, 0);
+    tsa_fetch_value(out_total, 200);
+    tsa_fetch_value(message_count, 201);
+    tsa_fetch_value(tsa_get_balance(1), 202);
+    tsa_fetch_value(tsa_call_1_0(1, MID_TOTAL_ESCROWED_BIDS), 203);
+    ;; only report paths where escrow actually moved -> proves post-state visibility
+    tsa_fetch_value(tsa_call_1_0(1, MID_TOTAL_ESCROWED_BIDS) - escrow_before, 206); throw(1000);
+}

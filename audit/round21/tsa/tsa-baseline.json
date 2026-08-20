@@ -1,0 +1,44 @@
+{
+  "baselined": true,
+  "measuredAt": "2026-08-16T05:32:52.854Z",
+  "note": "R21-I8. Ceiling = max(mode D receivers, mode F bounced) cell-underflow per contract, driven c4 from scripts/tsa-state.ts, TSA --timeout 300, solver-timeout 3. Mode E is deliberately excluded (208s on the registrar for one real finding and 97 artefacts of a fully-symbolic stack). The arithmetic==0 assertion is separate and unconditional; this file only holds the ratchet.",
+  "supersedes": {
+    "note": "TSA_ROUND21.md quoted 87/45/34/18 (mode D only), measured on the PRE-R21-FIX build DF6B8A11047069C7 / FAFF3635BB85F94E / 9E9F0B3791770749. Re-measured here on the R21 build: mode D is now registrar 79 (was 87), collection 45 (was 45), item 27 (was 34), resolver 18 (was 18) — so two of the three moved contracts tightened and the collection did not.",
+    "modeDCeilings": {
+      "emoji_registrar_v4": 87,
+      "emoji_nft_collection": 45,
+      "emoji_nft_item": 34,
+      "emoji_resolver_v2": 18
+    }
+  },
+  "ceilings": {
+    "emoji_registrar_v4": 92,
+    "emoji_nft_collection": 51,
+    "emoji_nft_item": 26,
+    "emoji_resolver_v2": 21
+  },
+  "byMode": {
+    "emoji_registrar_v4": {
+      "D": 78,
+      "F": 92
+    },
+    "emoji_nft_collection": {
+      "D": 44,
+      "F": 51
+    },
+    "emoji_nft_item": {
+      "D": 25,
+      "F": 26
+    },
+    "emoji_resolver_v2": {
+      "D": 18,
+      "F": 21
+    }
+  },
+  "codeHashes": {
+    "emoji_registrar_v4": "EB32B1E63089E2BA",
+    "emoji_nft_collection": "83BF3A15E5CC2C9E",
+    "emoji_nft_item": "6BDFC95F0726B9FB",
+    "emoji_resolver_v2": "7BFE19CF5355A12E"
+  }
+}

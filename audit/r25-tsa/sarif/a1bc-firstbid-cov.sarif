@@ -1,0 +1,122 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "results": [
+                {
+                    "level": "error",
+                    "locations": [
+                        {
+                            "logicalLocations": [
+                                {
+                                    "decoratedName": "0",
+                                    "properties": {
+                                        "position": {
+                                            "cellHashHex": "CD4B1F30DA50C6CA723BA9F6369920C6908EF6FAEF097E4D53B13CA17DF52DD5",
+                                            "offset": 864
+                                        },
+                                        "inst": "THROWIF"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "message": {
+                        "text": "TvmFailure(exit=TVM user defined error with exit code 1000, phase=TvmComputePhase)"
+                    },
+                    "properties": {
+                        "usedParameters": {
+                            "type": "stackInput",
+                            "usedParameters": []
+                        },
+                        "fetchedValues": {
+                            "100": "9258155856294",
+                            "101": "8796093022208",
+                            "102": "0",
+                            "103": "0",
+                            "104": "0",
+                            "105": "9258155856294",
+                            "106": "8796093022208",
+                            "107": "1",
+                            "108": "1"
+                        },
+                        "rootContractInitialC4": {
+                            "type": "org.usvm.test.resolver.TvmTestDataCellValue",
+                            "data": "",
+                            "refs": [],
+                            "knownTypes": []
+                        },
+                        "additionalInputs": {
+                            "0": {
+                                "type": "recvInternalInput",
+                                "srcAddress": {
+                                    "data": "100000000000010110011000010101101001000110001010000101011101111111001010011101100111001011101001110110110010001111001101011010011101010100100100100111110011011101010101000111001110111101111001100001011110101001101111111000010110000001011101111111010000110000000110000",
+                                    "refs": []
+                                },
+                                "msgBody": {
+                                    "data": "0000000000000000000000000100000100000000000000000000000000000000000000000000000000000000000000001100111100001000011010111110101110110001100010001000010011111111111011000001101111010010010110101000110001111000010110001100110001100100000010001000110100111001100000111011000001101100000000010001010000010001111000011001010110010100001001101100111111111110",
+                                    "refs": []
+                                },
+                                "msgValue": "8796093022208",
+                                "bounce": false,
+                                "bounced": false,
+                                "ihrDisabled": true,
+                                "ihrFee": "0",
+                                "fwdFee": "0",
+                                "createdLt": "0",
+                                "createdAt": "0"
+                            }
+                        },
+                        "events": [
+                            {
+                                "id": 153,
+                                "executionBegin": 153,
+                                "executionEnd": 412,
+                                "contractId": 1,
+                                "incomingMessage": {
+                                    "type": "org.usvm.test.resolver.TvmTestInput.ReceivedTestMessage.InputMessage",
+                                    "input": {
+                                        "type": "recvInternalInput",
+                                        "srcAddress": {
+                                            "data": "100000000000010110011000010101101001000110001010000101011101111111001010011101100111001011101001110110110010001111001101011010011101010100100100100111110011011101010101000111001110111101111001100001011110101001101111111000010110000001011101111111010000110000000110000",
+                                            "refs": []
+                                        },
+                                        "msgBody": {
+                                            "data": "0000000000000000000000000100000100000000000000000000000000000000000000000000000000000000000000001100111100001000011010111110101110110001100010001000010011111111111011000001101111010010010110101000110001111000010110001100110001100100000010001000110100111001100000111011000001101100000000010001010000010001111000011001010110010100001001101100111111111110",
+                                            "refs": []
+                                        },
+                                        "msgValue": "8796093022208",
+                                        "bounce": false,
+                                        "bounced": false,
+                                        "ihrDisabled": true,
+                                        "ihrFee": "0",
+                                        "fwdFee": "0",
+                                        "createdLt": "0",
+                                        "createdAt": "0"
+                                    }
+                                },
+                                "gasUsage": 6518,
+                                "computeFee": "0",
+                                "eventTime": "2147483648",
+                                "computePhaseResultSummary": "TvmSuccessfulExecution(exitCode=0, stack=[TvmTestIntegerValue(value=9258155856294), TvmTestIntegerValue(value=8796093022208), TvmTestDataCellValue(data=0100100000000000010110011000010101101001000110001010000101011101111111001010011101100111001011101001110110110010001111001101011010011101010100100100100111110011011101010101000111001110111101111001100001011110101001101111111000010110000001011101111111010000110000000110000100000000001011010101001011001100000010011101011001011101100101011111001100101011000010101010111101010111010110100001010000011110001000100011011100100110110100111001101011111100101000000110110100111001011010101111110011011101000110111100000101010100111010110101011010011000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001, refs=[TvmTestDataCellValue(data=0000000000000000000000000100000100000000000000000000000000000000000000000000000000000000000000001100111100001000011010111110101110110001100010001000010011111111111011000001101111010010010110101000110001111000010110001100110001100100000010001000110100111001100000111011000001101100000000010001010000010001111000011001010110010100001001101100111111111110, refs=[], knownTypes=[TvmCellDataTypeLoad(type=TvmTestCellDataIntegerRead(bitSize=32, isSigned=false, endian=BigEndian), offset=0), TvmCellDataTypeLoad(type=TvmTestCellDataBitArrayRead(bitSize=32), offset=0), TvmCellDataTypeLoad(type=TvmTestCellDataIntegerRead(bitSize=64, isSigned=false, endian=BigEndian), offset=32), TvmCellDataTypeLoad(type=TvmTestCellDataIntegerRead(bitSize=256, isSigned=false, endian=BigEndian), offset=96)])], knownTypes=[])])",
+                                "actionPhaseResultSummary": "TvmSuccessfulActionPhase"
+                            }
+                        ],
+                        "initialBalance": {
+                            "0": "0",
+                            "1": "462062834086"
+                        }
+                    },
+                    "ruleId": "user-defined-error"
+                }
+            ],
+            "tool": {
+                "driver": {
+                    "name": "TSA",
+                    "organization": "Esprito"
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+const int MID_AUCTION_ENDSAT = 89802;
+const int LOT_B = 0xcf086bebb18884ffec1bd25a8c7858cc64088d3983b06c011411e1959426cffe;
+() main() impure {
+    tsa_fetch_value(tsa_call_1_1(LOT_B, 1, MID_AUCTION_ENDSAT), 1);
+    throw(1000);
+}

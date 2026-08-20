@@ -1,0 +1,174 @@
+▲ [WARNING] Unrecognized target environment "ES2024" [tsconfig.json]
+
+    tsconfig.json:3:14:
+      3 │     "target": "ES2024",
+        ╵               ~~~~~~~~
+
+
+ RUN  v2.1.9 /root/emj/emoji-ns-backend
+
+1  |  /**
+2  |   * R27/URI — WILL THE NAME RENDER? The composed metadata URI, measured on chain.
+3  |   *
+4  |   * Registers real names on the R26 build, reads `get_nft_content`, decodes the
+
+1  |  // Adversarial audit fixture — deploys the full stack the way mainnet would.
+2  |  import { Blockchain, SandboxContract, TreasuryContract, internal } from '@ton/sandbox';
+3  |  import { Address, beginCell, Cell, contractAddress, toNano } from '@ton/core';
+
+1  |  // Wrapper for emoji_registrar_v2.tolk — patched registrar (NFT + multi-resolver
+2  |  // + bounded pricing + reserved/premium singles + content attestation).
+3  |  import { Address, beginCell, Cell, Dictionary, DictionaryValue } from '@ton/core';
+
+1  |  // Emoji Name Service — CANONICAL NORMALIZATION (§5.1)
+2  |  //
+3  |  // This module is the single source of truth for "what is a valid emoji name and
+
+1  |  // Wrappers for the Emoji Name Service TEP-62 NFT layer.
+2  |  // Message/storage builders mirror the Tolk auto-serialization layouts exactly.
+3  |  
+
+1  |  // Wrappers for resolver v2 + mock registrar (ownership-sync chain).
+2  |  
+3  |  import { Address, beginCell, Cell, contractAddress, StateInit } from '@ton/core';
+
+1  |  /**
+2  |   * preflightCore.ts — IS THIS DEPLOYMENT COHERENT?
+3  |   *
+4  |   * ============================================================================
+
+1  |  /**
+2  |   * deployPlan.ts — THE ONE DESCRIPTION OF WHAT A DEPLOYMENT IS.
+3  |   *
+4  |   * ============================================================================
+
+1  |  /**
+2  |   * tonDnsClient.ts — A COMPLETE TEP-81 RESOLVER CLIENT.
+3  |   *
+4  |   * ============================================================================
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · A — an ordinary registration > A1 · the composed URI is the production base + the percent-encoded name
+  name           🚀🌙
+  individual     192 bits, 0 refs
+  TEP-64 tag     0x01
+  snake cells    2   uri bytes 56
+  URI            https://api.emojiverse.xyz/item/%F0%9F%9A%80%F0%9F%8C%99
+  loadStringTail https://api.emojiverse.xyz/item/%F0%9F%9A%80%F0%9F%8C%99
+  pathname       /item/%F0%9F%9A%80%F0%9F%8C%99
+  hash/search    "" / ""
+  decoded back   🚀🌙
+  get_domain     "🚀🌙"
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · A — an ordinary registration > A2 · a two-cell name composes across the snake chain
+  name        🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿
+  cells       3 (root + 2)   uri bytes 200
+  URI         https://api.emojiverse.xyz/item/%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%A5%F3%A0%81%AE%F3%A0%81%A7%F3%A0%81%BF%F0%9F%8F%B4%F3%A0%81%A7%F3%A0%81%A2%F3%A0%81%B3%F3%A0%81%A3%F3%A0%81%B4%F3%A0%81%BF
+  stringTail  identical
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · B — the AdoptItem-repaired orphan
+  after the pre-wire registration: registry totalNames=1, item account=uninit
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · B — the AdoptItem-repaired orphan > B1 · AdoptItem deploys the item and it carries NO individual content
+  AdoptItem: registrar exit 0, item exit 0
+  individual content   0 bits, 0 refs
+  composed URI         "https://api.emojiverse.xyz/item/"
+  loadStringTail       "https://api.emojiverse.xyz/item/"
+  get_domain           ""
+  pathname             /item/
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · B — the AdoptItem-repaired orphan > B2 · every repaired orphan composes the SAME URI — they are indistinguishable
+  orphan 🐛🐜  "https://api.emojiverse.xyz/item/"
+  orphan 🐟🐠  "https://api.emojiverse.xyz/item/"
+  identical: true
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · B — the AdoptItem-repaired orphan > B3 · can the collection admin Mint the suffix in afterwards? (the documented remedy)
+  admin Mint over the adopted orphan: collection exit 0, item exit 411
+  URI before  "https://api.emojiverse.xyz/item/"
+  URI after   "https://api.emojiverse.xyz/item/"
+  repaired: false
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · C — the collection-admin reserved seed > C1 · the URI is whatever the admin sent; only `label` is zeroed
+  admin Mint: collection exit 0, item exit 0
+  URI          https://api.emojiverse.xyz/item/%F0%9F%A6%84
+  pathname     /item/%F0%9F%A6%84
+  get_domain   ""   <- label zeroed by the collection
+  isReserved   true
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · C — the collection-admin reserved seed > C2 · an admin seed with a NOTE instead of a name (what VERCEL_NFT_PIPELINE §3 still describes)
+  collection exit 0 (460/468 = the URI floor refused it)
+  URI  https://api.emojiverse.xyz/item/reserved-lot-7
+  pathname /item/reserved-lot-7
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · D — commonContent, the collection-wide, retroactive half > D1 · SetContent refuses: no trailing slash, ragged, > 900 bits, any ref
+  no trailing slash      -> collection exit 409
+  ragged (4 bits)        -> collection exit 409
+  empty                  -> collection exit 409
+  901 bits               -> collection exit 409
+  carries a ref          -> collection exit 409
+  908 bits (over 900)    -> collection exit 409
+  good base              -> collection exit 0
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · D — commonContent, the collection-wide, retroactive half > D2 · the genesis door: the wrapper refuses the same shapes
+  no trailing slash      -> refused: commonContent "https://api.emojiverse.xyz/item" does not end
+  carries a ref          -> refused: commonContent must carry ZERO refs (R7-7): get_nft_content c
+  ragged                 -> refused: commonContent is 4 bits, not a whole number of bytes (R9-4).
+  empty                  -> refused: commonContent must not be empty (R9-4): SetContent requires 
+  RFC 2606 placeholder   -> ACCEPTED   <- no shape rule sees it
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · D — commonContent, the collection-wide, retroactive half > D3 · a base URI carrying # or ? passes every on-chain rule and eats the suffix
+  base "https://api.emojiverse.xyz/item#/" -> SetContent exit 0
+      composed  https://api.emojiverse.xyz/item#/%F0%9F%9A%80%F0%9F%8C%99
+      origin sees pathname "/item"  search ""  hash "#/%F0%9F%9A%80%F0%9F%8C%99"
+  base "https://api.emojiverse.xyz/item?n=/" -> SetContent exit 0
+      composed  https://api.emojiverse.xyz/item?n=/%F0%9F%9A%80%F0%9F%8C%99
+      origin sees pathname "/item"  search "?n=/%F0%9F%9A%80%F0%9F%8C%99"  hash ""
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · D — commonContent, the collection-wide, retroactive half > D4 · get_collection_data returns a TEP-64 offchain cell with its own 0x01 tag
+  next_item_index  -1
+  content tag      0x01
+  content uri      https://api.emojiverse.xyz/collection.json
+  owner            EQAX21A4fIw7hX1jmRjvJT0DX7H_FUItj2duCBWtK4ayEiC_
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · E — the placeholder, and what stops it > E1 · preflight I-2 PASSES on a collection carrying the RFC 2606 placeholder
+  chain composed   https://emojiverse.example/item/🧪🧪
+  plan.commonUri   https://emojiverse.example/item/
+  I-2 ok           true   <- FAIL-severity check, and it is GREEN
+  RFC 2606?        true
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · E — the placeholder, and what stops it > E2 · verify-metadata.ts DOES catch it — but nothing in the launch sequence runs it
+  verify-metadata.ts predicate on "https://emojiverse.example/item/" -> CAUGHT
+  mine-vanity-address.ts assertProductionConfig -> refuses (COMMON_URI unset)
+  deploy-localnet.ts                            -> silently defaults to it
+  preflight-check.ts (31 checks, MAINNET=1)     -> green (E1)
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · E — the placeholder, and what stops it > E3 · SetContent repairs it retroactively — instantly before LockHandover, 48h after
+  before  https://api.emojiverse.xyz/item/%F0%9F%9A%80%F0%9F%8C%99
+  after   https://cdn.example-two.test/i/%F0%9F%9A%80%F0%9F%8C%99    <- retroactive, one message, no timelock pre-lock
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · F — the worst registrable name, and the orphan's only exit > F1 · a 7-unit, 312-byte, THREE-cell suffix registers and composes
+  name        👨‍🦯‍➡️🇦🇽👩‍🦽‍➡️🪹🏴󠁧󠁢󠁷󠁬󠁳󠁿🏋️‍♂️🇵🇸
+  raw bytes   104  encoded 312  cells 3
+  reveal exit 0
+  snake cells 4   uri bytes 344
+  URI         https://api.emojiverse.xyz/item/%F0%9F%91%A8%E2%80%8D%F0%9F%A6%AF%E2%80%8D%E2%9E%A1%EF%B8%8F%F0%9F%8…
+  stringTail  identical
+  pathname ok true
+  round trip  true
+
+stdout | audit/round27/uri/R27_uri_e2e.spec.ts > R27/URI · F — the worst registrable name, and the orphan's only exit > F2 · the orphan's ONLY exit is lapse + grace, i.e. up to 10y + 90d
+  adopted URI          "https://api.emojiverse.xyz/item/"
+  after RENEW          "https://api.emojiverse.xyz/item/"
+  re-register exit     0
+  after RE-REGISTER    "https://api.emojiverse.xyz/item/%F0%9F%90%9D%F0%9F%90%9E"
+  get_domain           "🐝🐞"
+
+ ✓ audit/round27/uri/R27_uri_e2e.spec.ts (16 tests) 4038ms
+   ✓ R27/URI · A — an ordinary registration > A2 · a two-cell name composes across the snake chain 374ms
+   ✓ R27/URI · F — the worst registrable name, and the orphan's only exit > F1 · a 7-unit, 312-byte, THREE-cell suffix registers and composes 347ms
+   ✓ R27/URI · F — the worst registrable name, and the orphan's only exit > F2 · the orphan's ONLY exit is lapse + grace, i.e. up to 10y + 90d 445ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  20:06:56
+   Duration  5.02s (transform 441ms, setup 0ms, collect 709ms, tests 4.04s, environment 0ms, prepare 60ms)
+

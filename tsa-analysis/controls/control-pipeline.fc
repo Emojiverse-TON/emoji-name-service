@@ -1,0 +1,11 @@
+;; POSITIVE CONTROL 1 — does the checker pipeline execute at all?
+;; Fires unconditionally after the message is delivered. If this reports
+;; nothing, the harness is not running the contract and every "0 results"
+;; from the same harness is meaningless.
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+
+() main() impure {
+    tsa_send_internal_message(1, 0);
+    throw(1000);
+}

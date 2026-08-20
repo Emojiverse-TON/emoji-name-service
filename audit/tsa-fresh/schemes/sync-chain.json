@@ -1,0 +1,15 @@
+[
+  { "id": 1,
+    "inOpcodeToDestination": {
+      "7e5a9c01": { "type": "out_opcodes", "outOpcodeToDestination": { "4d92bb13": [2] } }
+    } },
+  { "id": 2,
+    "inOpcodeToDestination": {
+      "4d92bb13": { "type": "out_opcodes", "outOpcodeToDestination": { "5ea3cc24": [3] } }
+    } },
+  { "id": 3,
+    "inOpcodeToDestination": {
+      "5ea3cc24": { "type": "out_opcodes", "outOpcodeToDestination": { "b2033a58": [4] } }
+    } },
+  { "id": 4, "inOpcodeToDestination": {} }
+]

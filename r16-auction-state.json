@@ -1,0 +1,55 @@
+{
+  "schema": "emoji-ns/r16-auction-state/1",
+  "writtenAt": "2026-08-16T21:00:28.664Z",
+  "endpoint": "http://127.0.0.1:8082/api/v2",
+  "registrar": "EQDkC0CCpLgNSkBFykzCzgbT4ouz96p9TgbFKz_i2qT864pc",
+  "collection": "EQBOET5NzhadhbGR5tAwq1v-OP8H-kzt282e2aVGfGkVHeMj",
+  "walletVersion": "v4",
+  "adminAddress": "EQA36brGKcyHExzKXm0F07EsIBYQUto9JLLSMvEIl45OYn7y",
+  "policyHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "policyLocked": false,
+  "clockSkewAtWrite": -8,
+  "duration": 21600,
+  "lots": [
+    {
+      "role": "ladder",
+      "name": "🦖",
+      "nameHash": "0x8838e18b2677642d06643dadd284940fdd9969329474e3cac2282ffef8753557",
+      "emojiCount": 1,
+      "numYears": 1,
+      "bidderWalletId": 698983203,
+      "bidderWorkchain": 0,
+      "bidderAddress": "EQD3OyROBLYtApyo0MSxUfBFsoKG3rAw0QSqHW-oG7xPyf8r",
+      "hammer": "173643750000",
+      "endsAt": 1786935279,
+      "startBid": "150000000000"
+    },
+    {
+      "role": "settle",
+      "name": "🐙",
+      "nameHash": "0x35642a24fabc97f8e0d27aa5556f58907ab48ac4a5e390f3eb40caf8b6379b9b",
+      "emojiCount": 1,
+      "numYears": 1,
+      "bidderWalletId": 698983201,
+      "bidderWorkchain": 0,
+      "bidderAddress": "EQB-m5p7rlgR4hVOT_gdg1a-u2ogtYsxgXLuo8wxTaaKQkxK",
+      "hammer": "150000000000",
+      "endsAt": 1786935578,
+      "startBid": "150000000000"
+    },
+    {
+      "role": "clamp",
+      "name": "🦞",
+      "nameHash": "0x753ef6099fc6ae881dd988f35921fd53cb5894297de2af94ee2a7b7c2798f44b",
+      "emojiCount": 1,
+      "numYears": 1,
+      "bidderWalletId": 698983202,
+      "bidderWorkchain": 0,
+      "bidderAddress": "EQBEYHgFKeInvYqehEbk01auvbtrtYlhyOu5Ib8-qGzhmXCp",
+      "hammer": "150000000000",
+      "endsAt": 1786935613,
+      "startBid": "150000000000"
+    }
+  ],
+  "runnableAt": 1786935613
+}

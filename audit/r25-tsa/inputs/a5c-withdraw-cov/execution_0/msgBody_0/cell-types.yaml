@@ -1,0 +1,18 @@
+type: "DataCell"
+elements:
+- type: "uint"
+  value: "4"
+  length: 32
+- type: "uint"
+  value: "0"
+  length: 64
+- type: "coins"
+  grams: "8388608"
+  length: 68
+- type: "address"
+  rawValue: "0:17db50387c8c3b857d639918ef253d035fb1ff15422d8f676e0815ad2b86b212"
+  length: 267
+- type: "bits"
+  length: 81
+  data: "000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+refs: []

@@ -1,0 +1,12 @@
+type: "DataCell"
+elements:
+- type: "uint"
+  value: "65"
+  length: 32
+- type: "uint"
+  value: "0"
+  length: 64
+- type: "uint"
+  value: "93643639274397379341196070517485136918035012107657856586890278857724710539262"
+  length: 256
+refs: []

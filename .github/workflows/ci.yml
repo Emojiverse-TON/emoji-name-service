@@ -1,0 +1,125 @@
+name: ci
+
+# The order of these steps is deliberate and is itself a safety property.
+#
+# `check:table` runs FIRST, before anything is built or tested. It compares
+# wrappers/emoji-table.json — the committed enumeration of every registrable
+# emoji — against what this runner's Node/ICU would produce today. A mismatch
+# means the namespace has moved underneath the repository, which changes
+# policyHash() and therefore invalidates every outstanding attestation. That is
+# a release-blocking event, not a dependency bump, and it must be visible before
+# a green test run makes the build look fine.
+#
+# See scripts/freeze-emoji-table.ts and docs/V7_FINDINGS.md (V7-21c).
+#
+# ---------------------------------------------------------------------------
+# R21-I1. WHAT THIS GATE COVERED BEFORE, AND WHAT IT COVERS NOW.
+#
+# Before round 21 this workflow ran `npm test`, which is `vitest run` against the
+# root config, which includes `tests/**` and nothing else. `audit/` — ~180 spec
+# files, ~1,205 `it()` blocks, every per-finding pin from rounds 8 to 21 — was
+# never executed by any CI step. The R21 regression-integrity meta-audit measured
+# the cost: of the six mutations the `tests/**` suite failed to catch, FIVE were
+# caught by pins under `audit/`. Four of those pins had themselves rotted — red or
+# uncollectable on a clean checkout, for three rounds, unobserved.
+#
+# `npm run ci` now runs tests/** AND audit/** (minus a named, reasoned quarantine
+# — see audit/QUARANTINE.md). The two suites are separate steps so a failure names
+# which half broke.
+# ---------------------------------------------------------------------------
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    # tests/** is ~20-28 min and audit/** ~28 min on 2 cores; a GitHub runner is
+    # 2-core too. The default 360-minute cap is plenty, but be explicit so a hung
+    # sandbox test is killed rather than burning an hour.
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned, not floating. The frozen table is a function of the ICU shipped
+      # with the runtime, so a silent Node bump would surface as table drift and
+      # block the build. Bumping this line is a deliberate act that comes with
+      # re-freezing the table and re-publishing the policy hash.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Frozen emoji table has not drifted (V7-21c)
+        run: npm run check:table
+
+      - name: Compile contracts (Tolk 1.4.2)
+        run: npm run build
+
+      # R21-I7. THIS STEP USED TO BE CALLED "Code hashes match the published
+      # table" AND RAN `verify:scan`, WHICH CHECKS NO HASH. verify-scan.mjs
+      # mirrors checkCanonicalName's byte ranges against the contract — valuable,
+      # and completely unrelated to the name it was given. Nothing in CI compared
+      # a compiled artifact against the hashes README_BACKEND.md publishes, and
+      # those hashes are load-bearing: the item code hash is an input to every
+      # item ADDRESS, so a change moves every NFT in the system.
+      #
+      # Two steps now, each named for what it does.
+      - name: Code hashes match the published table (fresh compile vs README_BACKEND.md)
+        run: npm run verify:hashes
+
+      - name: Namespace byte-range mirror agrees with checkCanonicalName
+        run: npm run verify:scan
+
+      - run: npm run typecheck
+
+      # R26-3. THE SAME SHAPE AS check:table AND verify:hashes, ON THE ONE
+      # MEASURED ARTIFACT THAT HAD NO GATE: gas.
+      #
+      # `npm run bench:gas` has existed for rounds and nothing kept its output, so
+      # the numbers were re-derived by whoever happened to run it and compared
+      # against nothing. That matters more here than it would elsewhere:
+      # MINT_HOP_GAS, PUSH_TERM_GAS, REGISTER_COMPUTE_PER_BYTE,
+      # ADMIN_COMPUTE_BUDGET and MIN_TRANSFER_GAS are baked into IMMUTABLE
+      # contracts, and the specs that guard them assert per-case bounds WITH
+      # SLACK. A @ton/tolk-js or @ton/sandbox bump that moves every handler
+      # 10-20% in the same direction fits under all of those bounds at once, and
+      # nothing anywhere prints a number that changed.
+      #
+      # This step re-measures 29 per-handler figures and diffs them against
+      # audit/round26/gas-snapshot.json (1%, floor 100 gas). It REFUSES rather
+      # than re-baselining when the snapshot was measured against different code
+      # hashes or a different toolchain — the stale-ratchet discipline from
+      # scripts/tsa-gate.mjs (R22-2). ~25s on a 2-core runner.
+      #
+      # It runs after verify:hashes on purpose: if the compiled artifacts do not
+      # match the published table, their gas cost is the least of the problem.
+      - name: Per-handler gas has not drifted (audit/round26/gas-snapshot.json)
+        run: npm run bench:gas:check
+
+      # R21-I10: the step name used to carry a hand-typed file count ("78 files")
+      # that was already wrong the moment tests/AuditQuarantine.spec.ts landed. A
+      # number nobody re-derives is the same failure this whole round is about, so
+      # the count lives in the run output, not in the label.
+      - name: tests/** (the fast half of the gate)
+        run: npm test
+
+      # R21-I1: the half of the evidence that was never in CI.
+      - name: audit/** regression pins (rounds 16-21, minus audit/QUARANTINE.md)
+        run: npm run test:audit
+
+      # R21-I8. TSA modes D+F as a regression bound: `arithmetic == 0` on
+      # receivers plus a cell-underflow ratchet re-baselined against the R21 build
+      # (audit/round21/tsa/tsa-baseline.json). ~100s when it runs. Mode E is
+      # deliberately excluded — 208s on the registrar for one real finding.
+      #
+      # The TSA CLI jar is not vendored, so on a stock runner this step SKIPS WITH
+      # A PRINTED REASON and exits 0. It is a skip, not a pass, and it says so.
+      # Set the TSA_JAR secret/path on a runner that has it to arm the gate there.
+      - name: TSA regression bound (skips loudly if the TSA jar is absent)
+        run: npm run ci:tsa

@@ -1,0 +1,12 @@
+type: "DataCell"
+elements:
+- type: "uint"
+  value: "67"
+  length: 32
+- type: "uint"
+  value: "0"
+  length: 64
+- type: "uint"
+  value: "0"
+  length: 256
+refs: []

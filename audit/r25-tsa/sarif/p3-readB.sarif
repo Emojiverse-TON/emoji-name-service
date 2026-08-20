@@ -1,0 +1,60 @@
+{
+    "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+        {
+            "results": [
+                {
+                    "level": "error",
+                    "locations": [
+                        {
+                            "logicalLocations": [
+                                {
+                                    "decoratedName": "0",
+                                    "properties": {
+                                        "position": {
+                                            "cellHashHex": "EAF372235458AC47D3F2FC2481F8B7FF4C57D5BAD3B0803E60E1E4D0777FAAEB",
+                                            "offset": 360
+                                        },
+                                        "inst": "THROW"
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "message": {
+                        "text": "TvmFailure(exit=TVM user defined error with exit code 1000, phase=TvmComputePhase)"
+                    },
+                    "properties": {
+                        "usedParameters": {
+                            "type": "stackInput",
+                            "usedParameters": []
+                        },
+                        "fetchedValues": {
+                            "1": "0"
+                        },
+                        "rootContractInitialC4": {
+                            "type": "org.usvm.test.resolver.TvmTestDataCellValue",
+                            "data": "",
+                            "refs": [],
+                            "knownTypes": []
+                        },
+                        "additionalInputs": {},
+                        "events": [],
+                        "initialBalance": {
+                            "0": "0",
+                            "1": "963059217484"
+                        }
+                    },
+                    "ruleId": "user-defined-error"
+                }
+            ],
+            "tool": {
+                "driver": {
+                    "name": "TSA",
+                    "organization": "Esprito"
+                }
+            }
+        }
+    ]
+}

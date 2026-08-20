@@ -1,0 +1,6 @@
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+() main() impure {
+    tsa_fetch_value(tsa_call_1_1(0xebbc0b2870eb323f2b6cffa5c493ceef81ae7eb36afc73d4e0367301631daec5, 1, 124223), 1);
+    throw(1000);
+}

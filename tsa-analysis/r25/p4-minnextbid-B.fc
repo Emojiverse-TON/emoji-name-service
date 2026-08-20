@@ -1,0 +1,10 @@
+;; R25-P4 — minNextBid() on the UNBID lot: the first read that COMPARES the
+;; optional highBidder against null (auctionEndsAt only reads .endsAt).
+#include "../imports/stdlib.fc";
+#include "../imports/tsa_functions.fc";
+const int MID_MIN_NEXT_BID = 90227;
+const int LOT_B = 0xcf086bebb18884ffec1bd25a8c7858cc64088d3983b06c011411e1959426cffe;
+() main() impure {
+    tsa_fetch_value(tsa_call_1_1(LOT_B, 1, MID_MIN_NEXT_BID), 1);
+    throw(1000);
+}
